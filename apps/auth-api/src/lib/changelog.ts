@@ -3,7 +3,7 @@ import { OPENBOT_SITE_URL, type PageSocialImage, pageSocialImageMeta } from "./s
 
 export const CHANGELOG_ROUTE = "/changelog";
 const CHANGELOG_TITLE = "Catnip Changelog: Release Notes for Every Version";
-export const CHANGELOG_DESCRIPTION =
+const CHANGELOG_DESCRIPTION =
   "Every Catnip release, newest first: new features, improvements and fixes, with what to do after you upgrade.";
 const CHANGELOG_SOCIAL_IMAGE: PageSocialImage = {
   path: "/social/changelog.jpg",

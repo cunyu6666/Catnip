@@ -130,10 +130,3 @@ export const LANDING_PERSIST_SENDERS = {
 } satisfies Record<string, LandingPersistSender>;
 
 export type LandingTeamsOfferId = "servers" | "environments" | "integrations" | "support";
-
-export const LANDING_TEAMS_OFFER_IDS: readonly LandingTeamsOfferId[] = [
-  "servers",
-  "environments",
-  "integrations",
-  "support",
-];
