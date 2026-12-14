@@ -308,6 +308,11 @@ import {
   CACHE_EXPIRY_COMPACTION_ROUTES,
 } from "@openbot/contracts/team-protocol/cache-expiry-compaction-v1";
 import {
+  CATUI_SETTINGS_CAPABILITY,
+  CATUI_SETTINGS_CODECS,
+  CATUI_SETTINGS_ROUTE,
+} from "@openbot/contracts/team-protocol/catui-settings-v1";
+import {
   CHANNEL_COMPACT_AVAILABILITY_CAPABILITY,
   CHANNEL_COMPACT_AVAILABILITY_ROUTE,
   decodeChannelCompactAvailability,
@@ -845,6 +850,7 @@ import {
   cacheExpiryCompactionControl,
   createCacheExpiryCompactionPreferenceStore,
 } from "../src/main/cache-expiry-compaction-preference-store";
+import { CatuiSettingsStore } from "../src/main/catui-settings-store";
 import { createChannelFolders } from "../src/main/channel-folders";
 import {
   claudeCompactWindowControl,
@@ -3236,6 +3242,26 @@ const nearWallet: TeamApiNearWallet = {
 await Effect.runPromise(vault.load());
 const providerCredentials = new ProviderCredentialStore(join(root, "provider-credentials.json"), fakeCipher);
 await Effect.runPromise(providerCredentials.load());
+const catuiPath = join(root, "catui-connection-v1.bin");
+const catuiSecret = "catui-fixture-api-key";
+const catuiModels: (string | null)[] = [];
+let catuiTests = 0;
+function createCatuiSettings(cipher = fakeCipher) {
+  return new CatuiSettingsStore(
+    catuiPath,
+    cipher,
+    (connection) => {
+      catuiModels.push(connection?.model ?? null);
+    },
+    async (connection) => {
+      catuiTests++;
+      assert.equal(connection.apiKey, catuiSecret);
+      if (connection.model === "bad") throw new Error(connection.apiKey);
+    },
+  );
+}
+const catuiSettings = createCatuiSettings();
+await runCauseEffect(catuiSettings.load());
 const providerEnvironment = providerEnvironmentControl(
   createProviderEnvironmentPreferenceStore(join(root, "provider-environment.json")),
   providerCredentials,
@@ -4107,6 +4133,7 @@ try {
         get: () => ({ ttl: "1h" as const }),
         set: (ttl) => Effect.succeed({ ttl }),
       },
+      catuiSettings,
       providerEnvironment,
       providerDetection: {
         detection: {
@@ -14698,6 +14725,92 @@ try {
   }
 
   {
+    const setup = { protocol: TEAM_PROTOCOL_V10, capabilities: [CATUI_SETTINGS_CAPABILITY], token: adaToken };
+    const post = (json: unknown, overrides: CallOptions = {}) =>
+      call("POST", CATUI_SETTINGS_ROUTE, { ...setup, ...overrides, json });
+    const empty = { baseUrl: "", model: "", hasApiKey: false, revision: 0 };
+    const save = { kind: "save", revision: 0, baseUrl: "https://example.test/v1", model: "first", apiKey: catuiSecret };
+    const before = await post({ kind: "read" });
+    const memberRead = await post({ kind: "read" }, { token: bobToken });
+    const memberSave = await post(save, { token: bobToken });
+    const unsupported = await post(save, { capabilities: [] });
+    const invalidUrl = await post({ ...save, baseUrl: "https://user:pass@example.test/v1" });
+    check(
+      "Only an administrator or owner with catui-settings-v1 can manage the shared connection",
+      isDeepStrictEqual(before.body, empty) &&
+        memberRead.status === 403 &&
+        memberSave.status === 403 &&
+        unsupported.status === 400 &&
+        invalidUrl.status === 400,
+    );
+    const saved = await post(save);
+    const read = await post({ kind: "read" }, { token: owner.sessionToken });
+    const expected = { revision: 1, baseUrl: save.baseUrl, model: save.model, hasApiKey: true };
+    const codec = CATUI_SETTINGS_CODECS.get(CATUI_SETTINGS_ROUTE);
+    check(
+      "The host returns only public connection fields and writes the cipher output",
+      isDeepStrictEqual(saved.body, expected) &&
+        isDeepStrictEqual(read.body, expected) &&
+        isDeepStrictEqual(codec?.response(200, { ...expected, apiKey: catuiSecret }), expected) &&
+        !readFileSync(catuiPath).includes(catuiSecret) &&
+        catuiModels.at(-1) === "first",
+    );
+    const second = { ...save, revision: 1, apiKey: null, model: "second" };
+    const changed = { ...second, baseUrl: "https://example.test/other/v1" };
+    const changedTest = await post({ ...changed, kind: "test" });
+    const changedSave = await post(changed);
+    const failedTest = await post({ ...second, kind: "test", model: "bad" });
+    const tested = await post({ ...second, kind: "test" });
+    check(
+      "A test uses the saved key only at the saved address, hides provider errors and preserves the model",
+      catuiTests === 2 &&
+        changedTest.status === 400 &&
+        changedSave.status === 400 &&
+        failedTest.status === 400 &&
+        !failedTest.text.includes(catuiSecret) &&
+        isDeepStrictEqual(tested.body, expected) &&
+        catuiModels.at(-1) === "first",
+    );
+    const unavailable = createCatuiSettings({
+      ...fakeCipher,
+      encrypt: () => {
+        throw new Error("Storage unavailable");
+      },
+    });
+    await runCauseEffect(unavailable.load());
+    await assert.rejects(runCauseEffect(unavailable.execute({ ...second, kind: "save" })));
+    check(
+      "A cipher failure preserves the active connection, revision and file",
+      isDeepStrictEqual(await runCauseEffect(unavailable.execute({ kind: "read" })), expected) &&
+        catuiModels.at(-1) === "first" &&
+        existsSync(catuiPath),
+    );
+    const writes = await Promise.all([post(second), post(second)]);
+    const staleClear = await post({ kind: "clear", revision: 1 });
+    const reloaded = createCatuiSettings();
+    await runCauseEffect(reloaded.load());
+    const current = await runCauseEffect(reloaded.execute({ kind: "read" }));
+    check(
+      "One concurrent write succeeds, a stale clear fails and restart restores the saved model",
+      writes.filter((reply) => reply.status === 200).length === 1 &&
+        writes.some((reply) => reply.status === 409) &&
+        staleClear.status === 409 &&
+        current.revision === 2 &&
+        current.hasApiKey &&
+        catuiModels.at(-1) === "second",
+    );
+    const cleared = await post({ kind: "clear", revision: 2 });
+    const restarted = createCatuiSettings();
+    await runCauseEffect(restarted.load());
+    check(
+      "Clearing removes the connection and preserves the revision after restart",
+      isDeepStrictEqual(cleared.body, { ...empty, revision: 3 }) &&
+        catuiModels.at(-1) === null &&
+        isDeepStrictEqual(await runCauseEffect(restarted.execute({ kind: "read" })), cleared.body),
+    );
+  }
+
+  {
     const setup = { token: adaToken, protocol: TEAM_PROTOCOL_V9, capabilities: [PROVIDER_ENVIRONMENT_CAPABILITY] };
     const secret = "proxy-secret-e2e-1";
     const compatibility = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V9 });
@@ -19520,7 +19633,7 @@ try {
         field(lockedSetup, "model") === "models/gemini-4-live" &&
         functions.length === 1 &&
         field(functions[0], "name") === "ask_agent" &&
-        String(field(lockedSetup, "systemInstruction", "parts", 0, "text")).includes('OpenBot agent "Ada"') &&
+        String(field(lockedSetup, "systemInstruction", "parts", 0, "text")).includes('Catnip agent "Ada"') &&
         isDeepStrictEqual(clientSetup, { setup: lockedSetup }) &&
         !JSON.stringify(started.body).includes("gemini-test-key"),
       [summary(started), tokenRequest?.path, field(tokenRequest?.body, "uses")],

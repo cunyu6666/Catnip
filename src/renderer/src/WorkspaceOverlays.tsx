@@ -1056,6 +1056,7 @@ function ServerSettings() {
           claudeUserSetup={{}}
           promptSuggestions={{}}
           compactionSizes={{}}
+          catuiSettings={(command, serverId) => window.openbot.hostAdmin.catuiSettings(command, serverId)}
           providerEnvironment={{}}
           hostModelVisibility={{}}
           hostDefaultProvider={{}}

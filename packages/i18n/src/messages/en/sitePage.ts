@@ -6,7 +6,7 @@ export const messages = defineMessages("sitePage", {
     "Check your connection and reload the page. If it still does not load, go back to the home page.",
   "sitePage.error.reload": "Reload page",
   "sitePage.error.home": "Back to home",
-  "sitePage.join.title": "Join an Catnip server",
+  "sitePage.join.title": "Join a Catnip server",
   "sitePage.join.description": "Open a private server invitation in Catnip.",
   "sitePage.join.eyebrow": "Private invitation",
   "sitePage.join.intro":
@@ -235,14 +235,14 @@ export const messages = defineMessages("sitePage", {
   "sitePage.marketplace.agents.description":
     "Agents that people made in Catnip. Add one to Catnip with its skills and routines.",
   "sitePage.marketplace.skills.title": "Skills — Catnip Marketplace",
-  "sitePage.marketplace.skills.description": "Skills that an Catnip agent can use. Add one to Catnip.",
+  "sitePage.marketplace.skills.description": "Skills that a Catnip agent can use. Add one to Catnip.",
   "sitePage.marketplace.apps.title": "Apps — Catnip Marketplace",
   "sitePage.marketplace.apps.description":
-    "Apps and tools that an Catnip agent can use. Open an app in Catnip, and decide there what it connects to.",
+    "Apps and tools that a Catnip agent can use. Open an app in Catnip, and decide there what it connects to.",
   "sitePage.marketplace.agentTitle": "{name} — Catnip agent",
   "sitePage.marketplace.skillTitle": "{name} — Catnip skill",
-  "sitePage.marketplace.agentImageAlt": "{name}, an Catnip agent by {creator}",
-  "sitePage.marketplace.skillImageAlt": "{name}, an Catnip skill by {creator}",
+  "sitePage.marketplace.agentImageAlt": "{name}, a Catnip agent by {creator}",
+  "sitePage.marketplace.skillImageAlt": "{name}, a Catnip skill by {creator}",
   "sitePage.marketplace.categories": "Categories",
   "sitePage.marketplace.allCategories": "All",
   "sitePage.marketplace.searchAgents": "Search agents",
@@ -413,7 +413,7 @@ export const messages = defineMessages("sitePage", {
   "sitePage.landing.faq.plans.question": "Can I use my ChatGPT or Claude plan?",
   "sitePage.landing.faq.plans.answer":
     "Yes. Codex signs in with your ChatGPT plan, and Claude Code with your Claude plan. Gemini uses a Google AI Pro or Ultra plan. OpenCode has free models that need no account.",
-  "sitePage.landing.faq.models.question": "Which AI models can Catnip use?",
+  "sitePage.landing.faq.models.question": "Which AI models ca Catnip use?",
   "sitePage.landing.faq.models.answer":
     "Codex, Claude Code, Gemini, Grok, OpenCode, Cursor, Cline, Muse Code and Pi, and Inception's Mercury models. You can also run any agent that speaks the Agent Client Protocol, such as Goose or Qwen Code, connect any OpenAI-compatible endpoint, and use local models in Ollama or LM Studio.",
   "sitePage.landing.faq.limit.question": "What happens when my plan reaches its limit?",

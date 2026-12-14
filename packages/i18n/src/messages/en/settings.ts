@@ -298,7 +298,7 @@ export const messages = defineMessages("settings", {
   "settings.notificationRules.noteServer": "Agents on this server use this choice unless they have their own.",
   "settings.notificationRules.noteAgent": "Also in the agent's settings.",
   "settings.notificationRules.removeException": "Remove exception",
-  "settings.notificationRules.olderServers": "These servers need an Catnip update for the choices above.",
+  "settings.notificationRules.olderServers": "These servers need a Catnip update for the choices above.",
   "settings.desktopNotifications.title": "Desktop notifications",
   "settings.desktopNotifications.description": "Show a notification when an agent needs attention.",
   "settings.notificationPreview.title": "Show message preview",

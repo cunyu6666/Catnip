@@ -293,6 +293,7 @@ import type {
 } from "./ipc-browser-proxies";
 import type { LocalBrowserSecretResponse } from "./ipc-browser-secret";
 import type { CacheExpiryCompactionSetting } from "./ipc-cache-expiry-compaction";
+import type { CatuiSettings, CatuiSettingsCommand } from "./ipc-catui-settings";
 import type {
   BrowseChannelFoldersInput,
   ChannelFolderChange,
@@ -1509,6 +1510,7 @@ export const IPC_ENDPOINTS = {
     setContextCompactionSize: scopedRequest<ContextCompactionSizeUpdate, ContextCompactionSizes, "required">()(
       "host-admin:set-context-compaction-size",
     ),
+    catuiSettings: scopedRequest<CatuiSettingsCommand, CatuiSettings, "required">()("host-admin:catui-settings"),
     getProviderEnvironment: scopedRequest<ProviderEnvironmentProvider, ProviderEnvironment, "required">()(
       "host-admin:get-provider-environment",
     ),

@@ -1,22 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <title>OpenBot</title>
-  <defs>
-    <linearGradient id="background" x1="160" y1="96" x2="864" y2="928" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#202426"/>
-      <stop offset="1" stop-color="#090b0c"/>
-    </linearGradient>
-    <linearGradient id="mark" x1="300" y1="260" x2="742" y2="778" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ffb04d"/>
-      <stop offset="1" stop-color="#e98427"/>
-    </linearGradient>
-    <filter id="shadow" x="190" y="190" width="660" height="680" filterUnits="userSpaceOnUse">
-      <feDropShadow dx="0" dy="34" stdDeviation="34" flood-color="#000" flood-opacity=".38"/>
-    </filter>
-  </defs>
-  <rect x="52" y="52" width="920" height="920" rx="214" fill="url(#background)"/>
-  <rect x="53" y="53" width="918" height="918" rx="213" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>
-  <g filter="url(#shadow)">
-    <path d="M494 238c133-6 249 83 271 220 25 152-77 288-230 310-156 22-288-80-295-231-7-145 104-292 254-299Z" fill="url(#mark)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 240 240">
+  <title>Catnip</title>
+<rect width="240" height="240" rx="50" fill="#d6adf2"/>
+  <g fill="none" stroke="#040007" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="111 75 94 78 57 51 52 50 50 54 51 108 45 123 44 137 47 151 56 164 71 175 92 182 120 184 120 163 112 156 128 156 120 163"/>
+    <polyline points="129 75 146 78 183 51 188 50 190 54 189 108 195 123 196 137 193 151 184 164 169 175 148 182 120 184 120 163 128 156 112 156 120 163"/>
+    <polyline points="75 127 79 120 85 117 91 117 97 120 101 127"/>
+    <polyline points="165 127 161 120 155 117 149 117 143 120 139 127"/>
   </g>
-  <path d="M398 415c25 25 38 51 44 83M568 398c25 25 38 51 44 83" fill="none" stroke="#1b1d1e" stroke-linecap="round" stroke-width="34"/>
 </svg>

@@ -5217,7 +5217,7 @@ const NO_RESULT_FILE_LIMIT = 8;
 const NO_RESULT_TEXT_LIMIT = 160;
 const NO_REPLY_NOTE = [
   "Status: no reply",
-  "Result: OpenBot note, not written by this teammate: the teammate read your message and ended its turn without a reply. Do not send this message again.",
+  "Result: Catnip note, not written by this teammate: the teammate read your message and ended its turn without a reply. Do not send this message again.",
   "Evidence: none",
 ].join("\n");
 
@@ -5242,7 +5242,7 @@ function noResultNote(
   if (lines.length === 0 && withoutEvidence !== null) return withoutEvidence;
   return [
     "Status: blocked",
-    "Result: OpenBot note, not written by this teammate: the teammate's turn ended with no written result and no error. The requested work can be unfinished.",
+    "Result: Catnip note, not written by this teammate: the teammate's turn ended with no written result and no error. The requested work can be unfinished.",
     `Evidence: ${lines.length > 0 ? lines.join(" ") : "none"}`,
     `Unblock: ${unblock}`,
   ].join("\n");
@@ -5444,7 +5444,7 @@ const ENDED_TASK_REPORT_REASON_LIMIT = 2_000;
 function endedTaskReportNote(reason: string | null, fallback: string): string {
   return [
     "Status: blocked",
-    `Result: OpenBot note, not written by this teammate: the task for this request ended, but the teammate's turn that read its result ended before the teammate answered. ${(reason ?? fallback).slice(0, ENDED_TASK_REPORT_REASON_LIMIT)}`,
+    `Result: Catnip note, not written by this teammate: the task for this request ended, but the teammate's turn that read its result ended before the teammate answered. ${(reason ?? fallback).slice(0, ENDED_TASK_REPORT_REASON_LIMIT)}`,
     "Evidence: none",
     "Unblock: The teammate's chat has the task result. Send the request again if you still need the answer.",
   ].join("\n");

@@ -10,6 +10,7 @@ import { useState } from "react";
 import { View } from "react-native";
 import { useCSSVariable, useUniwind } from "uniwind";
 import { showFailureAlert } from "@/features/analytics/failure-reports";
+import { CatuiSettingsForm } from "@/features/servers/components/catui-settings-form";
 import { ProviderMark } from "@/features/servers/components/provider-mark";
 import { ProviderSettingSection } from "@/features/servers/components/provider-setting-section";
 import { ServerLoadFailedView } from "@/features/servers/components/server-load-failed-view";
@@ -23,6 +24,7 @@ import {
 } from "@/features/servers/model/provider-admin";
 import {
   useHostProviderDefault,
+  useProviderAdmin,
   useServerCustomAgents,
   useServerCustomProviders,
   useServerProviders,
@@ -45,9 +47,15 @@ export function providerStatusLabel(row: ProviderRow, { t, format }: Pick<Mobile
 }
 
 export function ServerProvidersScreen() {
+  const { serverId } = useLocalSearchParams<{ serverId: string }>();
+  const { admin } = useProviderAdmin(serverId);
+  if (admin?.catuiSettings) return <CatuiSettingsForm key={serverId} request={admin.catuiSettings} />;
+  return <ProviderList serverId={serverId} />;
+}
+
+function ProviderList({ serverId }: { serverId: string }) {
   const text = useText();
   const { t, errorMessage } = text;
-  const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const { available, admin, status, runtimes, rows, applyRuntimes } = useServerProviders(serverId);
   const [checking, setChecking] = useState(false);
   const [checkResult, setCheckResult] = useState<string | null>(null);

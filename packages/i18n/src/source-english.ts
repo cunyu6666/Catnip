@@ -5,6 +5,7 @@ export type SourceMessages = typeof en;
 
 export const sourceText: Translate<SourceMessages> = createTranslate({
   source: en,
+  wireFormat: true,
   locale: "en",
   sourceLocale: "en",
 });

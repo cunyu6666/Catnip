@@ -2,32 +2,15 @@ import type { AgentProviderId, AppSetupState } from "@openbot/contracts/ipc";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { FirstRunFlow, type FirstRunFlowProps } from "../src/features/onboarding/FirstRunFlow";
-import { FakeProviderDownloads, lazyProviderAgentStatus, MockedOnboardingApi } from "./onboarding-fixture";
+import { MockedOnboardingApi } from "./onboarding-fixture";
 
 const setupState: AppSetupState = { completed: false, preferredProvider: null, preferredModel: null };
 
-function NewComputerFirstRun(props: { args: FirstRunFlowProps; downloaded?: boolean; tickMs?: number }) {
-  return (
-    <FakeProviderDownloads
-      downloaded={props.downloaded}
-      tickMs={props.tickMs}
-      render={(fake) => (
-        <MockedOnboardingApi permissions>
-          <FirstRunFlow {...props.args} {...fake} />
-        </MockedOnboardingApi>
-      )}
-    />
-  );
-}
-
 const args: FirstRunFlowProps = {
   state: setupState,
-  agentStatus: lazyProviderAgentStatus,
   platform: "darwin",
   onSave: fn(async (_provider: AgentProviderId) => undefined),
   onAnalyticsChoice: fn(),
-  onAddCustomProvider: fn(async () => "restarted" as const),
-  customProviders: [],
 };
 
 const meta = {
@@ -45,7 +28,11 @@ const meta = {
       },
     },
   },
-  render: (storyArgs) => <NewComputerFirstRun args={storyArgs} />,
+  render: (storyArgs) => (
+    <MockedOnboardingApi permissions>
+      <FirstRunFlow {...storyArgs} />
+    </MockedOnboardingApi>
+  ),
 } satisfies Meta<typeof FirstRunFlow>;
 
 export default meta;
@@ -59,14 +46,6 @@ export const ChoiceNarrow: Story = {
 
 export const ChoiceWithoutComputerStep: Story = {
   args: { platform: "linux" },
-};
-
-export const SubscriptionPath: Story = {
-  render: (storyArgs) => <NewComputerFirstRun args={storyArgs} downloaded />,
-};
-
-export const FreeStillDownloading: Story = {
-  render: (storyArgs) => <NewComputerFirstRun args={storyArgs} tickMs={600} />,
 };
 
 export const FinishFails: Story = {

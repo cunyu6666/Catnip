@@ -29,6 +29,9 @@ export function resolveCreationModel(
   development: DevelopmentCreation | null = null,
 ): CreationModelChoice | null {
   const modelOptions = listedOptions.filter((option) => option.listing !== "kept");
+  const shared = modelOptions.find((option) => option.provider === "catui");
+  if (shared) return { provider: "catui", model: shared.id };
+  if (status?.providers?.some((row) => row.id === "catui")) return null;
   const preferred = setup?.preferredProvider ?? null;
   const developmentStart = development !== null && (preferred ?? "codex") === "codex" && !setup?.preferredModel;
   const start = developmentStartingModel({

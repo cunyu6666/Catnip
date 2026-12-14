@@ -33,7 +33,7 @@ function mark(color: IconColor, shape: IconShape, x: number, y: number): string 
     `<g transform="translate(${x} ${y})">`,
     `<rect width="${APP_LOGO_SIZE}" height="${APP_LOGO_SIZE}" rx="${corner}" fill="${FILL[color]}"/>`,
     `<g fill="none" stroke="${EYE[color]}" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">`,
-    `<polyline points="${APP_LOGO_EYE_POINTS.left}"/><polyline points="${APP_LOGO_EYE_POINTS.right}"/>`,
+    ...Object.values(APP_LOGO_EYE_POINTS).map((points) => `<polyline points="${points}"/>`),
     "</g></g>",
   ].join("");
 }

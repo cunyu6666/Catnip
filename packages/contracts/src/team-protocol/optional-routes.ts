@@ -59,6 +59,7 @@ import { BROWSER_TEACH_CODECS } from "./browser-teach-v1";
 import { BROWSER_USER_CONTROL_CODECS } from "./browser-user-control-v1";
 import { BROWSING_MEMORY_CODECS } from "./browsing-memory-v1";
 import { CACHE_EXPIRY_COMPACTION_CODECS } from "./cache-expiry-compaction-v1";
+import { CATUI_SETTINGS_CODECS } from "./catui-settings-v1";
 import { CHANNEL_COMPACT_AVAILABILITY_CODECS } from "./channel-compact-availability-v1";
 import { CHANNEL_FOLDERS_CODECS } from "./channel-folders-v1";
 import { CHAT_COLORS_CODECS } from "./chat-colors-v1";
@@ -333,6 +334,7 @@ const CODECS: ReadonlyMap<string, OptionalRouteCodec> = new Map([
   ...GOOGLE_APPS_USAGE_CODECS,
   ...MEDIA_APPROVAL_CHOICE_CODECS,
   ...CREDITS_HOLD_OWN_CODECS,
+  ...CATUI_SETTINGS_CODECS,
   ...PROVIDER_ENVIRONMENT_CODECS,
   ...PROVIDER_ACCOUNT_MODELS_CODECS,
   ...PROVIDER_ACCOUNT_POOL_CODECS,

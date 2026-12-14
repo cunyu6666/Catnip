@@ -4,7 +4,7 @@ import { Toaster, toast } from "@openbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createSignal, onCleanup, untrack } from "solid-js";
 import { fn } from "storybook/test";
-import type { FirstRunFlowProps } from "../src/features/onboarding/FirstRunFlow";
+import type { SetupProviderProps } from "../src/features/onboarding/SetupProviderPicker";
 import { providerKeyApi } from "../src/features/settings/provider-key-api";
 import { STORY_AGENT_STATUS } from "./fixtures";
 import { createMockOpenBot } from "./mock-openbot";
@@ -119,7 +119,7 @@ export function MockedOnboardingApi(props: { permissions?: boolean; children: JS
 }
 
 type FakeProviderArgs = Pick<
-  FirstRunFlowProps,
+  SetupProviderProps,
   | "agentStatus"
   | "providerRuntimeStatuses"
   | "providerAvailableVersions"

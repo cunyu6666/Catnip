@@ -2,6 +2,12 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/common";
 
 export const messages = {
+  "common.catuiTitle": "Catui · BYOK",
+  "common.catuiAbout":
+    "เอเจนต์ทั้งหมดใช้การเชื่อมต่อที่รองรับ OpenAI Chat Completions และโมเดลเดียวกัน การทดสอบการเชื่อมต่ออาจมีค่าบริการโมเดล",
+  "common.catuiKeep": "เว้นว่างไว้เพื่อใช้คีย์เดิม",
+  "common.catuiClear": "นำการเชื่อมต่อของเอเจนต์ทั้งหมดออกหรือไม่",
+  "common.catuiReload": "โหลดการตั้งค่าใหม่",
   "common.cancel": "ยกเลิก",
   "common.save": "บันทึก",
   "common.close": "ปิด",

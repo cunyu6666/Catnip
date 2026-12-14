@@ -438,7 +438,7 @@ export const messages = defineMessages("connector", {
   "connector.whatsapp.keep": "Keep linked",
   "connector.whatsapp.close": "Close",
   "connector.whatsappAgent.description":
-    "Talk to an Catnip agent in your own WhatsApp chat. It cannot post in groups. WhatsApp gives each agent a key in Settings > Agents.",
+    "Talk to a Catnip agent in your own WhatsApp chat. It cannot post in groups. WhatsApp gives each agent a key in Settings > Agents.",
   "connector.whatsappAgent.descriptionHost":
     "Talk to an agent on this server in your own WhatsApp chat. It cannot post in groups. WhatsApp gives each agent a key in Settings > Agents.",
   "connector.whatsappAgent.summary": {

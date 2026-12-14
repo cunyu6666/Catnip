@@ -23,7 +23,7 @@ const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeCodex = join(root, "codex");
 const fakeLog = join(root, "codex.jsonl");
-const NOTE_MARKER = "OpenBot note, not a message from the user";
+const NOTE_MARKER = "Catnip note, not a message from the user";
 const CHECK_MARKER = "OpenBot finish check";
 const CUT_OFF = "Incomplete response returned, reason: max_messages";
 

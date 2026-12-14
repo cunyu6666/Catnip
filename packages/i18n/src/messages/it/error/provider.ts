@@ -2,6 +2,11 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
+  "error.provider.catuiStorage": "Impossibile leggere o salvare la connessione cifrata.",
+  "error.provider.catuiConflict": "La connessione è cambiata. Ricarica le impostazioni e riprova.",
+  "error.provider.catuiUrl": "Usa un URL di base HTTPS come https://api.openai.com/v1 o HTTP su localhost.",
+  "error.provider.catuiKey": "Inserisci una chiave API per questo indirizzo.",
+  "error.provider.catuiTest": "Connessione non riuscita. Controlla indirizzo, modello e chiave API.",
   "error.provider.mcpConfig":
     "Catnip non è riuscito a registrare i server MCP nella configurazione di Codex. Controlla che il tuo config.toml di Codex sia valido e scrivibile, poi riavvia Catnip.",
   "error.provider.computerUseConfig":

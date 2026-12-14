@@ -372,14 +372,6 @@
   order: -1;
 }
 
-.onboarding-next-reason {
-  margin: 0;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
-  line-height: 1.45;
-  text-align: center;
-}
-
 @media (max-width: 620px) {
   .onboarding-shell {
     padding: 48px 18px;
@@ -745,18 +737,6 @@ html:active-view-transition-type(open)::view-transition-new(*) {
   font-weight: var(--openbot-weight-medium);
 }
 
-.first-run-choice-logos {
-  display: flex;
-  gap: 6px;
-}
-
-.first-run-choice-logo {
-  width: 16px;
-  height: 16px;
-  overflow: visible;
-  fill: var(--openbot-provider-current);
-}
-
 .first-run-existing-mark {
   --server-plush-logo-size: 32px;
   flex: none;
@@ -783,10 +763,6 @@ html:active-view-transition-type(open)::view-transition-new(*) {
   height: 16px;
   flex: none;
   color: var(--openbot-text-dim);
-}
-
-.first-run-choice-reason {
-  margin-top: var(--openbot-space-3);
 }
 
 .first-run-choice-improve {

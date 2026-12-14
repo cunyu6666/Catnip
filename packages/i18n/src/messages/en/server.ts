@@ -33,7 +33,7 @@ export const messages = defineMessages("server", {
 
   "server.status.steps": "Connection steps",
   "server.status.updateCause": "{name} restarts to install Catnip {version}.",
-  "server.status.updateCauseNoVersion": "{name} restarts to install an Catnip update.",
+  "server.status.updateCauseNoVersion": "{name} restarts to install a Catnip update.",
   "server.status.wakeCause": "{name} was stopped. Catnip starts it again.",
   "server.status.connectCause": "This app connects to {name}.",
   "server.status.connectionCause": "This app lost its connection to {name}. It connects again automatically.",
@@ -165,7 +165,7 @@ export const messages = defineMessages("server", {
   "server.add.limit.manage": "Manage servers",
   "server.upsell.modal.title": "Routines stop when your computer sleeps",
   "server.upsell.modal.description":
-    "{name} runs only while your computer is on. An Catnip server keeps it running 24/7.",
+    "{name} runs only while your computer is on. A Catnip server keeps it running 24/7.",
   "server.upsell.modal.computer": "Your computer",
   "server.upsell.modal.server": "Catnip server",
   "server.upsell.modal.running": "Running",
@@ -178,8 +178,8 @@ export const messages = defineMessages("server", {
     one: "{count} routine needs {server} on",
     other: "{count} routines need {server} on",
   },
-  "server.upsell.notice.description": "An Catnip server runs them 24/7.",
-  "server.upsell.offline": "An Catnip server stays on 24/7, so routines keep running.",
+  "server.upsell.notice.description": "A Catnip server runs them 24/7.",
+  "server.upsell.offline": "A Catnip server stays on 24/7, so routines keep running.",
   "server.upsell.seePlans": "See plans",
   "server.upsell.notNow": "Not now",
   "server.upgrade.title": "Your agents are running out of space",

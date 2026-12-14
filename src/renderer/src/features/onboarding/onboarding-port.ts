@@ -1,6 +1,7 @@
 import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
 
 export interface OnboardingPort {
+  hostAdmin: Pick<OpenBotDesktopApi["hostAdmin"], "catuiSettings">;
   getSetupState: OpenBotDesktopApi["getSetupState"];
   saveSetup: OpenBotDesktopApi["saveSetup"];
   onSetupState: OpenBotDesktopApi["onSetupState"];

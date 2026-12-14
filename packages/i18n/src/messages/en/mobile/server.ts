@@ -260,7 +260,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.hosted.stepActive": "in progress",
   "mobile.server.hosted.stepPending": "not started",
   "mobile.server.hosted.stepFailed": "failed",
-  "mobile.server.scan.notInvitation": "This QR code is not an Catnip invitation.",
+  "mobile.server.scan.notInvitation": "This QR code is not a Catnip invitation.",
   "mobile.server.scan.title": "Scan invitation",
   "mobile.server.role.owner": "owner",
   "mobile.server.role.admin": "admin",

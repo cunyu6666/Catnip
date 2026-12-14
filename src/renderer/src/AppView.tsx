@@ -4,11 +4,9 @@ import { useText } from "@openbot/ui/text";
 import { createEffect, createMemo, createSignal, Loading, Show } from "solid-js";
 import { appPort } from "./app-port";
 import { useAuth } from "./features/account/account-context";
-import { useProviderDetection } from "./features/custom-providers/provider-detection-context";
 import { createLanguageStep } from "./features/onboarding/language-step";
 import { useSetup } from "./features/onboarding/onboarding-context";
 import { SetupReadError } from "./features/onboarding/SetupReadError";
-import { useSetupProviderProps } from "./features/onboarding/setup-provider-props";
 import { useServerScope } from "./features/servers/server-scope";
 import { useServerSelection } from "./features/servers/server-selection";
 import { useServers } from "./features/servers/servers-context";
@@ -42,8 +40,6 @@ export function AppAccessGate() {
   const auth = useAuth();
   const setup = useSetup();
   const scope = useServerScope();
-  const setupProviders = useSetupProviderProps();
-  const detection = useProviderDetection();
   const settings = useSettings();
   const { joinRemoteDuringSetup, openServerDuringSetup } = useServerSelection();
   const { servers } = useServers();
@@ -159,7 +155,6 @@ export function AppAccessGate() {
                       fallback={
                         <Loading fallback={<LoadingScreen />}>
                           <FirstRunFlow
-                            {...setupProviders}
                             state={
                               setup.setupState() ?? { completed: false, preferredProvider: null, preferredModel: null }
                             }
@@ -171,7 +166,6 @@ export function AppAccessGate() {
                                 { analyticsChosen: chosen },
                               )
                             }
-                            onProviderStepShown={detection.scanOnce}
                             logoVariant={platform.appInfo()?.variant ?? "production"}
                             existingServers={accountServers()}
                             onOpenServer={openServerDuringSetup}
@@ -181,7 +175,6 @@ export function AppAccessGate() {
                     >
                       <Loading fallback={<LoadingScreen />}>
                         <InitialSetup
-                          {...setupProviders}
                           state={
                             setup.setupState() ?? { completed: false, preferredProvider: null, preferredModel: null }
                           }

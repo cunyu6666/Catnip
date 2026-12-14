@@ -5,8 +5,8 @@ working directory and a conversation, then use a shared channel when agents need
 
 ## What you can do
 
-- Connect Codex, Claude Code, and other supported agent CLIs. Use a custom ACP agent to bring your
-  own runtime.
+- Set one OpenAI-compatible Chat Completions base URL, API key, and model in Server settings.
+  All agents on that host use the same connection. A connection test sends a billable request.
 - Give agents separate workspaces, instructions, and queues. Review delegated work, pause a task,
   or reassign it from a shared channel.
 - Share files or a selected area of your screen with an agent. Use the embedded browser when a task
@@ -16,15 +16,24 @@ working directory and a conversation, then use a shared channel when agents need
 
 ## Development
 
-Install Node.js 24, Bun 1.4.2, and the agent CLI you want to use. Set up that CLI with its provider
-before sending a task from Catnip.
+Install Node.js 24 and Bun 1.4.2. For local development, install the Catui SDK next to the host
+worker. The SDK runs in a separate process. It needs no CLI login or ACP server.
 
 ```sh
 git clone https://github.com/cunyu6666/Catnip.git
 cd Catnip
 bun install --frozen-lockfile
+npm install --prefix runtime/catui --no-save --ignore-scripts catui-agent@1.2.34
 bun run dev
 ```
+
+In the setup screen, save your base URL (for example, `https://api.openai.com/v1`), model ID,
+and key. The host encrypts the connection. A new address requires a new key. Changes apply on the
+next turn. Only owners and admins can edit a remote connection. Update the host for remote setup.
+
+The desktop package contains the worker only. For a private build, install the SDK under
+`resources/runtime/catui/node_modules` beside the worker. The SDK uses GPL-3.0. Distribution
+of a combined package requires a license review.
 
 ### Commands
 
@@ -34,6 +43,7 @@ bun run dev
 | `bun run dev:status` | List the development processes. |
 | `bun run dev:stop` | Stop the development processes. |
 | `bun run dev:bootstrap` | Set up a new Git worktree for development. |
+| `bun run scripts/catui-e2e.ts` | Check the SDK with a local model simulator and temporary keys. |
 
 See the [architecture guide](docs/ARCHITECTURE.md) for the desktop, clients, and shared packages.
 The [self-hosting guide](docs/self-hosted-server.md) explains the host setup.

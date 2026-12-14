@@ -2,6 +2,11 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
+  "error.provider.catuiStorage": "לא ניתן לקרוא או לשמור את החיבור המוצפן.",
+  "error.provider.catuiConflict": "החיבור השתנה. יש לטעון מחדש את ההגדרות ולנסות שוב.",
+  "error.provider.catuiUrl": "יש להשתמש בכתובת בסיס HTTPS כמו https://api.openai.com/v1 או ב־HTTP ב־localhost.",
+  "error.provider.catuiKey": "יש להזין מפתח API לכתובת הזו.",
+  "error.provider.catuiTest": "החיבור נכשל. יש לבדוק את הכתובת, המודל ומפתח ה־API.",
   "error.provider.mcpConfig":
     "Catnip לא הצליח לרשום שרתי MCP בהגדרות של Codex. יש לוודא שהקובץ config.toml של Codex תקין וניתן לכתיבה, ואז להפעיל מחדש את Catnip.",
   "error.provider.computerUseConfig":

@@ -84,6 +84,7 @@ import {
   type BusyMessageModePreference,
   browserProxyAddressText,
   type CacheExpiryCompactionSetting,
+  type CatuiSettings,
   type CentralAuthState,
   CHANNEL_FOLDER_LIMIT,
   type ChannelFolderChange,
@@ -593,6 +594,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
       tokens: provider === "claude" ? DEFAULT_CLAUDE_COMPACT_WINDOW.tokens : DEFAULT_CONTEXT_COMPACTION_SIZE,
     })),
   };
+  const catuiSettings = new Map<string, CatuiSettings>();
   const providerVariables = new Map<
     ProviderEnvironmentProvider,
     { name: string; value: string; sensitive: boolean }[]
@@ -4060,6 +4062,19 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
           ),
         };
         return clone(contextCompactionSizes);
+      },
+      catuiSettings: async (command, serverId) => {
+        const empty = { baseUrl: "", model: "", hasApiKey: false, revision: 0 };
+        const current = catuiSettings.get(serverId) ?? empty;
+        if (command.kind === "read") return current;
+        if (command.revision !== current.revision) throw new Error(sourceText("error.provider.catuiConflict"));
+        if (command.kind === "test") return current;
+        const next =
+          command.kind === "clear"
+            ? { ...empty, revision: current.revision + 1 }
+            : { baseUrl: command.baseUrl, model: command.model, hasApiKey: true, revision: current.revision + 1 };
+        catuiSettings.set(serverId, next);
+        return next;
       },
       getProviderEnvironment: async (provider): Promise<ProviderEnvironment> => ({
         provider,

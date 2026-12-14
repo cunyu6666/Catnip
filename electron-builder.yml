@@ -41,6 +41,8 @@ asarUnpack:
   - node_modules/@koromix/koffi-*/**/*
   - node_modules/@lydell/node-pty*/**/*
 extraResources:
+  - from: runtime/catui/worker.mjs
+    to: runtime/catui/worker.mjs
   - from: resources/managed-skills
     to: managed-skills
   - from: resources/plugin-catalog

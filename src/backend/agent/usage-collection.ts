@@ -89,14 +89,14 @@ export function collectProviderUsage(
   const value = getRecord(params, "usage");
   if (!value) return;
   const model = usage.turnModel(agent.id, session.id, turnId) ?? agent.model;
-  if (session.provider === "antigravity") {
+  if (session.provider === "antigravity" || session.provider === "catui") {
     usage.record({
       agentId: agent.id,
       sessionId: session.id,
       turnId,
       provider: session.provider,
       model,
-      counterId: `${session.id}:antigravity:${getString(params, "promptId") ?? turnId}`,
+      counterId: `${session.id}:${session.provider}:${getString(params, "promptId") ?? turnId}`,
       baseline: false,
       tokens: {
         uncachedInput: count(value.inputTokens),

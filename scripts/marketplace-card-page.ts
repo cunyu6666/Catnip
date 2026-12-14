@@ -164,7 +164,7 @@ function drawLogo(context: CanvasRenderingContext2D, x: number, y: number, size:
   context.lineWidth = 9.5;
   context.lineCap = "round";
   context.lineJoin = "round";
-  for (const points of [APP_LOGO_EYE_POINTS.left, APP_LOGO_EYE_POINTS.right]) {
+  for (const points of Object.values(APP_LOGO_EYE_POINTS)) {
     const values = points.split(/\s+/u).map(Number);
     context.beginPath();
     for (let index = 0; index + 1 < values.length; index += 2) {

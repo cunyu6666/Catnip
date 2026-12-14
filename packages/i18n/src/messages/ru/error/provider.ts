@@ -2,6 +2,11 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
+  "error.provider.catuiStorage": "Не удалось прочитать или сохранить зашифрованное подключение.",
+  "error.provider.catuiConflict": "Подключение изменилось. Обновите настройки и повторите попытку.",
+  "error.provider.catuiUrl": "Укажите базовый адрес HTTPS, например https://api.openai.com/v1, или HTTP на localhost.",
+  "error.provider.catuiKey": "Введите ключ API для этого адреса.",
+  "error.provider.catuiTest": "Ошибка подключения. Проверьте адрес, модель и ключ API.",
   "error.provider.mcpConfig":
     "Catnip не удалось зарегистрировать серверы MCP в конфигурации Codex. Проверьте, что файл config.toml Codex корректен и доступен для записи, затем перезапустите Catnip.",
   "error.provider.computerUseConfig":

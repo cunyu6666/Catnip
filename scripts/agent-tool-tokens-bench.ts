@@ -222,8 +222,8 @@ async function codexRequest(root: string) {
     assert(request, "Codex sent no model request.");
     const openbotTools = request.tools.filter((tool) => OPENBOT_NAMES.has(tool.name ?? ""));
     assert(openbotTools.length > 0, "Codex sent no openbot tools.");
-    const ownInstructions = request.developer.filter((part) => part.includes("persistent local OpenBot teammate"));
-    assert(ownInstructions.length > 0, "Codex sent no OpenBot instructions.");
+    const ownInstructions = request.developer.filter((part) => part.includes("persistent local Catnip teammate"));
+    assert(ownInstructions.length > 0, "Codex sent no Catnip instructions.");
     await writeFile(join(OUT, "codex-openbot-tools.json"), `${JSON.stringify(openbotTools, null, 2)}${NL}`);
     return {
       codexVersion: cli.version,

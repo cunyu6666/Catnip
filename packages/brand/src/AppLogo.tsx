@@ -176,11 +176,13 @@ export function AppLogo(props: AppLogoProps) {
         rx={APP_LOGO_CORNER}
         ry={APP_LOGO_CORNER}
       />
+      <polyline class="app-logo-outline" points={APP_LOGO_EYE_POINTS.left} />
+      <polyline class="app-logo-outline" points={APP_LOGO_EYE_POINTS.right} />
       <g class="app-logo-eye-motion">
-        <polyline class="app-logo-eye app-logo-eye-left" points={APP_LOGO_EYE_POINTS.left} />
+        <polyline class="app-logo-eye app-logo-eye-left" points={APP_LOGO_EYE_POINTS.leftEye} />
       </g>
       <g class="app-logo-eye-motion">
-        <polyline class="app-logo-eye app-logo-eye-right" points={APP_LOGO_EYE_POINTS.right} />
+        <polyline class="app-logo-eye app-logo-eye-right" points={APP_LOGO_EYE_POINTS.rightEye} />
       </g>
     </svg>
   );

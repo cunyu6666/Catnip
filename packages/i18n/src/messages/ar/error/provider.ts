@@ -2,6 +2,11 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
+  "error.provider.catuiStorage": "تعذرت قراءة الاتصال المشفر أو حفظه.",
+  "error.provider.catuiConflict": "تغير الاتصال. أعد تحميل الإعدادات وحاول مجددًا.",
+  "error.provider.catuiUrl": "استخدم عنوان HTTPS أساسيًا مثل https://api.openai.com/v1 أو HTTP على localhost.",
+  "error.provider.catuiKey": "أدخل مفتاح API لهذا العنوان.",
+  "error.provider.catuiTest": "فشل الاتصال. تحقق من العنوان والنموذج ومفتاح API.",
   "error.provider.mcpConfig":
     "تعذّر على Catnip تسجيل خوادم MCP في إعدادات Codex. تأكد من أن ملف config.toml الخاص بـ Codex صالح وقابل للكتابة، ثم أعد تشغيل Catnip.",
   "error.provider.computerUseConfig":

@@ -98,8 +98,7 @@ function drawLogo(canvas: SkCanvas, x: number, y: number, colors: ProfileShareCo
   stroke.setStrokeWidth(9.5);
   stroke.setStrokeCap(StrokeCap.Round);
   stroke.setStrokeJoin(StrokeJoin.Round);
-  canvas.drawPath(eyePath(APP_LOGO_EYE_POINTS.left), stroke);
-  canvas.drawPath(eyePath(APP_LOGO_EYE_POINTS.right), stroke);
+  for (const points of Object.values(APP_LOGO_EYE_POINTS)) canvas.drawPath(eyePath(points), stroke);
   canvas.restore();
 }
 

@@ -15,6 +15,7 @@ import { redactText } from "@openbot/logging";
 import { classifyFailure } from "@openbot/telemetry";
 import {
   type AgentProvider,
+  MissingCatuiSessionError,
   MissingClaudeSessionError,
   MissingPiSessionError,
   RequestTimeoutError,
@@ -332,7 +333,7 @@ export function refusedSessionFailure(
 export function isMissingProviderSessionError(error: unknown, provider: AgentProvider): boolean {
   if (error instanceof RequestError) return false;
   if (provider === "claude") return error instanceof MissingClaudeSessionError;
-  if (error instanceof MissingPiSessionError) return true;
+  if (error instanceof MissingPiSessionError || error instanceof MissingCatuiSessionError) return true;
   if (provider === "codex") return isCodexMissingThreadError(error);
   if (
     (provider !== "grok" &&

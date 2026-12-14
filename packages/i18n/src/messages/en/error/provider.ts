@@ -1,6 +1,11 @@
 import { defineMessages } from "../../../message";
 
 export const messages = defineMessages("error.provider", {
+  "error.provider.catuiStorage": "Could not read or save the encrypted connection.",
+  "error.provider.catuiConflict": "The connection changed. Reload the settings and try again.",
+  "error.provider.catuiUrl": "Use an HTTPS base URL such as https://api.openai.com/v1 or HTTP on localhost.",
+  "error.provider.catuiKey": "Enter an API key for this address.",
+  "error.provider.catuiTest": "Connection failed. Check the address, model and API key.",
   "error.provider.mcpConfig":
     "OpenBot could not register MCP servers in the Codex configuration. Check that your Codex config.toml is valid and writable, then restart OpenBot.",
   "error.provider.computerUseConfig":
