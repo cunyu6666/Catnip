@@ -98,7 +98,7 @@ function NotificationRulesStory(props: {
               open
               value={value()}
               onValueChange={setValue}
-              appInfo={{ name: "OpenBot", version: "0.2.1", platform: "darwin", variant: "dev" }}
+              appInfo={{ name: "Catnip", version: "0.2.1", platform: "darwin", variant: "dev" }}
               servers={props.servers}
               onSetServerNotificationLevel={async () => undefined}
               onSetServerMuted={async () => undefined}

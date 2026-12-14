@@ -57,7 +57,7 @@ export const messages = {
   "agent.screenAsk.cover": "遮蓋細節",
   "agent.screenAsk.shortcut": "點按按鍵，設定可在任何應用中使用的快速鍵。",
   "agent.screenAsk.taken": "{shortcut} 不可用。請嘗試其他快速鍵。",
-  "agent.screenAsk.permission": "請在「系統設定」中允許 OpenBot 錄製螢幕，然後退出並重新開啟 OpenBot。",
+  "agent.screenAsk.permission": "請在「系統設定」中允許 Catnip 錄製螢幕，然後退出並重新開啟 Catnip。",
   "agent.dock.label": "智慧體停靠欄",
   "agent.dock.chatWith": "與 {name} 聊天",
   "agent.dock.add": "新增到停靠欄",

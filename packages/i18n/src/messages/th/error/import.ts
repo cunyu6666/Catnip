@@ -3,8 +3,8 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} ไม่ใช่ JSON ที่ถูกต้อง",
-  "error.import.notAgentExport": "{manifest} ไม่ใช่ไฟล์ส่งออกเอเจนต์ของ OpenBot",
-  "error.import.newerExportSkill": "ไฟล์ส่งออกนี้สร้างโดยสกิลส่งออกเวอร์ชันใหม่กว่า อัปเดต OpenBot แล้วลองอีกครั้ง",
+  "error.import.notAgentExport": "{manifest} ไม่ใช่ไฟล์ส่งออกเอเจนต์ของ Catnip",
+  "error.import.newerExportSkill": "ไฟล์ส่งออกนี้สร้างโดยสกิลส่งออกเวอร์ชันใหม่กว่า อัปเดต Catnip แล้วลองอีกครั้ง",
   "error.import.noAgents": "ไฟล์ส่งออกไม่มีเอเจนต์",
   "error.import.tooManyAgents": "ไฟล์ส่งออกมีเอเจนต์เกิน {limit} รายการ",
   "error.import.tooManyChannels": "ไฟล์ส่งออกมีช่องเกิน {limit} รายการ",
@@ -42,7 +42,7 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "ไฟล์ส่งออกต้องใช้พื้นที่ดิสก์ว่างบนเซิร์ฟเวอร์ {size} GB แต่มีว่าง {free} GB เพิ่มพื้นที่ว่างบนเซิร์ฟเวอร์ แล้วเลือกไฟล์ส่งออกอีกครั้ง",
   "error.import.remoteZipTooLargeOldHost":
-    "เซิร์ฟเวอร์นี้รับไฟล์ส่งออกได้ไม่เกิน 100 MB อัปเดต OpenBot บนเซิร์ฟเวอร์เพื่อนำเข้าไฟล์ที่ใหญ่กว่า",
+    "เซิร์ฟเวอร์นี้รับไฟล์ส่งออกได้ไม่เกิน 100 MB อัปเดต Catnip บนเซิร์ฟเวอร์เพื่อนำเข้าไฟล์ที่ใหญ่กว่า",
   "error.import.skillKept": "{name}: เซิร์ฟเวอร์มีสกิล “{skill}” อยู่แล้ว เอเจนต์จึงใช้สกิลนั้น ขอให้ผู้ดูแลอัปเดตสกิล",
   "error.import.skillRenamed": "{name}: ชื่อของสกิล “{skill}” คล้ายกับชื่อสกิลอื่นมากเกินไป จึงบันทึกเป็น “{renamed}”",
   "error.import.hermesNoProfiles": "โฟลเดอร์นี้ไม่มีโปรไฟล์ Hermes เลือกโฟลเดอร์ Hermes ที่มี config.yaml หรือ SOUL.md",
@@ -52,12 +52,11 @@ export const messages = {
     "{name}: SOUL.md ยาวเกิน {limit} อักขระ คำสั่งจึงเก็บเฉพาะส่วนต้น ไฟล์ฉบับเต็มอยู่ที่ imported/hermes/SOUL.md",
   "error.import.hermesSkillSkipped": "{name}: ข้ามสกิล “{skill}” {reason}",
   "error.import.hermesSkillCodeAdded": "สกิลนี้มีโค้ดที่ไม่มีอยู่ตอนอ่านโปรไฟล์ อ่านอีกครั้งเพื่ออนุญาต",
-  "error.import.hermesLinkNotSaved":
-    "{name}: OpenBot บันทึกไม่ได้ว่าเอเจนต์ใดมาจากโปรไฟล์นี้ การนำเข้าครั้งถัดไปจึงจะเพิ่มเป็นเอเจนต์ใหม่",
+  "error.import.hermesLinkNotSaved": "{name}: Catnip บันทึกไม่ได้ว่าเอเจนต์ใดมาจากโปรไฟล์นี้ การนำเข้าครั้งถัดไปจึงจะเพิ่มเป็นเอเจนต์ใหม่",
   "error.import.transferRemoteTooLarge":
     "ไฟล์ย้ายข้อมูลสำหรับเซิร์ฟเวอร์ที่เข้าร่วมต้องเล็กกว่า 100 MB ปิดไฟล์เวิร์กสเปซ หรือส่งออกเอเจนต์ให้น้อยลง",
-  "error.import.transferNotFile": "ไฟล์นี้ไม่ใช่ไฟล์ย้ายข้อมูลของ OpenBot",
-  "error.import.transferNewer": "ไฟล์นี้สร้างโดย OpenBot เวอร์ชันใหม่กว่า อัปเดต OpenBot แล้วลองอีกครั้ง",
+  "error.import.transferNotFile": "ไฟล์นี้ไม่ใช่ไฟล์ย้ายข้อมูลของ Catnip",
+  "error.import.transferNewer": "ไฟล์นี้สร้างโดย Catnip เวอร์ชันใหม่กว่า อัปเดต Catnip แล้วลองอีกครั้ง",
   "error.import.transferEmpty": "ไฟล์นี้ไม่มีเอเจนต์และไม่มีการตั้งค่า",
   "error.import.transferTooLarge": "ไฟล์ย้ายข้อมูลต้องเล็กกว่า 2 GB และมีไม่ถึง 50,000 ไฟล์ ปิดไฟล์เวิร์กสเปซ หรือส่งออกเอเจนต์ให้น้อยลง",
   "error.import.transferOverLimit":
@@ -104,9 +103,9 @@ export const messages = {
   "error.import.transferWorkflowWebhook": "{name}: เวิร์กโฟลว์ต้องมีที่อยู่ webhook ใหม่ เปิดเวิร์กโฟลว์ สร้างที่อยู่อีกครั้ง แล้วส่งให้ผู้ส่ง",
   "error.import.transferWorkflowConnection":
     "{name}: เลือกการเชื่อมต่อ Slack, Discord หรือ Telegram ของเวิร์กโฟลว์อีกครั้งหลังจากเชื่อมต่อที่นี่แล้ว",
-  "error.import.transferWorkflowNewer": "{name}: บางขั้นตอนต้องใช้ OpenBot เวอร์ชันใหม่กว่า จึงเก็บไว้เป็นบันทึกที่ล็อกไว้",
+  "error.import.transferWorkflowNewer": "{name}: บางขั้นตอนต้องใช้ Catnip เวอร์ชันใหม่กว่า จึงเก็บไว้เป็นบันทึกที่ล็อกไว้",
   "error.import.transferWorkflowNewerSettings":
-    "{name}: การตั้งค่าบางรายการต้องใช้ OpenBot เวอร์ชันใหม่กว่า เปิดเวิร์กโฟลว์แล้วตรวจสอบขั้นตอน",
+    "{name}: การตั้งค่าบางรายการต้องใช้ Catnip เวอร์ชันใหม่กว่า เปิดเวิร์กโฟลว์แล้วตรวจสอบขั้นตอน",
   "error.import.transferWorkflowPaused": "เวิร์กโฟลว์ที่นำเข้าถูกหยุดชั่วคราว ตรวจสอบแต่ละเวิร์กโฟลว์ แล้วจึงดำเนินการต่อ",
   "error.import.transferHistorySkipped": "{name}: ประวัติแชทในไฟล์ไม่ถูกต้อง จึงไม่ได้นำเข้า",
   "error.import.transferChatsSkipped": {

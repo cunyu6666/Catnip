@@ -80,7 +80,7 @@ export const messages = {
   "dashboard.doc.password.change": "Alterar a senha",
   "dashboard.doc.password.remove": "Remover a senha",
   "dashboard.doc.password.title": "Senha de “{title}”",
-  "dashboard.doc.password.text": "O link público não muda. O OpenBot não pode mostrar a senha novamente.",
+  "dashboard.doc.password.text": "O link público não muda. O Catnip não pode mostrar a senha novamente.",
   "dashboard.doc.password.save": "Salvar",
   "dashboard.doc.unpublishConfirm.title": "Parar de publicar “{title}”?",
   "dashboard.doc.unpublishConfirm.text":

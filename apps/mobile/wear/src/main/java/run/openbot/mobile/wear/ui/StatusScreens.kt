@@ -48,7 +48,7 @@ fun FirstRunScreen() {
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
       WatchIcon(R.drawable.ui_smartphone, tint = MaterialTheme.colorScheme.primary, size = 36.dp)
-      Text("OpenBot", style = MaterialTheme.typography.titleMedium)
+      Text("Catnip", style = MaterialTheme.typography.titleMedium)
     }
   }
 }
@@ -200,4 +200,3 @@ private fun ageText(updatedAtMs: Long, language: String, connected: Boolean): St
   val updated = text(TextKey.UPDATED, mapOf("time" to formatter.withLocale(locale).format(moment)))
   return if (connected) updated else "${text(TextKey.OFFLINE_TITLE)} · $updated"
 }
-

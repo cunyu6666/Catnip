@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { type CpuProfile, isProfileFrame, isProfileStack, summarizeCpuProfile } from "./main-loop-profile";
 
-const APP = "/Users/alice/Applications/OpenBot.app/Contents/Resources/app.asar";
+const APP = "/Users/alice/Applications/Catnip.app/Contents/Resources/app.asar";
 
 function profile(frames: { functionName: string; url: string; lineNumber?: number }[]): CpuProfile {
   const nodes = [

@@ -65,7 +65,7 @@ export const messages = {
   "agent.screenAsk.shortcut": "Fai clic sui tasti per impostare una scorciatoia che funzioni in tutte le app.",
   "agent.screenAsk.taken": "{shortcut} non è disponibile. Prova un’altra scorciatoia.",
   "agent.screenAsk.permission":
-    "In Impostazioni di Sistema, consenti a OpenBot di registrare lo schermo. Poi esci da OpenBot e riaprilo.",
+    "In Impostazioni di Sistema, consenti a Catnip di registrare lo schermo. Poi esci da Catnip e riaprilo.",
   "agent.dock.label": "Dock degli agenti",
   "agent.dock.chatWith": "Chatta con {name}",
   "agent.dock.add": "Aggiungi al dock",

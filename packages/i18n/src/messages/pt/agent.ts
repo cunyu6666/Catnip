@@ -62,7 +62,7 @@ export const messages = {
   "agent.screenAsk.shortcut": "Clique nas teclas para definir um atalho que funcione em qualquer aplicativo.",
   "agent.screenAsk.taken": "{shortcut} não está disponível. Tente outro atalho.",
   "agent.screenAsk.permission":
-    "Nos Ajustes do Sistema, permita que o OpenBot grave a tela. Depois, encerre o OpenBot e abra-o novamente.",
+    "Nos Ajustes do Sistema, permita que o Catnip grave a tela. Depois, encerre o Catnip e abra-o novamente.",
   "agent.dock.label": "Dock de agentes",
   "agent.dock.chatWith": "Conversar com {name}",
   "agent.dock.add": "Adicionar ao dock",

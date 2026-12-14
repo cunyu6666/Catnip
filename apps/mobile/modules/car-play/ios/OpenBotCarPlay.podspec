@@ -1,10 +1,10 @@
 Pod::Spec.new do |s|
   s.name           = 'OpenBotCarPlay'
   s.version        = '1.0.0'
-  s.summary        = 'The OpenBot CarPlay app and its link to JavaScript'
+  s.summary        = 'The Catnip CarPlay app and its link to JavaScript'
   s.description    = 'Shows the agents, channels and workflows on the CarPlay screen and gives the requests of the car to JavaScript.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
+  s.author         = 'Catnip'
   s.homepage       = 'https://openbot.run'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'

@@ -3,9 +3,9 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} içeriği geçerli JSON değil.",
-  "error.import.notAgentExport": "{manifest} bir OpenBot ajanı dışa aktarım dosyası değil.",
+  "error.import.notAgentExport": "{manifest} bir Catnip ajanı dışa aktarım dosyası değil.",
   "error.import.newerExportSkill":
-    "Bu dışa aktarım daha yeni bir dışa aktarma becerisiyle yapılmış. OpenBot'u güncelleyip tekrar deneyin.",
+    "Bu dışa aktarım daha yeni bir dışa aktarma becerisiyle yapılmış. Catnip'u güncelleyip tekrar deneyin.",
   "error.import.noAgents": "Dışa aktarımda hiç ajan yok.",
   "error.import.tooManyAgents": "Dışa aktarım {limit} üzerinde ajan içeriyor.",
   "error.import.tooManyChannels": "Dışa aktarım {limit} üzerinde kanal içeriyor.",
@@ -48,16 +48,16 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "Dışa aktarım sunucuda {size} GB boş disk alanı gerektiriyor ve {free} GB boş. Sunucuda yer açın, ardından dışa aktarımı yeniden seçin.",
   "error.import.remoteZipTooLargeOldHost":
-    "Bu sunucu en fazla 100 MB'lık bir dışa aktarım kabul ediyor. Daha büyük bir dışa aktarımı içe aktarmak için sunucudaki OpenBot'u güncelleyin.",
+    "Bu sunucu en fazla 100 MB'lık bir dışa aktarım kabul ediyor. Daha büyük bir dışa aktarımı içe aktarmak için sunucudaki Catnip'u güncelleyin.",
   "error.import.skillKept":
     "{name}: sunucuda “{skill}” becerisi zaten var, bu yüzden ajan o beceriyi kullanır. Bir yöneticiden onu güncellemesini isteyin.",
   "error.import.skillRenamed":
     '{name}: "{skill}" becerisinin adı başka bir becerinin adına çok benziyor, bu yüzden "{renamed}" olarak kaydedildi.',
   "error.import.transferRemoteTooLarge":
     "Katılınan bir sunucu için aktarım dosyası 100 MB'tan küçük olmalıdır. Çalışma alanı dosyalarını kapatın veya daha az ajan dışa aktarın.",
-  "error.import.transferNotFile": "Bu dosya bir OpenBot aktarım dosyası değil.",
+  "error.import.transferNotFile": "Bu dosya bir Catnip aktarım dosyası değil.",
   "error.import.transferNewer":
-    "Bu dosyayı OpenBot'un daha yeni bir sürümü oluşturdu. OpenBot'u güncelleyin ve tekrar deneyin.",
+    "Bu dosyayı Catnip'un daha yeni bir sürümü oluşturdu. Catnip'u güncelleyin ve tekrar deneyin.",
   "error.import.transferEmpty": "Dosyada hiç ajan ve ayar yok.",
   "error.import.transferTooLarge":
     "Bir aktarım dosyası 2 GB'tan ve 50.000 dosyadan küçük olmalıdır. Çalışma alanı dosyalarını kapatın veya daha az ajan dışa aktarın.",

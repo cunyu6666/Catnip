@@ -2,20 +2,20 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/link";
 
 export const messages = {
-  "mobile.link.connectFailed": "OpenBot no pudo conectarse. Inténtalo de nuevo.",
+  "mobile.link.connectFailed": "Catnip no pudo conectarse. Inténtalo de nuevo.",
   "mobile.link.invite.signInTitle": "Inicia sesión para unirte a este servidor",
   "mobile.link.invite.signInDescription":
-    "Escanea el código QR en OpenBot en tu equipo. Después podrás revisar la invitación.",
+    "Escanea el código QR en Catnip en tu equipo. Después podrás revisar la invitación.",
   "mobile.link.invite.cancel": "Cancelar invitación",
   "mobile.link.pairing.title": "Conectar este teléfono",
   "mobile.link.pairing.alreadySignedIn":
     "Ya iniciaste sesión. Cierra la sesión en Ajustes antes de conectar otra cuenta.",
   "mobile.link.pairing.description": "Continúa solo si solicitaste este enlace de conexión móvil desde tu escritorio.",
   "mobile.link.pairing.accountService":
-    "Este enlace se conecta al servicio de cuentas en {origin}, no al servicio de cuentas de OpenBot.",
+    "Este enlace se conecta al servicio de cuentas en {origin}, no al servicio de cuentas de Catnip.",
   "mobile.link.pairing.connect": "Conectar",
   "mobile.link.plugin.title": "Abrir página del plugin",
-  "mobile.link.plugin.description": "Ver este plugin en el sitio web de OpenBot.",
+  "mobile.link.plugin.description": "Ver este plugin en el sitio web de Catnip.",
   "mobile.link.plugin.openFailed": "No se pudo abrir la página del plugin.",
   "mobile.link.plugin.view": "Ver plugin",
   "mobile.link.unavailable.title": "Enlace no disponible",
@@ -24,7 +24,7 @@ export const messages = {
   "mobile.link.unavailable.home": "Ir al inicio",
   "mobile.link.template.signInTitle": "Inicia sesión para añadir este agente",
   "mobile.link.template.signInDescription":
-    "Escanea el código QR en OpenBot en tu equipo. Después podrás revisar el agente antes de añadirlo.",
+    "Escanea el código QR en Catnip en tu equipo. Después podrás revisar el agente antes de añadirlo.",
   "mobile.link.template.loading": "Cargando agente…",
   "mobile.link.template.creator": "Por {name}",
   "mobile.link.template.section.instructions": "Instrucciones",
@@ -36,7 +36,7 @@ export const messages = {
   "mobile.link.template.skill.marketplace": "Habilidad de Marketplace, versión {version}",
   "mobile.link.template.server.title": "Añadir al servidor",
   "mobile.link.template.server.footer": "Solo se muestran los servidores en los que eres propietario o administrador.",
-  "mobile.link.template.server.updateRequired": "Actualiza OpenBot en este servidor para añadir agentes compartidos.",
+  "mobile.link.template.server.updateRequired": "Actualiza Catnip en este servidor para añadir agentes compartidos.",
   "mobile.link.template.server.none":
     "Debes ser propietario o administrador de un servidor para añadir un agente compartido.",
   "mobile.link.template.install.action": "Añadir agente",
@@ -47,5 +47,5 @@ export const messages = {
   "mobile.link.template.error.title": "No se pudo cargar el agente",
   "mobile.link.template.error.loadFailed": "No se pudo leer el agente compartido. Inténtalo de nuevo.",
   "mobile.link.template.error.unsupported":
-    "Este servidor no puede añadir agentes compartidos. Actualiza OpenBot en el equipo que ejecuta el servidor.",
+    "Este servidor no puede añadir agentes compartidos. Actualiza Catnip en el equipo que ejecuta el servidor.",
 } as const satisfies PartialTranslation<typeof source>;

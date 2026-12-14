@@ -54,7 +54,7 @@ export const messages = {
     "Папка {folder} находится в рабочем пространстве, поэтому {agent} уже может её изменять",
   "agentSettings.folders.inShared": "Папка {folder} находится в общей папке, поэтому {agent} уже может её изменять",
   "agentSettings.folders.inFolder": "Папка {folder} находится в уже добавленной папке {parent}",
-  "agentSettings.folders.protected": "Нельзя добавить папку {folder}: в ней данные OpenBot или файлы других агентов",
+  "agentSettings.folders.protected": "Нельзя добавить папку {folder}: в ней данные Catnip или файлы других агентов",
   "agentSettings.folders.missing": "На этом компьютере нет папки {folder}",
   "agentSettings.folders.limit": {
     one: "Можно добавить не больше {count} папки",
@@ -196,7 +196,7 @@ export const messages = {
     "У агента полный доступ к компьютеру; он работает из своего рабочего пространства и общей папки.",
 
   "agentSettings.runtime.askNote":
-    "Агент спрашивает вас, прежде чем использовать инструмент OpenBot или опубликовать сайт, а также когда его провайдер запрашивает одобрение.",
+    "Агент спрашивает вас, прежде чем использовать инструмент Catnip или опубликовать сайт, а также когда его провайдер запрашивает одобрение.",
   "agentSettings.runtime.fullNote": "Он действует без подтверждений, кроме вопросов, которые задаёт вам.",
 
   "agentSettings.access.workspace": "Рабочее пространство",
@@ -232,12 +232,12 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Удалить",
   "agentSettings.deleteHistory.confirmTitle": "Удалить историю чата с {name}?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Все сообщения и файлы этого чата будут удалены из OpenBot, и агент их забудет. Это нельзя отменить. Побочные ветки, инструкции, модель, инструменты, воспоминания, рабочая папка и браузер не изменятся.",
+    "Все сообщения и файлы этого чата будут удалены из Catnip, и агент их забудет. Это нельзя отменить. Побочные ветки, инструкции, модель, инструменты, воспоминания, рабочая папка и браузер не изменятся.",
   "agentSettings.deleteHistory.confirm": "Удалить историю",
   "agentSettings.deleteHistory.failed": "Не удалось удалить историю.",
   "agentSettings.deleteAgent.title": "Удалить агента",
   "agentSettings.deleteAgent.description":
-    "Агент, его чат, память, регулярные задачи и рабочее пространство удаляются из OpenBot.",
+    "Агент, его чат, память, регулярные задачи и рабочее пространство удаляются из Catnip.",
   "agentSettings.deleteAgent.button": "Удалить",
   "agentSettings.fullAccess.title": "Выдать этому агенту полный доступ?",
 
@@ -288,7 +288,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "Изменение файла за пределами рабочего пространства сначала требует вашего подтверждения. Команда не может записывать за его пределами.",
   "agentSettings.runtime.workspaceUnlimited":
-    "Управление компьютером и браузер OpenBot не ограничены. Управление компьютером можно отключить ниже.",
+    "Управление компьютером и браузер Catnip не ограничены. Управление компьютером можно отключить ниже.",
   "agentSettings.computerUse.title": "Управление компьютером",
   "agentSettings.computerUse.description": "Агент сможет управлять приложениями на этом компьютере",
   "agentSettings.automation.title": "Локальные скрипты",
@@ -299,11 +299,11 @@ export const messages = {
     "Агент может начать новый чат, когда его чат становится длинным. Сначала он сохраняет заметки.",
   "agentSettings.quickAcknowledgement.title": "Показывать план перед долгими задачами",
   "agentSettings.quickAcknowledgement.description": "Перед долгой задачей агент показывает свой план.",
-  "agentSettings.builtinMemory.title": "Память OpenBot",
+  "agentSettings.builtinMemory.title": "Память Catnip",
   "agentSettings.builtinMemory.description":
     "Агент сохраняет и читает свою память. Выключите, чтобы использовать только приложение памяти, например Mem0. Сохранённая память остаётся.",
   "agentSettings.memorySource.title": "Память",
-  "agentSettings.memorySource.openbot": "OpenBot",
+  "agentSettings.memorySource.openbot": "Catnip",
   "agentSettings.memorySource.off": "Выключена",
   "agentSettings.memorySource.account": "Аккаунт {name}",
   "agentSettings.memorySource.signedIn": "Вход выполнен",
@@ -311,7 +311,7 @@ export const messages = {
   "agentSettings.memorySource.signingIn": "Вход…",
   "agentSettings.memorySource.signInTitle": "Вход в {name} для {agent}",
   "agentSettings.memorySource.signInDescription":
-    "{agent} сохраняет и находит свою память в вашем аккаунте {name}. Каждый агент входит отдельно. Память, которую сохранил OpenBot, остаётся.",
+    "{agent} сохраняет и находит свою память в вашем аккаунте {name}. Каждый агент входит отдельно. Память, которую сохранил Catnip, остаётся.",
   "agentSettings.memorySource.readFailed": "Не удалось прочитать настройку памяти.",
   "agentSettings.browserProfile.label": "Профиль браузера",
   "agentSettings.browserProfile.shared": "Общий",

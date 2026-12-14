@@ -65,7 +65,7 @@ export const messages = {
   "agent.screenAsk.shortcut": "Klicke auf die Tasten, um einen Kurzbefehl für alle Apps festzulegen.",
   "agent.screenAsk.taken": "{shortcut} ist nicht verfügbar. Wähle einen anderen Kurzbefehl.",
   "agent.screenAsk.permission":
-    "Erlaube OpenBot in den Systemeinstellungen die Bildschirmaufnahme. Beende OpenBot und öffne es erneut.",
+    "Erlaube Catnip in den Systemeinstellungen die Bildschirmaufnahme. Beende Catnip und öffne es erneut.",
   "agent.dock.label": "Agenten-Dock",
   "agent.dock.chatWith": "Mit {name} chatten",
   "agent.dock.add": "Zum Dock hinzufügen",

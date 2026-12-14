@@ -45,31 +45,31 @@ const WIDTH = 600;
 const COPY: Record<KamilEmailLocale, LocaleCopy> = {
   en: {
     signoff: "Best,",
-    role: "Customer Success · OpenBot",
+    role: "Customer Success · Catnip",
     messages: {
       welcome: {
-        subject: "How do you like OpenBot so far?",
+        subject: "How do you like Catnip so far?",
         from: CUSTOMERS,
         greeting: "Hello,",
         paragraphs: [
-          ["Thank you for choosing OpenBot!"],
+          ["Thank you for choosing Catnip!"],
           ["I just wanted to ask: what's your first impression?", "And did you face any problems or issues?"],
           ["If you hit a bug, reply to this email."],
         ],
       },
       company: {
-        subject: "Welcome to OpenBot for Companies",
+        subject: "Welcome to Catnip for Companies",
         from: LICENSES,
         greeting: "Hey,",
         paragraphs: [
-          ["Thanks for choosing OpenBot for your company. I'm Kamil, and I wanted to personally welcome you."],
+          ["Thanks for choosing Catnip for your company. I'm Kamil, and I wanted to personally welcome you."],
           [
             "If you have any questions as you get started, run into a problem, or have feedback, just reply to this email. I'll be happy to help.",
           ],
         ],
       },
       feedback: {
-        subject: "How is your OpenBot server working out?",
+        subject: "How is your Catnip server working out?",
         from: CUSTOMERS,
         greeting: "Hi,",
         paragraphs: [
@@ -80,7 +80,7 @@ const COPY: Record<KamilEmailLocale, LocaleCopy> = {
         ],
       },
       upgraded: {
-        subject: "OpenBot's servers have been upgraded",
+        subject: "Catnip's servers have been upgraded",
         from: CUSTOMERS,
         greeting: "Hi,",
         paragraphs: [
@@ -94,10 +94,10 @@ const COPY: Record<KamilEmailLocale, LocaleCopy> = {
   },
   pl: {
     signoff: "Pozdrawiam,",
-    role: "Obsługa klienta · OpenBot",
+    role: "Obsługa klienta · Catnip",
     messages: {
       welcome: {
-        subject: "Jak Ci się podoba OpenBot?",
+        subject: "Jak Ci się podoba Catnip?",
         from: CUSTOMERS,
         greeting: "Cześć,",
         paragraphs: [
@@ -107,7 +107,7 @@ const COPY: Record<KamilEmailLocale, LocaleCopy> = {
         ],
       },
       company: {
-        subject: "Witamy w OpenBot dla firm",
+        subject: "Witamy w Catnip dla firm",
         from: LICENSES,
         greeting: "Cześć,",
         paragraphs: [
@@ -118,7 +118,7 @@ const COPY: Record<KamilEmailLocale, LocaleCopy> = {
         ],
       },
       feedback: {
-        subject: "Jak sprawdza się Twój serwer OpenBot?",
+        subject: "Jak sprawdza się Twój serwer Catnip?",
         from: CUSTOMERS,
         greeting: "Cześć,",
         paragraphs: [
@@ -228,7 +228,7 @@ function renderBannerDirection(context: Context): { background: string; body: st
       return {
         background: "#fffefd",
         body: [
-          fullImage(context, "banner-felt-world.jpg", 164, "OpenBot", "#08060a"),
+          section("#08060a", "24px 48px", logo("light")),
           section(
             "#fffefd",
             "41px 48px 46px",
@@ -240,7 +240,7 @@ function renderBannerDirection(context: Context): { background: string; body: st
       return {
         background: "#ffffff",
         body: [
-          fullImage(context, "banner-space-letter.jpg", 180, "OpenBot", "#08060a"),
+          section("#08060a", "24px 48px", logo("light")),
           section("#ffffff", "39px 48px 42px", letterText(context, BANNER_TEXT, { greeting: BANNER_GREETING })),
         ].join(""),
       };
@@ -264,7 +264,7 @@ function renderBannerDirection(context: Context): { background: string; body: st
       return {
         background: "#fffcf8",
         body: [
-          fullImage(context, "banner-paper-world.jpg", 180, "OpenBot", "#f5e4d4"),
+          section("#f5e4d4", "24px 48px", logo("dark")),
           section("#fffcf8", "39px 48px 42px", letterText(context, BANNER_TEXT, { greeting: BANNER_GREETING })),
         ].join(""),
       };
@@ -278,7 +278,7 @@ function renderCardDirection(context: Context): { background: string; body: stri
     <td class="k-card" style="padding:24px 36px 38px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
-          <td valign="middle" style="padding:0;">${logo(context, "dark")}</td>
+          <td valign="middle" style="padding:0;">${logo("dark")}</td>
           <td valign="middle" class="k-art" align="right" width="210" style="width:210px;padding:0;">${art(context, CARD_ART[context.message], 210, 140)}</td>
         </tr>
       </table>
@@ -302,7 +302,7 @@ function renderLetterDirection(context: Context): { background: string; body: st
       const letter = section(
         "#ffffff",
         "38px 48px 46px",
-        `${logo(context, "dark", 130)}<div style="height:24px;line-height:24px;font-size:24px;">&nbsp;</div>${letterText(
+        `${logo("dark")}<div style="height:24px;line-height:24px;font-size:24px;">&nbsp;</div>${letterText(
           context,
           { size: 16, line: 26, color: "#25242a" },
           { plainGreeting: true },
@@ -315,7 +315,7 @@ function renderLetterDirection(context: Context): { background: string; body: st
       return {
         background: "#ffffff",
         body: [
-          section("#ffffff", "14px 39px 19px", logo(context, "dark")),
+          section("#ffffff", "14px 39px 19px", logo("dark")),
           section("#ffffff", "12px 43px 34px", letterText(context, LETTER_TEXT, { greeting: LETTER_GREETING })),
           fullImage(context, "banner-feedback-night.jpg", 176, "", "#ede8f1"),
         ].join(""),
@@ -363,7 +363,7 @@ function editorialWelcome(context: Context): string {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
       <tr>
         <td valign="top" style="padding:0 12px 0 0;">
-          ${logo(context, "dark")}
+          ${logo("dark")}
           <p style="margin:34px 0 8px;font-family:${FONT_STACK};font-size:15px;line-height:20px;color:#6c5871;">${escapeHtml(context.copy.greeting)}</p>
           <h1 class="k-hero" style="margin:0;font-family:${FONT_STACK};font-size:25px;line-height:31px;font-weight:600;color:#241e29;">${lines(headline)}</h1>
         </td>
@@ -385,7 +385,7 @@ function editorialLetter(context: Context): string {
   const header = section(
     "#fcfaf7",
     "25px 40px 0",
-    `${logo(context, "dark")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:19px;"><tr><td style="border-top:1px solid #e6dbe6;font-size:0;line-height:0;">&nbsp;</td></tr></table>`,
+    `${logo("dark")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:19px;"><tr><td style="border-top:1px solid #e6dbe6;font-size:0;line-height:0;">&nbsp;</td></tr></table>`,
   );
   const letter = section(
     "#fcfaf7",
@@ -417,7 +417,7 @@ function editorialNote(context: Context): string {
 </table>`;
   const header = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
   <tr>
-    <td valign="middle" style="padding:0 0 0 4px;">${logo(context, "light")}</td>
+    <td valign="middle" style="padding:0 0 0 4px;">${logo("light")}</td>
     <td valign="bottom" class="k-art" align="right" width="220" style="width:220px;padding:0 10px 0 0;">${art(context, "feedback", 220, 142)}</td>
   </tr>
 </table>`;
@@ -428,7 +428,7 @@ function editorialUpdate(context: Context): string {
   const header = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
   <tr>
     <td valign="top" style="padding:8px 0 0;">
-      ${logo(context, "dark")}
+      ${logo("dark")}
       <p style="margin:60px 0 0;font-family:${FONT_STACK};font-size:${EDITORIAL_GREETING.size}px;line-height:${EDITORIAL_GREETING.line}px;font-weight:600;color:${EDITORIAL_GREETING.color};">${escapeHtml(context.copy.greeting)}</p>
     </td>
     <td valign="top" class="k-art" align="right" width="196" style="width:196px;padding:0;">${art(context, "servers", 196, 150)}</td>
@@ -474,7 +474,7 @@ function logoAndArt(context: Context, input: LogoAndArtInput): string {
   <td style="background:${input.background};padding:${input.padding};">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
       <tr>
-        <td valign="${input.logoAlign ?? "middle"}" style="padding:${input.logoPadding ?? "0"};">${logo(context, input.logo)}</td>
+        <td valign="${input.logoAlign ?? "middle"}" style="padding:${input.logoPadding ?? "0"};">${logo(input.logo)}</td>
         <td valign="middle" class="k-art" align="right" width="${input.artWidth}" style="width:${input.artWidth}px;padding:0;">${art(context, input.art, input.artWidth, input.artHeight)}</td>
       </tr>
     </table>
@@ -517,9 +517,9 @@ function fullImage(context: Context, file: string, height: number, alt: string, 
   return `<tr><td style="background:${background};padding:0;font-size:0;line-height:0;">${image(context, file, WIDTH, height, alt)}</td></tr>`;
 }
 
-function logo(context: Context, tone: "dark" | "light", width = 142): string {
-  const height = Math.round((width * 66) / 284);
-  return `<img class="k-logo" src="${context.assets}/logo-felt-${tone}.png" width="${width}" height="${height}" alt="OpenBot" style="display:block;width:${width}px;height:auto;border:0;outline:none;text-decoration:none;">`;
+function logo(tone: "dark" | "light"): string {
+  const color = tone === "dark" ? "#2c1d33" : "#ffffff";
+  return `<span style="color:${color};font:700 28px/1 Arial,sans-serif;">Catnip</span>`;
 }
 
 function art(context: Context, name: ArtName, boxWidth: number, boxHeight: number): string {
@@ -567,7 +567,6 @@ function shell(input: ShellInput): string {
     .k-card { padding-left: 22px !important; padding-right: 22px !important; }
     .k-hero { font-size: 21px !important; line-height: 27px !important; }
     .k-art { width: 42% !important; }
-    .k-logo { width: 120px !important; }
   }
 </style>
 </head>

@@ -67,12 +67,12 @@ These writers stay on the D1 outbox in both modes. They are rare:
 
 ## Signal capability
 
-The Worker adds `OpenBot-Auth-Event-Store: 1` to each push. The route, the body and the HMAC
+The Worker adds `Catnip-Auth-Event-Store: 1` to each push. The route, the body and the HMAC
 signature do not change.
 
 A Signal of this release with a state directory (`REMOTE_STATE_DIR`) appends the event to its auth
 event journal before it applies it. When the append is on disk (`datasync`), it answers 204 with
-`OpenBot-Auth-Event-Stored: 1`. A Signal of an older release ignores the request header and
+`Catnip-Auth-Event-Stored: 1`. A Signal of an older release ignores the request header and
 answers 204 with no answer header. A Signal with no state directory also answers with no header.
 
 The Worker decides for each event and each Signal home, from that answer:

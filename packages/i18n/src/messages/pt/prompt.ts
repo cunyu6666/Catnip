@@ -27,13 +27,13 @@ export const messages = {
   "prompt.approval.alwaysAllow": "Permitir sempre",
   "prompt.approval.deny": "Recusar",
   "prompt.approval.cut":
-    "Este cartão mostra só o início da solicitação, então oferece apenas Negar. Se Permitir não aparecer logo, atualize o OpenBot no servidor.",
+    "Este cartão mostra só o início da solicitação, então oferece apenas Negar. Se Permitir não aparecer logo, atualize o Catnip no servidor.",
   "prompt.approval.report.bugHeadline": "Encontrou um erro? Vamos corrigi-lo.",
   "prompt.approval.report.ideaHeadline": "Tem uma ideia? Vamos torná-la real.",
   "prompt.approval.report.dontSend": "Agora não",
-  "prompt.approval.report.send": "Enviar para a equipe do OpenBot",
+  "prompt.approval.report.send": "Enviar para a equipe do Catnip",
   "prompt.approval.report.phoneOnly":
-    "Abra este chat no app do OpenBot no celular e envie o relato por lá. O celular adiciona a versão, o sistema e o registro de suporte dele. Se o celular não conseguir se conectar, abra Configurações > Suporte no app do celular e relate o problema no GitHub.",
+    "Abra este chat no app do Catnip no celular e envie o relato por lá. O celular adiciona a versão, o sistema e o registro de suporte dele. Se o celular não conseguir se conectar, abra Configurações > Suporte no app do celular e relate o problema no GitHub.",
   "prompt.approval.title.command": "Rodar um comando",
   "prompt.approval.title.fileChange": "Modificar arquivos",
   "prompt.approval.title.permissions": "Dar permissões",
@@ -50,7 +50,7 @@ export const messages = {
   "prompt.browser.title.pending": "Conclua a etapa em {host}",
   "prompt.browser.cancelled": "Cancelada",
   "prompt.browser.reload":
-    "O OpenBot não conseguiu terminar de digitar a senha ou o código. Os campos podem estar vazios de novo. Digite todos os valores outra vez e conclua qualquer verificação na página. Termine o login e recarregue a página do navegador antes de escolher “Terminei”. A inspeção da página continua bloqueada até ela ser recarregada.",
+    "O Catnip não conseguiu terminar de digitar a senha ou o código. Os campos podem estar vazios de novo. Digite todos os valores outra vez e conclua qualquer verificação na página. Termine o login e recarregue a página do navegador antes de escolher “Terminei”. A inspeção da página continua bloqueada até ela ser recarregada.",
   "prompt.browser.continuing": "{name} segue com a tarefa.",
   "prompt.browser.cancelledBody": "A etapa do navegador foi cancelada.",
   "prompt.browser.pendingBody":
@@ -63,9 +63,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host} bloqueou o login a partir de {server}",
   "prompt.browser.signInBlocked.cancelledTitle": "Login em {host} cancelado",
   "prompt.browser.signInBlocked.body":
-    "Entre neste computador. O OpenBot envia apenas o login de {host} para {server}, e {name} continua.",
+    "Entre neste computador. O Catnip envia apenas o login de {host} para {server}, e {name} continua.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} não aceita um login a partir do servidor. Abra este chat no app OpenBot para computador e entre por lá. Depois, {name} continua.",
+    "{host} não aceita um login a partir do servidor. Abra este chat no app Catnip para computador e entre por lá. Depois, {name} continua.",
   "prompt.browser.signInBlocked.cancelledBody": "O login foi cancelado.",
   "prompt.browser.signInBlocked.waiting": "Aguardando o login",
   "prompt.browser.signInBlocked.waitingButton": "Aguardando o login…",

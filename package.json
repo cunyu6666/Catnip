@@ -1,9 +1,9 @@
 {
-  "name": "openbot",
-  "productName": "OpenBot",
+  "name": "catnip",
+  "productName": "Catnip",
   "desktopName": "openbot.desktop",
   "version": "0.89.0",
-  "description": "A local-first multi-agent desktop workspace for Codex, Claude, and Grok.",
+  "description": "A local-first workspace for running and coordinating personal AI agents.",
   "author": {
     "name": "Norbert Bodziony",
     "url": "https://x.com/norbertbodziony"
@@ -11,12 +11,12 @@
   "license": "PolyForm-Noncommercial-1.0.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nightly-labs/openbot.git"
+    "url": "git+https://github.com/cunyu6666/Catnip.git"
   },
   "bugs": {
-    "url": "https://github.com/nightly-labs/openbot/issues"
+    "url": "https://github.com/cunyu6666/Catnip/issues"
   },
-  "homepage": "https://github.com/nightly-labs/openbot#readme",
+  "homepage": "https://github.com/cunyu6666/Catnip#readme",
   "keywords": [
     "ai-agents",
     "bun",

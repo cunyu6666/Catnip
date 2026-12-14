@@ -10,10 +10,10 @@ export const messages = {
   "mcp.connect.useKey": "Usa invece una chiave API",
   "mcp.connect.useSignIn": "Accedi invece",
   "mcp.connect.keyDescription":
-    "Incolla una credenziale dal tuo account {name}. OpenBot si connette con essa e la conserva su {host}.",
+    "Incolla una credenziale dal tuo account {name}. Catnip si connette con essa e la conserva su {host}.",
   "mcp.connect.thisComputer": "questo computer",
   "mcp.connect.noCredentialDescription":
-    "{name} non richiede nessuna credenziale. OpenBot si connette una volta per vedere quali strumenti offre.",
+    "{name} non richiede nessuna credenziale. Catnip si connette una volta per vedere quali strumenti offre.",
   "mcp.connect.connect": "Connetti",
   "mcp.connect.required": "Campo obbligatorio.",
   "mcp.connect.keptOn": "Resta salvata su {host}.",
@@ -24,7 +24,7 @@ export const messages = {
   "mcp.local.address": "Indirizzo",
   "mcp.local.docs": "Istruzioni di configurazione",
   "mcp.signIn.description":
-    "Accedi al tuo account {name}. OpenBot ottiene gli strumenti che quell'account può raggiungere, e nessuna password.",
+    "Accedi al tuo account {name}. Catnip ottiene gli strumenti che quell'account può raggiungere, e nessuna password.",
   "mcp.signIn.waiting": "Attendo il browser…",
   "mcp.signIn.continue": "Prosegui su {name}",
   "mcp.signIn.pageDescription": "Questa pagina è aperta nel browser su {host}. Accedi da lì.",
@@ -65,7 +65,7 @@ export const messages = {
   "mcp.panel.editTitle": "Modifica il server MCP",
   "mcp.panel.enable": "Abilita {name}",
   "mcp.panel.detailsTitle": "Dettagli",
-  "mcp.panel.detailsDescription": "Assegna un nome a questo server e scegli in che modo OpenBot lo raggiunge.",
+  "mcp.panel.detailsDescription": "Assegna un nome a questo server e scegli in che modo Catnip lo raggiunge.",
   "mcp.panel.transport": "Tipo di trasporto",
   "mcp.panel.name": "Nome",
   "mcp.panel.namePlaceholder": "Come si chiama il server MCP",
@@ -111,18 +111,18 @@ export const messages = {
   "mcp.panel.signInTo": "Accedi con {name}",
   "mcp.panel.noSignInNeeded": "{name} non richiede l’accesso. Funziona già.",
   "mcp.panel.signInWaiting": {
-    one: "Completa l’accesso nel browser. OpenBot smette di aspettare dopo {count} minuto.",
-    many: "Completa l’accesso nel browser. OpenBot smette di aspettare dopo {count} di minuti.",
-    other: "Completa l’accesso nel browser. OpenBot smette di aspettare dopo {count} minuti.",
+    one: "Completa l’accesso nel browser. Catnip smette di aspettare dopo {count} minuto.",
+    many: "Completa l’accesso nel browser. Catnip smette di aspettare dopo {count} di minuti.",
+    other: "Completa l’accesso nel browser. Catnip smette di aspettare dopo {count} minuti.",
   },
   "mcp.panel.signInWaitingOn": {
-    one: "Sto aprendo la pagina di accesso su {host}. OpenBot smette di attendere dopo {count} minuto.",
-    many: "Sto aprendo la pagina di accesso su {host}. OpenBot smette di attendere dopo {count} di minuti.",
-    other: "Sto aprendo la pagina di accesso su {host}. OpenBot smette di attendere dopo {count} minuti.",
+    one: "Sto aprendo la pagina di accesso su {host}. Catnip smette di attendere dopo {count} minuto.",
+    many: "Sto aprendo la pagina di accesso su {host}. Catnip smette di attendere dopo {count} di minuti.",
+    other: "Sto aprendo la pagina di accesso su {host}. Catnip smette di attendere dopo {count} minuti.",
   },
   "mcp.panel.appTitle": "App per l’accesso",
   "mcp.panel.appDescription":
-    "Usa un'app OAuth che hai registrato presso il provider del server. OpenBot la usa quando il server non può registrare OpenBot da solo. Lasciala vuota per far registrare OpenBot.",
+    "Usa un'app OAuth che hai registrato presso il provider del server. Catnip la usa quando il server non può registrare Catnip da solo. Lasciala vuota per far registrare Catnip.",
   "mcp.panel.appSaveFirst": "Salva prima questo server. Poi potrai aggiungere un'app di accesso.",
   "mcp.panel.appUrlChanged": "Salva prima il nuovo URL del server. L'app di accesso appartiene all'URL salvato.",
   "mcp.panel.appLoadFailed": "Impossibile leggere l’app di accesso.",
@@ -144,18 +144,18 @@ export const messages = {
   "mcp.panel.removeApp": "Rimuovi app",
   "mcp.panel.appSaved": "L’app è stata salvata. Accedi per iniziare a usarla.",
   "mcp.panel.appRemoved": "L’app è stata rimossa.",
-  "mcp.signIn.relayDescription": "Accedi su {page} nel browser. Quando hai finito, OpenBot invia l'accesso a {host}.",
+  "mcp.signIn.relayDescription": "Accedi su {page} nel browser. Quando hai finito, Catnip invia l'accesso a {host}.",
   "mcp.signIn.relayOpenDescription":
-    "Accedi su {page} nel tuo browser. Quando hai finito, incolla qui l’indirizzo che il browser mostra. OpenBot poi invia l’accesso a {host}.",
+    "Accedi su {page} nel tuo browser. Quando hai finito, incolla qui l’indirizzo che il browser mostra. Catnip poi invia l’accesso a {host}.",
   "mcp.signIn.relayDeviceDescription":
     "Accedi su {page} nel tuo browser e completa l’accesso lì. {host} rileva l’accesso da solo.",
   "mcp.signIn.relayOpen": "Vai alla pagina di accesso",
   "mcp.signIn.relayCopy": "Copia link",
-  "mcp.signIn.relayPasteHint": "Se il browser non torna a OpenBot, copia l’indirizzo che mostra e incollalo qui.",
+  "mcp.signIn.relayPasteHint": "Se il browser non torna a Catnip, copia l’indirizzo che mostra e incollalo qui.",
   "mcp.signIn.relayPasteRequired":
-    "OpenBot non riesce a ottenere l'accesso dal browser da solo. Quando hai finito, copia l'indirizzo che mostra il browser e incollalo qui.",
+    "Catnip non riesce a ottenere l'accesso dal browser da solo. Quando hai finito, copia l'indirizzo che mostra il browser e incollalo qui.",
   "mcp.signIn.relayAddress": "Indirizzo mostrato dal browser",
   "mcp.signIn.relaySend": "Manda",
   "mcp.panel.callbackUrlRelayed":
-    "La pagina di accesso si apre nel browser, e OpenBot sul tuo computer invia l'accesso a {host}. Aggiungi questo URL esatto agli URL di reindirizzamento consentiti dell'app.",
+    "La pagina di accesso si apre nel browser, e Catnip sul tuo computer invia l'accesso a {host}. Aggiungi questo URL esatto agli URL di reindirizzamento consentiti dell'app.",
 } as const satisfies PartialTranslation<typeof source>;

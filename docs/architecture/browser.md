@@ -35,7 +35,7 @@ Browser tickets and session termination require the same account-session hash th
 remote session. Existing bearer-token endpoints retain their behavior. The browser edits the
 account's name, avatar, and sessions through `v1/me/profile`, `v1/me/avatar`, and `v1/me/sessions`,
 which call the same `AuthService` methods and avatar storage (`avatar-storage.ts`) as the bearer
-routes. The avatar upload is the one write that is not JSON; the origin and `X-OpenBot-Browser`
+routes. The avatar upload is the one write that is not JSON; the origin and `X-Catnip-Browser`
 checks still apply. `web-account.ts` makes these calls, and the Profile tab of the web Settings dialog
 (`WebAccountSettings.tsx`) shows them.
 
@@ -96,7 +96,7 @@ so a supplied image or text MIME type cannot enable a preview. Remote support is
 the `media-attachments` capability; released protocol adapters keep their existing meanings.
 
 ZIP attachments use the same contract with `application/zip` and no inline preview. Import copies
-and hashes the archive; OpenBot never extracts it. Remote support is additive through the
+and hashes the archive; Catnip never extracts it. Remote support is additive through the
 `zip-attachments` capability.
 
 MP4 attachments use the MP3 and MOV contract with `video/mp4`. Remote support is additive through
@@ -137,7 +137,7 @@ text is already in the field. The check also reads each frame element that holds
 because a frame in another process can keep its active element after the page takes focus.
 `bun run test:browser --scenario=typing-focus` covers it and writes
 `.openbot-build/browser-typing-focus.json`.
-The browser session and service-worker fallback remove the `OpenBot/` and `Electron/` user-agent
+The browser session and service-worker fallback remove the `Catnip/` and `Electron/` user-agent
 tokens. They keep the installed Chromium major version and host platform, and give the other version
 parts as `0.0.0` (`Chrome/156.0.0.0`), as Chrome does: some bot checks refuse the full version that
 Electron sends. On Linux the platform is `X11; Linux x86_64` on each CPU, as Chrome does, because
@@ -151,7 +151,7 @@ When the system list has such a value, the main process sets `LANGUAGE` at `read
 first window, to the valid languages of the list, or to the app locale (`en_US`) when none is valid.
 A `C.UTF-8` server then gives pages `["en-US","en"]`. A list with only valid languages stays as it
 is. Child processes inherit the new `LANGUAGE`. Requests to `accounts.google.com`
-add an `OpenBot/<app version>` token: Google rejects the account identifier step with no added
+add an `Catnip/<app version>` token: Google rejects the account identifier step with no added
 token, and it treats an `Electron/` token as an old browser and refuses the Gemini sign-in (#12477).
 `bun run test:browser --scenario=identity --google-live` checks both. This exception does not change
 the page identity or the identity sent to other sites.
@@ -174,7 +174,7 @@ page reaches through `contentWindow` or `contentDocument`. Thus a page in an age
 system Print dialog over the app, also not for a person in takeover. In the same windows,
 `navigator.setAppBadge()` and `navigator.clearAppBadge()` do nothing. Each tab session also registers
 a service worker preload (`src/preload/browser-service-worker.ts`) that does the same in the service
-workers of a site. Electron sends these calls to the badge of the OpenBot app icon (the Dock on
+workers of a site. Electron sends these calls to the badge of the Catnip app icon (the Dock on
 macOS), and no web page must change it. A blank frame that the page
 reaches only by index or name (`frames[0]`) is not covered. Each replaced function is a Proxy that
 reads as native code. Its `setPrototypeOf` trap throws `Cyclic __proto__ value` as a native function
@@ -597,9 +597,9 @@ in place of a snapshot, so the token counts can be different now.
 One model response can request several tools. Each new model request can include earlier results.
 The guidance in `agent/tool-guidance.ts` asks the agent to put known steps in one `run_script`.
 Use `finalSnapshot: false` when the returned value contains all the data the agent needs.
-Keep sign-in and approval steps separate. OpenBot keeps
+Keep sign-in and approval steps separate. Catnip keeps
 `openbot_browser` and does not use browser tools that attach to a CDP port: such a port also shows the
-OpenBot windows, and those tools do not have takeover, `submit_secret`, the vault or team tab control.
+Catnip windows, and those tools do not have takeover, `submit_secret`, the vault or team tab control.
 
 Rules for `bench:browser-tools` results:
 
@@ -697,7 +697,7 @@ settings > Browser profiles and in Agent info > Advanced > Browser profile.
 
 A named profile can use a saved proxy (migration 56: `browser_proxies` and `browser_profile_proxies`).
 Without one it is "Automatic": `{ mode: "system" }`, the proxy settings of the computer that runs
-OpenBot. The shared profile and "Only this agent" are always Automatic. A proxy is one address,
+Catnip. The shared profile and "Only this agent" are always Automatic. A proxy is one address,
 `scheme://[user[:password]@]host[:port]` with socks5, http or https (`parseBrowserProxyAddress`).
 Without a scheme it is http and needs a port: `user:password@host:port` or the
 `host:port:user:password` form of proxy sellers. The password can contain a raw `/`, `#` or `@`.
@@ -752,7 +752,7 @@ and connects only to a public address (`isPublicAddress`), on any port; it refus
 private, link-local, carrier-grade NAT, multicast and reserved addresses, so the server cannot reach
 the member's network. When the member's app is closed or stops sharing, the computer is offline:
 its connections fail with 502, there is no direct fallback, and the list shows it offline. The page
-error then names the member and says to open OpenBot on that computer or to change the proxy to
+error then names the member and says to open Catnip on that computer or to change the proxy to
 Automatic. When the client cannot resolve or reach a site, the relay keeps that reason for the host
 (`siteRefusal`), so the page error is about the site and the proxy is not marked as failing. When the
 channel closes while the peer stays connected, the client opens it again with backoff (1 s, doubled
@@ -1039,7 +1039,7 @@ unclear OAuth account selection, a CAPTCHA that the agent could not solve,
 passkeys, and a payment confirmation that the agent cannot complete, such as approval in a bank app,
 use takeover.
 
-A bank's payment code at checkout (3-D Secure) is not an OpenBot secret. When the code is in an email
+A bank's payment code at checkout (3-D Secure) is not an Catnip secret. When the code is in an email
 or SMS that the agent can read, such as a mail tab that it reloads, the agent types it into the bank's frame, so a weekly order
 does not wait for a person. The browser core guidance (`tool-guidance.ts`) limits this to a checkout
 that the user approved, and to a message that names the same merchant and amount; the agent types the

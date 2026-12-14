@@ -1057,7 +1057,7 @@ interface WorkspaceLinkLookup {
 
 function rootedLink(link: string): boolean {
   return (
-    /^(?:[/\\]|~(?:[/\\]|$)|[A-Za-z]:|OpenBot[/\\](?:Agents|Bots)[/\\])/u.test(link) || SHARED_FOLDER_PATH.test(link)
+    /^(?:[/\\]|~(?:[/\\]|$)|[A-Za-z]:|Catnip[/\\](?:Agents|Bots)[/\\])/u.test(link) || SHARED_FOLDER_PATH.test(link)
   );
 }
 

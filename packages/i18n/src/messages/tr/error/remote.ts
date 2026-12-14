@@ -19,14 +19,14 @@ export const messages = {
   "error.remote.macosUpdateRequired":
     "Uzak masaüstü için ana bilgisayarda macOS {version} veya sonrası gerekir. Ana bilgisayarda macOS'i güncelleyin, sonra yeniden deneyin.",
   "error.remote.runtimeMissing":
-    "Sunshine ve Moonlight Web çalışma zamanı eksik veya bu ana makinede desteklenmiyor. OpenBot'un tam sürümünü bir Mac'e, bir Windows x64 ana makinesine veya bir Linux x64 ana makinesine yükleyin, sonra OpenBot'u yeniden başlatın.",
+    "Sunshine ve Moonlight Web çalışma zamanı eksik veya bu ana makinede desteklenmiyor. Catnip'un tam sürümünü bir Mac'e, bir Windows x64 ana makinesine veya bir Linux x64 ana makinesine yükleyin, sonra Catnip'u yeniden başlatın.",
   "error.remote.testActive": "Uzak masaüstü testi devam ediyor. Test bitince yeniden deneyin.",
   "error.remote.screenRecordingDenied":
-    "Ana makine, OpenBot'un ekranını kaydetmesine izin vermedi. Ana makinede ekran kaydına izin verin, sonra tekrar deneyin.",
+    "Ana makine, Catnip'un ekranını kaydetmesine izin vermedi. Ana makinede ekran kaydına izin verin, sonra tekrar deneyin.",
   "error.remote.windowsSessionDisconnected":
     "Ana makinedeki Windows oturumunun bağlantısı kesik, bu yüzden paylaşılacak ekran yok. Ana makinenin ekranında Windows'ta oturum açın, ardından tekrar deneyin.",
   "error.remote.windowsCaptureDenied":
-    "Ana makinedeki Windows, OpenBot'un ekranı kaydetmesine izin vermiyor. Ana makinenin ekranında Windows'un kilidini açın, yönetici onay pencerelerini kapatın, ardından tekrar deneyin. Sorun devam ederse ana makineyi yeniden başlatın.",
+    "Ana makinedeki Windows, Catnip'un ekranı kaydetmesine izin vermiyor. Ana makinenin ekranında Windows'un kilidini açın, yönetici onay pencerelerini kapatın, ardından tekrar deneyin. Sorun devam ederse ana makineyi yeniden başlatın.",
   "error.remote.macScreenLocked":
     "Mac kilitli, bu yüzden ekranını paylaşamıyor. Mac'in kilidini kendi ekranında açın, ardından tekrar deneyin.",
   "error.remote.streamTooSlowLowerQuality":
@@ -47,7 +47,7 @@ export const messages = {
   "error.remote.moonlightStartFailed":
     "Moonlight Web ana makinede başlamadı. Ana makinedeki uzak masaüstü günlüklerini kontrol edin, ardından tekrar deneyin.",
   "error.remote.pairingFailed":
-    "Moonlight, ana makinedeki Sunshine ile eşleşemedi. Tekrar deneyin. Sorun devam ederse ana makinede OpenBot'u yeniden başlatın.",
+    "Moonlight, ana makinedeki Sunshine ile eşleşemedi. Tekrar deneyin. Sorun devam ederse ana makinede Catnip'u yeniden başlatın.",
   "error.remote.runtimeStartFailed":
     "Uzak masaüstü çalışma zamanı ana makinede başlamadı. Ana makinedeki uzak masaüstü günlüklerini kontrol edin, ardından tekrar deneyin.",
   "error.remote.hostUnreachable": "Ana makineye erişilemiyor.",
@@ -55,7 +55,7 @@ export const messages = {
   "error.remote.invalidData": "Ana makineden geçersiz veri geldi.",
   "error.remote.unsafeData": "Ana makine, bu uygulamanın güvenle kullanamadığı veri döndürdü.",
   "error.remote.requestFailedStatus": "Uzak sunucuya yapılan istek başarısız ({status}).",
-  "error.remote.appUpdateRequired": "Ana makineye bağlanmak için önce bu OpenBot uygulamasını güncelleyin.",
+  "error.remote.appUpdateRequired": "Ana makineye bağlanmak için önce bu Catnip uygulamasını güncelleyin.",
   "error.remote.identityNotVerified": "Sunucunun kimliği doğrulanamadı.",
   "error.remote.webRtcUnavailable": "WebRTC aktarımı kullanılamıyor.",
   "error.remote.invalidCompatibility": "Ana makineden geçersiz uyumluluk bilgisi geldi.",
@@ -74,8 +74,8 @@ export const messages = {
   "error.remote.inviteIdentityChanged": "Davet kabul edilirken davetin ana makine kimliği değişti.",
   "error.remote.localServerRemove": "Yerel sunucuyu kaldıramazsınız.",
   "error.remote.desktopSetupHostUpdate":
-    "Uzak masaüstü kurulumunu kontrol etmek için ana makinede OpenBot'u güncelleyin.",
-  "error.remote.desktopTestHostUpdate": "Uzak masaüstü kurulumunu test etmek için ana makinede OpenBot'u güncelleyin.",
+    "Uzak masaüstü kurulumunu kontrol etmek için ana makinede Catnip'u güncelleyin.",
+  "error.remote.desktopTestHostUpdate": "Uzak masaüstü kurulumunu test etmek için ana makinede Catnip'u güncelleyin.",
   "error.remote.viewerProxyUnavailable": "Yerel uzak görüntüleyici proxy'si mevcut değil.",
   "error.remote.viewerTransportInvalid": "Uzak görüntüleyici aktarımı geçersiz.",
   "error.remote.viewerProxyNoPort": "Yerel uzak görüntüleyici vekili bağlantı noktası alamadı.",
@@ -93,14 +93,14 @@ export const messages = {
   "error.remote.requestTimeout": "Uzak isteğin süresi doldu.",
   "error.remote.requestFailed": "Uzak istek tamamlanamadı.",
   "error.remote.hostKeyMissing":
-    "Güvenlik anahtarı eksik olduğu veya değiştiği için OpenBot bu sunucuyu doğrulayamıyor. Sunucu sahibinden sunucuyu kontrol etmesini isteyin.",
+    "Güvenlik anahtarı eksik olduğu veya değiştiği için Catnip bu sunucuyu doğrulayamıyor. Sunucu sahibinden sunucuyu kontrol etmesini isteyin.",
   "error.remote.connectionNotStarted":
-    "OpenBot bu sunucuyla bağlantıyı başlatamadı. Sorun devam ederse OpenBot'tan çıkın ve yeniden açın.",
+    "Catnip bu sunucuyla bağlantıyı başlatamadı. Sorun devam ederse Catnip'tan çıkın ve yeniden açın.",
   "error.remote.connectionServiceUnreachable":
-    "Bu bilgisayar OpenBot bağlantı hizmetine ulaşamıyor. İnternet bağlantısını kontrol edin. OpenBot otomatik olarak yeniden bağlanır.",
+    "Bu bilgisayar Catnip bağlantı hizmetine ulaşamıyor. İnternet bağlantısını kontrol edin. Catnip otomatik olarak yeniden bağlanır.",
   "error.remote.deviceConnectionServiceUnreachable":
-    "Bu cihaz OpenBot bağlantı hizmetine ulaşamıyor. İnternet bağlantısını ve VPN'i kontrol edin. OpenBot otomatik olarak yeniden bağlanır.",
-  "error.remote.serverAnswerTimeout": "Sunucu zamanında yanıt vermedi. OpenBot otomatik olarak yeniden bağlanır.",
+    "Bu cihaz Catnip bağlantı hizmetine ulaşamıyor. İnternet bağlantısını ve VPN'i kontrol edin. Catnip otomatik olarak yeniden bağlanır.",
+  "error.remote.serverAnswerTimeout": "Sunucu zamanında yanıt vermedi. Catnip otomatik olarak yeniden bağlanır.",
   "error.remote.signInConnectionClosed":
     "Oturum açılırken sunucu bağlantısı kapandı. Bu devam ederse sunucuda ve bu cihazda tarih ve saatin doğru olduğundan emin olun.",
   "error.remote.connectionCancelled": "Uzak bağlantıdan vazgeçildi.",
@@ -156,11 +156,11 @@ export const messages = {
   "error.remote.permanentInviteNoEmail": "Kalıcı davetler e-postayla gönderilemez.",
   "error.remote.selfHostedInviteNoEmail":
     "Kendi barındırdığınız bir hesap hizmetinden gelen davet e-postayla gönderilemez. Bağlantıyı kopyalayın.",
-  "error.remote.inviteOtherService": "Bu davet başka bir OpenBot hizmetine ait.",
+  "error.remote.inviteOtherService": "Bu davet başka bir Catnip hizmetine ait.",
   "error.remote.inviteFingerprintMismatch": "Davetin ana makine kimliği parmak iziyle eşleşmiyor.",
   "error.remote.inviteHostKeyMissing": "Davetin ana makine anahtarı eksik.",
   "error.remote.inviteKeyConflict": "Davet, güvenilen ana makine anahtarıyla çelişiyor.",
-  "error.remote.serviceRequestFailed": "OpenBot hizmet isteği başarısız oldu.",
+  "error.remote.serviceRequestFailed": "Catnip hizmet isteği başarısız oldu.",
   "error.remote.downloadTimeout": "Ek indirmesi zaman aşımına uğradı. Tekrar deneyin.",
   "error.remote.attachmentConnectionClosed": "Ek bağlantısı kapatıldı.",
   "error.remote.tooManyDownloads": "Çok fazla ek indirmesi var.",
@@ -186,7 +186,7 @@ export const messages = {
   "error.remote.signalInvalidMessage": "Signal geçersiz bir mesaj döndürdü.",
   "error.remote.sessionInvalid": "Uzak oturum geçerli değil.",
   "error.remote.ticketInvalid": "Bağlantı bileti geçerli değil.",
-  "error.remote.mobileUpdateRequired": "Bağlanmadan önce OpenBot Mobile'ı veya masaüstü uygulamasını güncelleyin.",
+  "error.remote.mobileUpdateRequired": "Bağlanmadan önce Catnip Mobile'ı veya masaüstü uygulamasını güncelleyin.",
   "error.remote.connectionStepFailed": "Bağlantının bu adımı bitirilemedi.",
   "error.remote.signalNotConnected": "Signal bağlı değil.",
   "error.remote.signalFrameUnreadable": "Signal, bu eşin okuyamayacağı bir çerçeve gönderdi.",
@@ -194,9 +194,9 @@ export const messages = {
   "error.remote.dataChannelFailed": "{kind} kanalında hata oluştu.",
   "error.remote.hostBusy": "Ana makine başka bir bağlantıyla meşgul. Biraz sonra tekrar deneyin.",
   "error.remote.signalPermissionDenied": "Hesabınızın bu ana makineye erişimi yok. Sahibinden erişim isteyin.",
-  "error.remote.signalRateLimited": "Çok fazla bağlantı denemesi. OpenBot {seconds} saniye içinde tekrar deneyecek.",
+  "error.remote.signalRateLimited": "Çok fazla bağlantı denemesi. Catnip {seconds} saniye içinde tekrar deneyecek.",
   "error.remote.signalProtocolError":
-    "Signal ve bu uygulama bağlantı protokolünde uyuşmuyor. OpenBot'u güncelleyin, ardından tekrar deneyin.",
+    "Signal ve bu uygulama bağlantı protokolünde uyuşmuyor. Catnip'u güncelleyin, ardından tekrar deneyin.",
   "error.remote.signalRefused": "Signal bağlantıyı reddetti.",
   "error.remote.signalClosed": "Signal ile bağlantı, ana makine yanıt vermeden kapandı.",
   "error.remote.relayUnavailable": "Signal bu bağlantı için aktarma sunucusu göndermedi. Daha sonra tekrar deneyin.",
@@ -204,42 +204,42 @@ export const messages = {
     "Ana makineyle doğrudan bağlantı kurulamadı. Bir güvenlik duvarı, VPN veya proxy bunu engelleyebilir.",
   "error.remote.iceDisconnected": "Ana makineyle doğrudan bağlantı kesildi.",
   "error.remote.webrtcBlocked":
-    "Bu cihaz OpenBot'un ihtiyaç duyduğu bağlantıyı engelliyor. Kilitlenme Modu açıksa Ayarlar > Gizlilik ve Güvenlik > Kilitlenme Modu'nda OpenBot için kapatın.",
-  "error.remote.directoryUnreachable": "OpenBot, OpenBot hizmetine ulaşamadı. Bağlantınızı kontrol edin.",
-  "error.remote.directoryTimeout": "OpenBot hizmeti zamanında yanıt vermedi. Tekrar deneyin.",
+    "Bu cihaz Catnip'un ihtiyaç duyduğu bağlantıyı engelliyor. Kilitlenme Modu açıksa Ayarlar > Gizlilik ve Güvenlik > Kilitlenme Modu'nda Catnip için kapatın.",
+  "error.remote.directoryUnreachable": "Catnip, Catnip hizmetine ulaşamadı. Bağlantınızı kontrol edin.",
+  "error.remote.directoryTimeout": "Catnip hizmeti zamanında yanıt vermedi. Tekrar deneyin.",
   "error.remote.inviteAlreadyUsed": "Bu davet zaten kullanıldı. Yeni bir davet isteyin.",
   "error.remote.inviteNotFound": "Bu davet yok veya süresi doldu. Yeni bir davet isteyin.",
   "error.remote.licenseUsersFull":
     "Sunucu sahibinin lisansında boş kullanıcı yok. Sahibinden lisansa kullanıcı eklemesini isteyin.",
   "error.remote.memberLimitReached": "Bu ana makine üye sınırına ulaştı. Sahibinden yer açmasını isteyin.",
-  "error.remote.hostNotRegistered": "Bu ana makine artık OpenBot hizmetine kayıtlı değil.",
+  "error.remote.hostNotRegistered": "Bu ana makine artık Catnip hizmetine kayıtlı değil.",
   "error.remote.membershipEnded": "Artık bu ana makinenin üyesi değilsiniz. Sahibinden yeni bir davet isteyin.",
   "error.remote.membershipChanged":
     "Başka biri bu üyeyi aynı anda değiştirdi. Üyeleri yeniden yükleyin ve tekrar deneyin.",
   "error.remote.accountSessionInactive": "Oturumunuz artık etkin değil. Tekrar oturum açın.",
   "error.remote.hostOtherAccount": "Bu ana makine başka bir hesaba ait.",
-  "error.remote.remoteNotConfigured": "Bu OpenBot hizmetinde uzak bağlantılar ayarlanmamış.",
+  "error.remote.remoteNotConfigured": "Bu Catnip hizmetinde uzak bağlantılar ayarlanmamış.",
   "error.remote.hostRefused": "Ana makine isteği reddetti ({status}).",
   "error.remote.formUnavailable": "Bu form artık kullanılamıyor.",
   "error.remote.hostedServerRemoval": "Barındırılan bir sunucuyu silmek için Faturalandırma'yı kullanın.",
   "error.remote.hostRemoved": "Sahibi bu sunucuyu hesaptan kaldırdı.",
   "error.remote.ownerTransferSelf": "Bu sunucunun sahibi zaten sizsiniz. Yeni sahibin e-posta adresini girin.",
-  "error.remote.ownerTransferHosted": "OpenBot'un barındırdığı bir sunucunun sahibi değiştirilemez.",
+  "error.remote.ownerTransferHosted": "Catnip'un barındırdığı bir sunucunun sahibi değiştirilemez.",
   "error.remote.ownerTransferInvalid":
     "Bu sahiplik devri artık geçerli değil. Sahibinden yeniden göndermesini isteyin.",
   "error.remote.channelsUnsupported": "Kanalları kullanmak için bu masaüstü sunucusunu güncelleyin.",
   "error.remote.channelDeleteUnsupported": "Kanalları silmek için bu masaüstü sunucusunu güncelleyin.",
   "error.remote.historyRefreshFailed": "Mesaj gönderildi, ancak sohbet geçmişi yenilenemedi.",
   "error.remote.taskHistoryRefreshFailed": "Görev değiştirildi, ancak sohbet geçmişi yenilenemedi.",
-  "error.remote.serverNotLoaded": "OpenBot sunucuyu yükleyemedi. Tekrar deneyin.",
+  "error.remote.serverNotLoaded": "Catnip sunucuyu yükleyemedi. Tekrar deneyin.",
   "error.remote.localServerNotStarted":
-    "Bu bilgisayardaki sunucu başlamadı. Tekrar deneyin. Başlamazsa OpenBot'u bu bilgisayarda yeniden başlatın.",
+    "Bu bilgisayardaki sunucu başlamadı. Tekrar deneyin. Başlamazsa Catnip'u bu bilgisayarda yeniden başlatın.",
   "error.remote.restoreConflict":
-    "Bazı sunucu dosyaları eksik veya değişmiş. OpenBot sunucuyu güvenli bir şekilde geri yükleyemiyor.",
+    "Bazı sunucu dosyaları eksik veya değişmiş. Catnip sunucuyu güvenli bir şekilde geri yükleyemiyor.",
   "error.remote.localServerShared":
-    "Bu yerel çalışma alanını başka bir hesap kullanıyor. OpenBot bu alanı bu hesaptan silemez.",
+    "Bu yerel çalışma alanını başka bir hesap kullanıyor. Catnip bu alanı bu hesaptan silemez.",
   "error.remote.localServerCleanupPending":
-    "OpenBot tüm sunucu dosyalarını taşıyamadı. Bir sonraki açılışta tekrar deneyecek.",
+    "Catnip tüm sunucu dosyalarını taşıyamadı. Bir sonraki açılışta tekrar deneyecek.",
   "error.remote.localServerBusy":
     "Bu bilgisayardaki aracıların, iş akışlarının ve dosya aktarımlarının tamamlanmasını bekleyin. Ardından tekrar deneyin.",
   "error.remote.localServerAccountRemovalFailed":

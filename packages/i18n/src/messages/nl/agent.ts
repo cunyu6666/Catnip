@@ -65,7 +65,7 @@ export const messages = {
   "agent.screenAsk.shortcut": "Klik op de toetsen om een sneltoets in te stellen die in elke app werkt.",
   "agent.screenAsk.taken": "{shortcut} is niet beschikbaar. Probeer een andere sneltoets.",
   "agent.screenAsk.permission":
-    "Sta in Systeeminstellingen toe dat OpenBot het scherm opneemt. Sluit OpenBot af en open het opnieuw.",
+    "Sta in Systeeminstellingen toe dat Catnip het scherm opneemt. Sluit Catnip af en open het opnieuw.",
   "agent.dock.label": "Agentdock",
   "agent.dock.chatWith": "Chatten met {name}",
   "agent.dock.add": "Aan het dock toevoegen",

@@ -3,13 +3,13 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/status/host";
 
 export const messages = {
-  "status.host.registered": "已為此 OpenBot 註冊 WebRTC 訪問。",
+  "status.host.registered": "已為此 Catnip 註冊 WebRTC 訪問。",
   "status.host.keyRotated": "伺服器金鑰已更換。已配對的裝置仍保持配對。",
   "status.host.identityUpdated": "伺服器標識已更新。",
   "status.host.starting": "WebRTC 主機啟動中…",
-  "status.host.ready": "此 OpenBot 已可接受 WebRTC 連線。",
-  "status.host.signalLost": "其他裝置目前無法連線到本 OpenBot。正在重新連線。",
-  "status.host.stopping": "正在把此 OpenBot 設為私有…",
-  "status.host.private": "此 OpenBot 是私有的。",
-  "status.host.removed": "本 OpenBot 已從你的帳戶中移除。如需共享，請重新發布。",
+  "status.host.ready": "此 Catnip 已可接受 WebRTC 連線。",
+  "status.host.signalLost": "其他裝置目前無法連線到本 Catnip。正在重新連線。",
+  "status.host.stopping": "正在把此 Catnip 設為私有…",
+  "status.host.private": "此 Catnip 是私有的。",
+  "status.host.removed": "本 Catnip 已從你的帳戶中移除。如需共享，請重新發布。",
 } as const satisfies PartialTranslation<typeof source>;
