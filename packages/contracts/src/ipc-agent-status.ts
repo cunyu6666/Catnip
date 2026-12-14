@@ -200,6 +200,7 @@ export function isProviderAccountPool(value: unknown): value is ProviderAccountP
 }
 
 export type AgentAuthState =
+  | { kind: "catui"; email: string | null }
   | { kind: "unknown" }
   | { kind: "signed-out" }
   | { kind: "unsupported"; accountType: string }

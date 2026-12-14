@@ -25,7 +25,6 @@ import {
   type AgentAccess,
   type AgentBackupModels,
   type AgentDefaults,
-  type AgentModelId,
   type AgentPendingRuntime,
   type AgentProviderId,
   type AgentReasoningEffort,
@@ -81,6 +80,7 @@ import { Effect, Result, Semaphore, Stream } from "effect";
 import { ProfileCreationRecovery } from "./agent/profile-creation-recovery";
 import { isEmptyStoredFile, isHeldTargetError, parseStoredJson, writeFileAtomically } from "./atomic-json-file";
 import { automationRoot } from "./automation-command";
+import { getCatuiConnection } from "./catui-connection";
 import type { AgentModelChange } from "./database/agent-roster";
 import { fsPromisesWithoutAsarArchives } from "./fs-without-asar-archives";
 import { type OpenBotDatabase, type ProviderSession, stableThreadId } from "./openbot-database";
@@ -147,8 +147,7 @@ const LEGACY_AVATAR_COLORS = [
 
 const NEW_AGENT_PREVIEW = "No messages yet";
 const AGENT_PREVIEW_MAX_LENGTH = 180;
-const DEFAULT_AGENT_MODEL: AgentModelId = "gpt-6.3-astra";
-export const DEFAULT_AGENT_PROVIDER: AgentProviderId = "codex";
+export const DEFAULT_AGENT_PROVIDER: AgentProviderId = "catui";
 const DEFAULT_REASONING_EFFORT: AgentReasoningEffort = "low";
 
 const LEGACY_AGENTS_STATE_FILE = "bots.json";
@@ -1657,8 +1656,8 @@ export class AgentStore {
       description,
       notifications: true,
       provider: DEFAULT_AGENT_PROVIDER,
-      model: DEFAULT_AGENT_MODEL,
-      reasoningEffort: DEFAULT_REASONING_EFFORT,
+      model: getCatuiConnection()?.model ?? defaultProviderModel(DEFAULT_AGENT_PROVIDER),
+      reasoningEffort: "medium",
       access: DEFAULT_AGENT_ACCESS,
       computerUse: true,
       threadId: null,
@@ -2009,9 +2008,7 @@ function readStoredAgent(value: unknown): ReadStoredAgent | UnreadableStoredAgen
     value.provider === undefined || isOneOf(AGENT_PROVIDERS, value.provider)
       ? value.provider
       : reset("provider", undefined);
-  const model = isAgentModel(value.model)
-    ? value.model
-    : reset("model", provider === undefined ? DEFAULT_AGENT_MODEL : defaultProviderModel(provider));
+  const model = isAgentModel(value.model) ? value.model : reset("model", defaultProviderModel(provider ?? "codex"));
   const access =
     value.access === undefined || isAgentAccess(value.access) ? value.access : reset("access", DEFAULT_AGENT_ACCESS);
   const additionalFolders =

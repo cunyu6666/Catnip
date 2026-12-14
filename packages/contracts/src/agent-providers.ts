@@ -5,6 +5,7 @@ import type { ExternalDestination } from "./ipc-app-auth";
 import { isOneOf, isString } from "./runtime-values";
 
 export const AGENT_PROVIDERS = [
+  "catui",
   "codex",
   "claude",
   "grok",
@@ -90,6 +91,29 @@ export interface AgentProviderDescriptor {
 }
 
 const AGENT_PROVIDER_DESCRIPTOR_TABLE = {
+  catui: {
+    id: "catui",
+    displayName: "Catui",
+    cliName: "Catui SDK",
+    onboardingDescription: "Use the shared connection in Catnip settings",
+    signInMessage: "Set up the shared connection in Catnip settings to continue.",
+    installGuideLink: null,
+    defaultModel: "default",
+    legacyModelPrefix: null,
+    authKind: "catui",
+    pickerOrder: -1,
+    localCodeSignIn: null,
+    signInPageEnd: "callback",
+    skillFolders: [".agents/skills"],
+    homeSkills: "instructions",
+    workspaceInstructionFiles: ["AGENTS.md"],
+    workspaceEnforcement: "tool-sandbox",
+    steer: "deferred",
+    concurrentTurns: false,
+    reportsUsage: false,
+    approvalsInFullAccess: true,
+    foldersInFullAccess: false,
+  },
   codex: {
     id: "codex",
     displayName: "ChatGPT",
@@ -554,11 +578,7 @@ export function agentProviderCliName(provider: AgentProviderId): string {
   return AGENT_PROVIDER_DESCRIPTOR_TABLE[provider].cliName;
 }
 
-export const PICKER_PROVIDERS: readonly AgentProviderId[] = AGENT_PROVIDER_DESCRIPTORS.filter(
-  (descriptor) => descriptor.id !== "acp",
-)
-  .sort((left, right) => left.pickerOrder - right.pickerOrder)
-  .map((descriptor) => descriptor.id);
+export const PICKER_PROVIDERS: readonly AgentProviderId[] = ["catui"];
 
 export const MANAGED_RUNTIME_PROVIDERS = [
   "codex",
@@ -602,7 +622,7 @@ export function isLocalOnlyProvider(provider: AgentProviderId): boolean {
   return isOneOf(LOCAL_ONLY_PROVIDERS, provider);
 }
 
-export const UNPOOLED_ACCOUNT_PROVIDERS = ["antigravity"] as const satisfies readonly AgentProviderId[];
+export const UNPOOLED_ACCOUNT_PROVIDERS = ["catui", "antigravity"] as const satisfies readonly AgentProviderId[];
 
 export function poolsProviderAccounts(provider: AgentProviderRef): boolean {
   return !isOneOf(UNPOOLED_ACCOUNT_PROVIDERS, provider);

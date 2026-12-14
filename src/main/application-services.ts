@@ -2077,7 +2077,7 @@ export async function createApplicationServices({
     teardown.push(TEARDOWN_ORDER.processLauncher, "the process launcher", () => processLauncher.dispose());
   }
   const providerRuntimes = new ProviderRuntimeManager({
-    isProviderOn: (provider) => !providerUse.off().includes(provider),
+    isProviderOn: (provider) => provider === "catui",
     root: providerRuntimesRoot,
     downloadRoot: providerDownloads,
     hermesInstaller,
@@ -2712,7 +2712,6 @@ export async function createApplicationServices({
     computerUseForegroundInput,
     computerUseMissingPermissions: () => cuaDriver.missingPermissions(),
     requestTimeoutMs: 30_000,
-    offProviders: providerUse.off(),
     providerAccounts,
     saveProviderUse: (provider, on) =>
       providerUse.set(provider, on).pipe(
@@ -2730,7 +2729,7 @@ export async function createApplicationServices({
               ),
             )
         : Effect.void,
-    preferredProvider: setupState.preferredProvider ?? "codex",
+    preferredProvider: "catui",
     bundledExecutables: providerRuntimes.bundledExecutables(),
     prepareAgentWorkspace: (agent) =>
       Effect.gen(function* () {
@@ -2748,7 +2747,6 @@ export async function createApplicationServices({
     libraryFolders: libraryFoldersService.forAgents(),
     dashboard: dashboardService.forAgents(),
     dashboardPages: dashboardPagesService.forAgents(),
-    preferredModel: setupState.preferredModel,
     developmentDefaults: appVariant === "dev",
     credentials: {
       apiKey: (provider) => providerCredentials.get(provider),

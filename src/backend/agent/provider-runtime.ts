@@ -59,6 +59,8 @@ import {
   unsupportedKernelReason,
 } from "./../agent-client";
 import { CodexAppServerClient } from "./../app-server-client";
+import { createCatuiClient } from "../catui-client";
+import { getCatuiConnection, onCatuiConnectionChange } from "../catui-connection";
 import {
   type AgentCliInfo,
   type BundledProviderExecutables,
@@ -541,7 +543,10 @@ export class ProviderRuntime implements ProviderPort {
     accounts?: ProviderAccountStore;
     idleRelease?: ProviderIdleRelease;
   }) {
-    this.#off = new Set(options.offProviders);
+    this.#off = new Set(
+      options.offProviders?.includes("catui") ? options.offProviders : AGENT_PROVIDERS.filter((id) => id !== "catui"),
+    );
+    if (this.usesCatui()) this.#status.providers = this.#status.providers?.filter(({ id }) => id === "catui") ?? [];
     this.#idleRelease = options.idleRelease ?? null;
     this.#saveProviderUse = options.saveProviderUse ?? (() => Effect.void);
     this.#installedChosen = new Set(options.installedCliProviders);
@@ -552,7 +557,7 @@ export class ProviderRuntime implements ProviderPort {
     this.#emitError = options.emitError;
     this.#requestTimeoutMs = options.requestTimeoutMs;
     this.#longStartTimeoutMs = options.longStartTimeoutMs ?? LONG_START_TIMEOUT_MS;
-    this.#preferredProvider = options.preferredProvider;
+    this.#preferredProvider = this.usesCatui() ? "catui" : options.preferredProvider;
     this.#preferredModel = options.preferredModel ?? null;
     this.#clientFactory = options.clientFactory;
     this.#bundledExecutables = { ...options.bundledExecutables };
@@ -734,6 +739,10 @@ export class ProviderRuntime implements ProviderPort {
     return account ? { type: account.type, planType: account.planType ?? null } : null;
   }
 
+  usesCatui(): boolean {
+    return !this.#off.has("catui");
+  }
+
   status(): AgentStatus {
     const status = structuredClone(this.#status);
     if (!status.providers) return status;
@@ -763,7 +772,7 @@ export class ProviderRuntime implements ProviderPort {
           ...(modelSource ? { modelSource } : {}),
         };
         const accounts =
-          row.state === "available" && row.id !== "acp"
+          row.state === "available" && row.id !== "acp" && row.id !== "catui"
             ? this.#providerAccounts
                 ?.rows(row.id, row.email ?? null, ownApiKeyNotice(this.#accounts.get(row.id)))
                 ?.map((account) => this.#extraModels(row.id, account))
@@ -805,7 +814,13 @@ export class ProviderRuntime implements ProviderPort {
     provider: AgentProvider,
     on: boolean,
   ) {
-    if (provider === "acp")
+    if (this.usesCatui()) {
+      if (on === (provider === "catui")) return this.status();
+      return yield* new ProviderOperationFailed({
+        cause: new Error(sourceText("error.provider.off", { provider: providerLabel(provider) })),
+      });
+    }
+    if (provider === "acp" || provider === "catui")
       return yield* new ProviderOperationFailed({ cause: new Error("Invalid built-in provider.") });
     if (on === !this.#off.has(provider)) return this.status();
     if (!on) {
@@ -989,7 +1004,7 @@ export class ProviderRuntime implements ProviderPort {
     }
     const now = Date.now();
     for (const [provider, client] of this.#clients) {
-      if (client.canReleaseProcess?.() === false) {
+      if (provider === "catui" || client.canReleaseProcess?.() === false) {
         this.#lastUsed.set(provider, now);
         continue;
       }
@@ -1132,6 +1147,7 @@ export class ProviderRuntime implements ProviderPort {
   }).bind(this);
 
   listModels(): AgentModelOption[] {
+    if (this.usesCatui() && !getCatuiConnection()) return [];
     return this.#modelCatalog.list().filter((model) => !this.#off.has(model.provider));
   }
 
@@ -1151,6 +1167,10 @@ export class ProviderRuntime implements ProviderPort {
 
   #sideClient(provider: AgentProvider, accountId: string | undefined, purpose: "profile" | "media"): AgentClient {
     this.requireProviderOn(provider);
+    if (provider === "catui") {
+      if (!getCatuiConnection()) throw new Error(this.#signInRequiredMessage(provider));
+      return createCatuiClient();
+    }
     if (provider === "acp" && this.#removingCustomRuntime)
       throw new Error(sourceText("error.provider.registryRemoveBusy"));
     const cli = this.#cli.get(provider);
@@ -1173,6 +1193,7 @@ export class ProviderRuntime implements ProviderPort {
   }
 
   preferredModel(): AgentModelId | null {
+    if (this.usesCatui()) return getCatuiConnection()?.model ?? null;
     return this.#preferredModel;
   }
 
@@ -1651,6 +1672,20 @@ export class ProviderRuntime implements ProviderPort {
       this.#idleRelease?.checkMs ?? PROVIDER_IDLE_CHECK_MS,
     );
     this.#idleCheck.unref?.();
+    if (this.usesCatui()) {
+      const unsubscribe = onCatuiConnectionChange(() => {
+        Effect.runFork(
+          this.#catuiConnectionChanged().pipe(
+            Effect.catch((failure) =>
+              Effect.sync(() => this.#emitError("provider_metadata_refresh_failed", failure.cause)),
+            ),
+            Effect.forkIn(this.#scope, { startImmediately: true }),
+          ),
+        );
+      });
+      yield* Scope.addFinalizer(this.#scope, Effect.sync(unsubscribe));
+      return yield* this.#startProvider("catui", {});
+    }
     this.#watchSignInFiles();
     const providers = BUILT_IN_PROVIDER_DRIVERS.map((driver) => driver.id);
     const canStart = providers.filter((provider) => !this.#off.has(provider) && !this.#startStopped(provider));
@@ -1697,8 +1732,24 @@ export class ProviderRuntime implements ProviderPort {
     yield* exit;
   }).bind(this);
 
+  readonly #catuiConnectionChanged = Effect.fn("ProviderRuntime.catuiConnectionChanged")(function* (
+    this: ProviderRuntime,
+  ) {
+    const revision = getCatuiConnection()?.revision;
+    const changing = this.#providerConnectionCommands.get("catui");
+    if (changing) yield* Deferred.await(changing).pipe(Effect.ignore);
+    const starting = this.#providerStarts.get("catui");
+    if (starting) yield* Deferred.await(starting).pipe(Effect.ignore);
+    if (this.#hooks.isStopping() || revision !== getCatuiConnection()?.revision) return;
+    this.#resetRestarts("catui");
+    this.#startFailures.delete("catui");
+    if (this.#clients.has("catui")) yield* this.restartProviderWhenIdle("catui");
+    else yield* this.#startProvider("catui", {});
+  });
+
   #watchSignInFiles(): void {
     for (const driver of BUILT_IN_PROVIDER_DRIVERS) {
+      if (this.#off.has(driver.id)) continue;
       const paths = driver.signInFiles?.() ?? [];
       if (paths.length > 0 && !this.#signInFiles.has(driver.id))
         this.#signInFiles.set(driver.id, { paths, seen: filesVersion(paths) });
@@ -1757,6 +1808,7 @@ export class ProviderRuntime implements ProviderPort {
     initialized: boolean,
     model: AgentModelId | null,
   ) {
+    if (this.usesCatui()) return;
     this.#preferredProvider = provider;
     this.#preferredModel = model;
     if (!initialized) return;
@@ -1873,6 +1925,7 @@ export class ProviderRuntime implements ProviderPort {
     onHost: boolean,
     region: SignInRegion = "global",
   ) {
+    if (provider === "catui") return yield* this.refreshProvider(provider);
     const state = () => this.#status.providers?.find((row) => row.id === provider)?.state;
     const before = state();
     this.#startFailures.delete(provider);
@@ -3358,6 +3411,7 @@ export class ProviderRuntime implements ProviderPort {
     this: ProviderRuntime,
     automatic: boolean,
   ) {
+    if (this.usesCatui()) return yield* this.refreshProvider("catui");
     yield* Effect.forEach(
       BUILT_IN_PROVIDER_DRIVERS.filter((driver) => !this.#off.has(driver.id)),
       (driver) =>
@@ -3895,6 +3949,11 @@ export class ProviderRuntime implements ProviderPort {
         cause: new Error(sourceText("error.provider.cliBusyReconnect", { provider: providerLabel(provider) })),
       });
     }
+    if (provider === "catui") {
+      yield* this.#stopProviderClient(provider);
+      yield* this.#startProvider(provider, {}, "restarting");
+      return this.status();
+    }
     let cli: AgentCliInfo | null = null;
     return yield* Effect.acquireUseRelease(
       providerStep(() => {
@@ -4025,7 +4084,11 @@ export class ProviderRuntime implements ProviderPort {
             auth: { kind: "unknown" },
             providers: providerStatuses,
             capabilities: { ...this.#status.capabilities, chat: "unavailable" },
-            message: phase === "starting" ? "Starting local agent CLI…" : "Restarting local agent CLI…",
+            message: this.usesCatui()
+              ? null
+              : phase === "starting"
+                ? "Starting local agent CLI…"
+                : "Restarting local agent CLI…",
           },
     );
 
@@ -4042,24 +4105,42 @@ export class ProviderRuntime implements ProviderPort {
         return Effect.gen({ self: this }, function* () {
           if (this.#clients.has(provider)) return null;
           const driver = requireProviderDriver(provider);
-          const resolvedCli = yield* this.#resolveProviderCli(provider, {
-            preferInstalled: options.preferInstalled ?? true,
-            wake: options.wake === true && this.#released.has(provider),
-          });
+          if (provider === "catui" && !getCatuiConnection()) {
+            const message = this.#signInRequiredMessage(provider);
+            this.#setStatus({
+              providers: updateProviderStatus(this.#status.providers, provider, {
+                state: "sign-in-required",
+                version: null,
+                message,
+                email: null,
+              }),
+            });
+            return message;
+          }
+          const resolvedCli =
+            provider === "catui"
+              ? null
+              : yield* this.#resolveProviderCli(provider, {
+                  preferInstalled: options.preferInstalled ?? true,
+                  wake: options.wake === true && this.#released.has(provider),
+                });
           cli = resolvedCli;
-          logger.info("Resolved a provider CLI.", {
-            provider,
-            command: basename(resolvedCli.executable),
-            version: resolvedCli.version,
-            source: resolvedCli.source ?? null,
-            durationMs: stageMs(),
-          });
+          if (resolvedCli)
+            logger.info("Resolved a provider CLI.", {
+              provider,
+              command: basename(resolvedCli.executable),
+              version: resolvedCli.version,
+              source: resolvedCli.source ?? null,
+              durationMs: stageMs(),
+            });
           stage = "initialize";
           stageStartedAt = performance.now();
           const candidate = yield* providerStep(() =>
-            this.#clientFactory
-              ? this.#clientFactory(provider, resolvedCli)
-              : driver.createClient(resolvedCli, this.#requestTimeoutMs, this.#credentials),
+            !resolvedCli
+              ? createCatuiClient()
+              : this.#clientFactory
+                ? this.#clientFactory(provider, resolvedCli)
+                : driver.createClient(resolvedCli, this.#requestTimeoutMs, this.#credentials),
           );
           client = candidate;
           yield* providerStep(() => {
@@ -4089,12 +4170,12 @@ export class ProviderRuntime implements ProviderPort {
             this.#setStatus({
               providers: updateProviderStatus(this.#status.providers, provider, {
                 state: "sign-in-required",
-                version: resolvedCli.version,
+                version: resolvedCli?.version ?? null,
                 message,
                 email: null,
               }),
             });
-            if (!disposed())
+            if (!disposed() && provider !== "catui")
               this.#recheckSignIn(provider, this.#released.has(provider) || this.#firstSignInFailure(provider));
             return message;
           }
@@ -4105,7 +4186,7 @@ export class ProviderRuntime implements ProviderPort {
             return null;
           }
           if (!this.#released.has(provider)) this.#countActivation(provider);
-          this.#cli.set(provider, resolvedCli);
+          if (resolvedCli) this.#cli.set(provider, resolvedCli);
           this.#clients.set(provider, candidate);
           this.#firstSignInFailureRechecked.delete(provider);
           this.#compactionModes.set(provider, candidate.contextCompaction ?? "unsupported");
@@ -4115,12 +4196,12 @@ export class ProviderRuntime implements ProviderPort {
           this.#setStatus({
             providers: updateProviderStatus(this.#status.providers, provider, {
               state: "available",
-              version: resolvedCli.version,
+              version: resolvedCli?.version ?? null,
               message: null,
               email: account.account.email ?? null,
             }),
           });
-          if (this.#providerAccounts) yield* this.#providerAccounts.checkAll(provider);
+          if (this.#providerAccounts && provider !== "catui") yield* this.#providerAccounts.checkAll(provider);
           return null;
         }).pipe(
           Effect.catch((problem) =>
@@ -4688,7 +4769,7 @@ export class ProviderRuntime implements ProviderPort {
   }
 
   recheckSignInsAfterWake(): void {
-    if (this.#hooks.isStopping()) return;
+    if (this.#hooks.isStopping() || this.usesCatui()) return;
     for (const driver of BUILT_IN_PROVIDER_DRIVERS) {
       const provider = driver.id;
       if (
