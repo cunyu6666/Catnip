@@ -2,7 +2,7 @@ import type { AgentProviderId } from "./agent-providers";
 import type { ConversationMessage } from "./ipc-conversation-messages";
 import { isDynamicRecord, isOneOf, isString } from "./runtime-values";
 
-const ISSUE_FORM = "https://github.com/nightly-labs/openbot/issues/new?template=";
+const ISSUE_FORM = "https://github.com/cunyu6666/Catnip/issues/new?template=";
 
 export const FEEDBACK_CHECK_CAPABILITY = "feedback-check-v1";
 

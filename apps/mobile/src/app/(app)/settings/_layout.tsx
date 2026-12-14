@@ -48,7 +48,6 @@ export default function SettingsLayout() {
       <Stack.Screen name="credits-buy" options={{ title: t("mobile.settings.offers.creditsTitle") }} />
       <Stack.Screen name="credits-move" options={{ title: t("mobile.settings.credits.move.title") }} />
       <Stack.Screen name="credits-activity" options={{ title: t("mobile.settings.credits.history") }} />
-      <Stack.Screen name="invite" options={{ title: t("mobile.settings.invite.title") }} />
       <Stack.Screen name="about" options={{ title: t("mobile.app.route.about") }} />
       <Stack.Screen name="support" options={{ title: t("mobile.app.route.support") }} />
       <Stack.Screen name="support-log" options={{ title: t("mobile.app.route.supportLog") }} />

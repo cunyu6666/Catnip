@@ -220,7 +220,6 @@ export const MUSE_COMPARISON: Comparison = {
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
     { label: "Meta: Introducing Muse", url: "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/" },
     {
       label: "Meta: Security and safety for AI agents, our approach with Muse",
@@ -255,8 +254,8 @@ export const MUSE_COMPARISON: Comparison = {
       label: "Meta: Muse in the UK",
       url: "https://about.fb.com/news/2026/11/muse-now-available-in-the-uk-muse-does-the-work-you-stay-in-control/",
     },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "Catnip privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Catnip source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

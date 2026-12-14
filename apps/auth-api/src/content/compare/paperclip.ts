@@ -212,7 +212,6 @@ export const PAPERCLIP_COMPARISON: Comparison = {
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
     { label: "Paperclip", url: "https://paperclip.ing/" },
     { label: "Paperclip on GitHub", url: PAPERCLIP_REPO },
     { label: "Paperclip license", url: `${PAPERCLIP_REPO}/blob/master/LICENSE` },
@@ -244,8 +243,8 @@ export const PAPERCLIP_COMPARISON: Comparison = {
       url: "https://docs.paperclip.ing/reference/api/instance-admin/#cloud-lifecycle",
     },
     { label: "Paperclip mobile web app", url: "https://github.com/paperclipai/paperclip/discussions/750" },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "Catnip privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Catnip source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

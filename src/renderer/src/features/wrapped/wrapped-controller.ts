@@ -14,8 +14,6 @@ export interface WrappedController {
   recap: () => ServerRecap | null;
   failed: () => boolean;
   entry: () => WrappedEntryProps | undefined;
-  promoShown: () => boolean;
-  dismissPromo: () => void;
   close: () => void;
   retry: () => void;
 }
@@ -23,30 +21,9 @@ export interface WrappedController {
 const RECAP_STALE_MS = 60 * 60 * 1000;
 const RECAP_RETRY_MS = 5 * 60 * 1000;
 
-function dismissedStorageKey(serverId: string): string {
-  return `openbot:wrapped-card-dismissed:${SERVER_RECAP_EDITION.year}:${serverId}`;
-}
-
-function readDismissed(serverId: string): boolean {
-  try {
-    return window.localStorage.getItem(dismissedStorageKey(serverId)) === "true";
-  } catch {
-    return false;
-  }
-}
-
-function saveDismissed(serverId: string): void {
-  try {
-    window.localStorage.setItem(dismissedStorageKey(serverId), "true");
-  } catch {
-    return;
-  }
-}
-
 export function createWrappedController(input: WrappedControllerInput): WrappedController {
   const [recaps, setRecaps] = createSignal<Readonly<Record<string, ServerRecap>>>({});
   const [failures, setFailures] = createSignal<ReadonlySet<string>>(new Set());
-  const [dismissedIds, setDismissedIds] = createSignal<ReadonlySet<string>>(new Set());
   const [openId, setOpenId] = createSignal<string | null>(null);
   const pending = new Set<string>();
   const attempts = new Map<string, number>();
@@ -108,10 +85,6 @@ export function createWrappedController(input: WrappedControllerInput): WrappedC
     const loaded = recap();
     return loaded !== null && recapShownFor(loaded, new Date());
   };
-  const dismissed = createMemo(() => {
-    const id = serverId();
-    return id !== undefined && (dismissedIds().has(id) || readDismissed(id));
-  });
   const openRecap = () => {
     const id = serverId();
     if (!id) return;
@@ -129,13 +102,6 @@ export function createWrappedController(input: WrappedControllerInput): WrappedC
       return id !== undefined && failures().has(id);
     },
     entry: () => (serverId() && shown() ? { year: SERVER_RECAP_EDITION.year, onOpen: openRecap } : undefined),
-    promoShown: () => !dismissed() && shown(),
-    dismissPromo: () => {
-      const id = serverId();
-      if (!id) return;
-      saveDismissed(id);
-      setDismissedIds((current) => new Set(current).add(id));
-    },
     close: () => setOpenId(null),
     retry: () => {
       const id = serverId();

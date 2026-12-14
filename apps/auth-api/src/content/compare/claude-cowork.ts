@@ -207,7 +207,6 @@ export const CLAUDE_COWORK_COMPARISON: Comparison = {
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
     { label: "Claude Cowork", url: "https://claude.com/product/cowork" },
     { label: "Claude Cowork and chat are now one Claude", url: "https://claude.com/blog/cowork-is-now-claude" },
     { label: "Claude Cowork for enterprise", url: "https://claude.com/blog/cowork-for-enterprise" },
@@ -272,8 +271,8 @@ export const CLAUDE_COWORK_COMPARISON: Comparison = {
       label: "Microsoft 365 connector for Claude",
       url: "https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector",
     },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "Catnip privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Catnip source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

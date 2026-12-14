@@ -206,7 +206,6 @@ export const VIKTOR_COMPARISON: Comparison = {
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
     { label: "Viktor", url: "https://viktor.com/" },
     { label: "Viktor pricing", url: "https://viktor.com/pricing" },
     { label: "Viktor security", url: "https://viktor.com/security" },
@@ -226,8 +225,8 @@ export const VIKTOR_COMPARISON: Comparison = {
       label: "Viktor desktop and phone apps",
       url: "https://viktor.com/help/category/getting-started/desktop-and-phone-apps",
     },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "Catnip privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Catnip source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

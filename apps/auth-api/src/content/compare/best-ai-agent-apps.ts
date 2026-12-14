@@ -1,8 +1,6 @@
 import { OPENBOT_LINKS } from "../../lib/landing-links";
 import { BENCHMARK_SOURCES, type RoundupComparison } from "./comparison";
 
-const OPENBOT = "https://github.com/nightly-labs/openbot";
-
 export const BEST_AI_AGENT_APPS: RoundupComparison = {
   kind: "roundup",
   answer:
@@ -222,7 +220,6 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
     { label: "Claude Code overview", url: "https://code.claude.com/docs/en/overview" },
     { label: "Claude pricing", url: "https://claude.com/pricing" },
     { label: "Codex documentation", url: "https://learn.chatgpt.com/docs" },
@@ -272,8 +269,8 @@ export const BEST_AI_AGENT_APPS: RoundupComparison = {
     },
     { label: "Specialized Muse models", url: "https://research.meta.ai/blog/specialized-models-for-muse-and-metaai" },
     { label: "Muse subscription plans", url: "https://www.meta.com/help/subscriptions/1021145227643680/" },
-    { label: "OpenBot privacy notes", url: `${OPENBOT}/blob/main/PRIVACY.md` },
-    { label: "OpenBot source code", url: OPENBOT },
+    { label: "Catnip privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Catnip source code", url: OPENBOT_LINKS.repository },
     ...BENCHMARK_SOURCES,
   ],
   checkedAt: "2026-11-29",

@@ -209,7 +209,6 @@ export interface ServerHostedSitesOptions {
   api: Pick<HostedSitesDesktopApi, "list" | "delete">;
   onOpenSite: (url: string) => void;
   trackDelete?: () => (result: HostedSiteDeleteResult) => void;
-  onSeePlans?: (() => void) | undefined;
 }
 
 export type ServerSettingsSection =
@@ -997,7 +996,6 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
                 available
                 canDelete={serverRoleCanAdminister(props.server)}
                 onOpenSite={sites().onOpenSite}
-                onSeePlans={sites().onSeePlans}
               />
             </Tabs.Content>
           )}
