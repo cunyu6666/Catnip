@@ -88,6 +88,22 @@ function mergeTaggedObjects(branches: readonly JsonValue[]): JsonObject | undefi
 
 const VALUE_KEYS = new Set(["const", "enum", "default", "examples"]);
 
+function bareType(branch: JsonValue): string[] | undefined {
+  if (!isObject(branch) || Object.keys(branch).length !== 1) return undefined;
+  const type = branch.type;
+  if (typeof type === "string") return [type];
+  return Array.isArray(type) && type.every((item) => typeof item === "string") ? type : undefined;
+}
+
+function mergedTypeBranches(branches: readonly JsonValue[]): string | string[] | undefined {
+  if (branches.length < 2) return undefined;
+  const branchTypes = branches.map(bareType);
+  if (branchTypes.some((types) => types === undefined)) return undefined;
+  const unique = [...new Set(branchTypes.flatMap((types) => types ?? []))];
+  const [only] = unique;
+  return unique.length === 1 && only !== undefined ? only : unique;
+}
+
 function plainJson(value: unknown): JsonValue | undefined {
   if (value === null || typeof value === "boolean" || typeof value === "number" || typeof value === "string")
     return value;
@@ -142,6 +158,12 @@ function compact(schema: unknown): JsonValue | undefined {
     if (result.anyOf.length === 1 && isObject(only)) {
       const { anyOf: _anyOf, ...rest } = result;
       result = { ...only, ...rest };
+    } else {
+      const type = mergedTypeBranches(result.anyOf);
+      if (type !== undefined && result.type === undefined) {
+        const { anyOf: _anyOf, ...rest } = result;
+        result = { type, ...rest };
+      }
     }
   }
   for (const union of ["oneOf", "anyOf"] as const) {
