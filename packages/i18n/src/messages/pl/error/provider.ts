@@ -2,6 +2,11 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
+  "error.provider.catuiStorage": "Nie można odczytać lub zapisać zaszyfrowanego połączenia.",
+  "error.provider.catuiConflict": "Połączenie zmieniono. Wczytaj ustawienia ponownie i spróbuj jeszcze raz.",
+  "error.provider.catuiUrl": "Użyj bazowego adresu HTTPS, np. https://api.openai.com/v1, lub HTTP na localhost.",
+  "error.provider.catuiKey": "Wpisz klucz API dla tego adresu.",
+  "error.provider.catuiTest": "Błąd połączenia. Sprawdź adres, model i klucz API.",
   "error.provider.mcpConfig":
     "Nie udało się zarejestrować serwerów MCP w konfiguracji Codex. Sprawdź, czy plik config.toml Codex jest poprawny i zapisywalny, a potem uruchom ponownie Catnip.",
   "error.provider.computerUseConfig":

@@ -11,6 +11,7 @@ import {
   agentProviderDescriptor,
   agentProviderName,
   type CacheExpiryCompactionSetting,
+  type CatuiSettingsCommand,
   CONTEXT_COMPACTION_SIZE_PROVIDERS,
   type ContextCompactionSizes,
   type ContextCompactionSizeUpdate,
@@ -57,6 +58,7 @@ import { ACP_REGISTRY_CAPABILITY, ACP_REGISTRY_ROUTES } from "@openbot/contracts
 import { ANTIGRAVITY_ACCOUNT_CODE_SIGN_IN_CAPABILITY } from "@openbot/contracts/team-protocol/antigravity-account-code-sign-in-v1";
 import { ANTIGRAVITY_CODE_SIGN_IN_CAPABILITY } from "@openbot/contracts/team-protocol/antigravity-code-sign-in-v1";
 import { CACHE_EXPIRY_COMPACTION_CAPABILITY } from "@openbot/contracts/team-protocol/cache-expiry-compaction-v1";
+import { CATUI_SETTINGS_CAPABILITY } from "@openbot/contracts/team-protocol/catui-settings-v1";
 import { CLAUDE_API_KEY_CAPABILITY } from "@openbot/contracts/team-protocol/claude-api-key-v1";
 import { CLAUDE_COMPACT_WINDOW_CAPABILITY } from "@openbot/contracts/team-protocol/claude-compact-window-v1";
 import { CODEX_API_KEY_CAPABILITY } from "@openbot/contracts/team-protocol/codex-api-key-v1";
@@ -142,6 +144,7 @@ import {
   getProviderApiKeyState,
   getProviderRuntimes,
   type HostProviderDefault,
+  hostCatuiSettings,
   listCustomAgents,
   listCustomProviders,
   listProviderAccountsWithModels,
@@ -606,6 +609,9 @@ export function createProviderAdmin(request: TeamApiRequest, capabilities: reado
         }
       : null,
     compactWindow: compactWindowAdmin(request, has),
+    catuiSettings: has(CATUI_SETTINGS_CAPABILITY)
+      ? (command: CatuiSettingsCommand) => runTeamRequest(hostCatuiSettings(request, command))
+      : null,
     environment: has(PROVIDER_ENVIRONMENT_CAPABILITY)
       ? {
           read: (provider: ProviderEnvironmentProvider): Promise<ProviderEnvironment> =>

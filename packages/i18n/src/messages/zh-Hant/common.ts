@@ -3,6 +3,11 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/common";
 
 export const messages = {
+  "common.catuiTitle": "Catui · BYOK",
+  "common.catuiAbout": "所有智慧體共用一套相容 OpenAI Chat Completions 的連線和模型。",
+  "common.catuiKeep": "留空以保留已儲存的金鑰",
+  "common.catuiClear": "移除所有智慧體共用的連線？",
+  "common.catuiReload": "重新載入設定",
   "common.cancel": "取消",
   "common.save": "儲存",
   "common.close": "關閉",

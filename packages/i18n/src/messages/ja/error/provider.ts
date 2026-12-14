@@ -2,6 +2,12 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
+  "error.provider.catuiStorage": "暗号化された接続設定を読み込むか保存することができません。",
+  "error.provider.catuiConflict": "接続が変更されました。設定を再読み込みして再試行してください。",
+  "error.provider.catuiUrl":
+    "https://api.openai.com/v1 などの HTTPS ベース URL または localhost の HTTP を使用してください。",
+  "error.provider.catuiKey": "このアドレスの API キーを入力してください。",
+  "error.provider.catuiTest": "接続できません。アドレス、モデル、API キーを確認してください。",
   "error.provider.mcpConfig":
     "Catnip は Codex の設定に MCP サーバーを登録できませんでした。Codex の config.toml が有効で書き込み可能であることを確認してから、Catnip を再起動してください。",
   "error.provider.computerUseConfig":

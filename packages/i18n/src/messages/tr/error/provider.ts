@@ -2,6 +2,12 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
+  "error.provider.catuiStorage": "Şifreli bağlantı okunamadı veya kaydedilemedi.",
+  "error.provider.catuiConflict": "Bağlantı değişti. Ayarları yeniden yükleyip tekrar deneyin.",
+  "error.provider.catuiUrl":
+    "https://api.openai.com/v1 gibi bir HTTPS temel URL’si veya localhost üzerinde HTTP kullanın.",
+  "error.provider.catuiKey": "Bu adres için API anahtarı girin.",
+  "error.provider.catuiTest": "Bağlantı kurulamadı. Adresi, modeli ve API anahtarını kontrol edin.",
   "error.provider.mcpConfig":
     "Catnip, MCP sunucularını Codex yapılandırmasına kaydedemedi. Codex config.toml dosyanızın geçerli ve yazılabilir olduğunu denetleyin, ardından Catnip'u yeniden başlatın.",
   "error.provider.computerUseConfig":

@@ -82,6 +82,11 @@ import {
   decodeCacheExpiryCompactionResponse,
 } from "@openbot/contracts/team-protocol/cache-expiry-compaction-v1";
 import {
+  CATUI_SETTINGS_CAPABILITY,
+  CATUI_SETTINGS_ROUTE,
+  decodeCatuiSettingsResponse,
+} from "@openbot/contracts/team-protocol/catui-settings-v1";
+import {
   CLAUDE_COMPACT_WINDOW_CAPABILITY,
   CLAUDE_COMPACT_WINDOW_ROUTES,
   decodeClaudeCompactWindowResponse,
@@ -188,6 +193,7 @@ import { type AgentAccessStore, agentAccessSnapshot } from "../agent-access-stor
 import type { AgentMemoryLimitSetting } from "../agent-memory-limit-preference-store";
 import type { BrowsingMemoryPreferenceStore } from "../browsing-memory-preference-store";
 import type { CacheExpiryCompactionControl } from "../cache-expiry-compaction-preference-store";
+import { type CatuiSettingsStore, parseCatuiCommand } from "../catui-settings-store";
 import type { ClaudeUserSetupControl } from "../claude-user-setup-preference-store";
 import type { ContextCompactionSizesControl } from "../context-compaction-sizes-preference-store";
 import type { GoogleAppsUsageControl } from "../google-apps-allowance";
@@ -262,6 +268,7 @@ interface HostAdminIpcDependencies {
   mediaApprovalCredits: MediaApprovalCreditsControl;
   googleAppsUsage: GoogleAppsUsageControl;
   contextCompactionSizes: Pick<ContextCompactionSizesControl, "get" | "set">;
+  catuiSettings: CatuiSettingsStore;
   providerEnvironment: Pick<ProviderEnvironmentControl, "get" | "set">;
   modelVisibility: Pick<ModelVisibility, "settings" | "set">;
   agentAccess: Pick<AgentAccessStore, "levels" | "set">;
@@ -298,6 +305,7 @@ export function hostAdminIpcHandlers({
   mediaApprovalCredits,
   googleAppsUsage,
   contextCompactionSizes,
+  catuiSettings,
   providerEnvironment,
   modelVisibility,
   agentAccess,
@@ -808,6 +816,19 @@ export function hostAdminIpcHandlers({
       setContextCompactionSize: scopedHandler(decodeContextCompactionSizeUpdate, {
         local: (update) => runCauseEffect(contextCompactionSizes.set(update.provider, update.tokens)),
         remote: (update, serverId) => remoteContextCompactionSizes(serverId, update),
+      }),
+      catuiSettings: scopedHandler(parseCatuiCommand, {
+        local: (command) => runCauseEffect(catuiSettings.execute(command)),
+        remote: (command, serverId) => {
+          if (!remoteServers.supportsCapability(serverId, CATUI_SETTINGS_CAPABILITY))
+            throw new Error(sourceText("error.team.providersUnsupported"));
+          return runCauseEffect(
+            remoteServers.request(serverId, CATUI_SETTINGS_ROUTE, decodeCatuiSettingsResponse, {
+              method: "POST",
+              body: command,
+            }),
+          );
+        },
       }),
       getProviderEnvironment: scopedHandler(parseProviderEnvironmentProvider, {
         local: (provider) => providerEnvironment.get(provider),

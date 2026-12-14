@@ -44,6 +44,8 @@ import {
   type BrowserProxySummary,
   type CacheExpiryCompactionSetting,
   type CancelMcpSignInInput,
+  type CatuiSettings,
+  type CatuiSettingsCommand,
   type ChannelFolderChange,
   type ChannelFolderInput,
   type ChannelFolderList,
@@ -370,6 +372,7 @@ import {
   CACHE_EXPIRY_COMPACTION_ROUTES,
   decodeCacheExpiryCompactionResponse,
 } from "@openbot/contracts/team-protocol/cache-expiry-compaction-v1";
+import { CATUI_SETTINGS_ROUTE, decodeCatuiSettingsResponse } from "@openbot/contracts/team-protocol/catui-settings-v1";
 import { CHANNEL_FOLDERS_ROUTES } from "@openbot/contracts/team-protocol/channel-folders-v1";
 import { CHAT_COLORS_ROUTES } from "@openbot/contracts/team-protocol/chat-colors-v1";
 import {
@@ -1324,6 +1327,13 @@ export function setHostContextCompactionSize(
       new TeamAdminRequestError({ cause: new Error(sourceText("error.team.contextCompactionSizesUnsupported")) }),
     );
   return setHostClaudeCompactWindow(request, update.tokens).pipe(Effect.map(claudeOnlySizes));
+}
+
+export function hostCatuiSettings(
+  request: TeamApiRequest,
+  command: CatuiSettingsCommand,
+): Effect.Effect<CatuiSettings, TeamAdminRequestError> {
+  return adminCall(() => request("POST", CATUI_SETTINGS_ROUTE, decodeCatuiSettingsResponse, command));
 }
 
 export function getHostProviderEnvironment(

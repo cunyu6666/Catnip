@@ -95,6 +95,7 @@ import {
 import { BROWSING_MEMORY_CAPABILITY } from "./browsing-memory-v1";
 import { CACHE_EXPIRY_COMPACTION_CAPABILITY } from "./cache-expiry-compaction-v1";
 import { CAPABILITY_SESSION_CAPABILITY } from "./capability-session-v1";
+import { CATUI_SETTINGS_CAPABILITY } from "./catui-settings-v1";
 import { TEAM_CHANNEL_ATTENTION_CAPABILITY } from "./channel-attention-v1";
 import { CHANNEL_BROWSER_CAPABILITY } from "./channel-browser-v1";
 import { CHANNEL_COMPACT_AVAILABILITY_CAPABILITY } from "./channel-compact-availability-v1";
@@ -1083,6 +1084,7 @@ const TEAM_CAPABILITY_REGISTRY = [
   [CLIENT_COMPUTER_CAPABILITY, V10],
   [WORKFLOWS_EMAIL_CAPABILITY, V10],
   [ROUTINE_CALENDAR_CAPABILITY, V10],
+  [CATUI_SETTINGS_CAPABILITY, V10],
 ] as const satisfies readonly (readonly [string, TeamCapabilityPlacement])[];
 
 export const TEAM_CURRENT_CAPABILITIES = TEAM_CAPABILITY_REGISTRY.map(([capability]) => capability);

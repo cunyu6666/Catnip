@@ -1,6 +1,11 @@
 import { defineMessages } from "../../message";
 
 export const messages = defineMessages("common", {
+  "common.catuiTitle": "Catui · BYOK",
+  "common.catuiAbout": "All agents share one OpenAI-compatible Chat Completions connection and model.",
+  "common.catuiKeep": "Leave blank to keep the saved key",
+  "common.catuiClear": "Remove the connection for all agents?",
+  "common.catuiReload": "Reload settings",
   "common.cancel": "Cancel",
   "common.save": "Save",
   "common.close": "Close",

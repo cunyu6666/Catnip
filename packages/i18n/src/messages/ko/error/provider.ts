@@ -2,6 +2,11 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
+  "error.provider.catuiStorage": "암호화된 연결을 읽거나 저장할 수 없습니다.",
+  "error.provider.catuiConflict": "연결이 변경되었습니다. 설정을 새로고침하고 다시 시도하세요.",
+  "error.provider.catuiUrl": "https://api.openai.com/v1 같은 HTTPS 기본 URL 또는 localhost의 HTTP를 사용하세요.",
+  "error.provider.catuiKey": "이 주소의 API 키를 입력하세요.",
+  "error.provider.catuiTest": "연결에 실패했습니다. 주소, 모델 및 API 키를 확인하세요.",
   "error.provider.mcpConfig":
     "Catnip이 Codex 구성에 MCP 서버를 등록할 수 없었어요. Codex config.toml이 올바르고 쓰기 가능한지 확인한 후 Catnip을 다시 시작하세요.",
   "error.provider.computerUseConfig":

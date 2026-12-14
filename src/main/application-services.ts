@@ -101,6 +101,7 @@ import { AgentThreadStore } from "../backend/agent-threads/agent-thread-store";
 import { type BrowserAgentChat, BrowserHost } from "../backend/browser-host";
 import { BrowserProfileStore } from "../backend/browser-profiles/browser-profile-store";
 import { BrowserProxyStore } from "../backend/browser-profiles/browser-proxy-store";
+import { setCatuiConnection, testCatuiConnection } from "../backend/catui-connection";
 import { agentLaunchPath } from "../backend/cli";
 import { createConversationSearch } from "../backend/conversation-search";
 import { type CrmHandle, createCrm } from "../backend/crm/crm";
@@ -221,6 +222,7 @@ import {
   cacheExpiryCompactionControl,
   createCacheExpiryCompactionPreferenceStore,
 } from "./cache-expiry-compaction-preference-store";
+import { CatuiSettingsStore } from "./catui-settings-store";
 import {
   authApiRateLimit,
   type CentralAuthManager,
@@ -893,6 +895,7 @@ export interface ApplicationServices {
   googleAppsUsage: GoogleAppsUsageControl;
   creditAsks: CreditAsksControl;
   contextCompactionSizes: ContextCompactionSizesControl;
+  catuiSettings: CatuiSettingsStore;
   providerEnvironment: ProviderEnvironmentControl;
   modelVisibility: ModelVisibility;
   remoteSessionReuse: RemoteSessionReusePreferenceStore;
@@ -2111,6 +2114,22 @@ export async function createApplicationServices({
     ),
   );
   const secretCipher = safeStorageCipher("error.app.secretStorageUnavailable");
+  const catuiSettings = new CatuiSettingsStore(
+    join(app.getPath("userData"), "catui-connection-v1.bin"),
+    secretCipher,
+    setCatuiConnection,
+    testCatuiConnection,
+  );
+  await Effect.runPromise(
+    catuiSettings.load().pipe(
+      Effect.catch(() =>
+        Effect.sync(() => {
+          setCatuiConnection(null);
+          logger.warn(sourceText("error.provider.catuiStorage"));
+        }),
+      ),
+    ),
+  );
   const customProviders = new CustomProviderStore({
     path: join(app.getPath("userData"), CUSTOM_PROVIDERS_FILE),
     cipher: secretCipher,
@@ -4201,6 +4220,7 @@ export async function createApplicationServices({
       creditAsks,
       claudeCompactWindow: claudeCompactWindowSetting,
       contextCompactionSizes: contextCompactionSizesSetting,
+      catuiSettings,
       providerEnvironment: providerEnvironmentSetting,
       providerDetection: { detection: providerDetection, settings: providerDetectionSettings },
       modelVisibility,
@@ -5524,6 +5544,7 @@ export async function createApplicationServices({
     googleAppsUsage: googleAppsAllowance,
     creditAsks,
     contextCompactionSizes: contextCompactionSizesSetting,
+    catuiSettings,
     providerEnvironment: providerEnvironmentSetting,
     modelVisibility,
     remoteSessionReuse,

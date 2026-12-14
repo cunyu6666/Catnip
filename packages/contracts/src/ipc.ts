@@ -41,6 +41,7 @@ export * from "./ipc-browser-profiles";
 export * from "./ipc-browser-proxies";
 export * from "./ipc-browser-secret";
 export * from "./ipc-cache-expiry-compaction";
+export * from "./ipc-catui-settings";
 export * from "./ipc-channel-folders";
 export * from "./ipc-channel-memories";
 export * from "./ipc-channel-routines";

@@ -173,6 +173,7 @@ import {
   getHostUpdateEarlyAccess,
   getHostUpdateStatus,
   getStorageUsage,
+  hostCatuiSettings,
   listHostBackgroundProcesses,
   listHostedSites,
   requestHostRestart,
@@ -4394,6 +4395,13 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                         claudeUserSetup={{ calls: hostClaudeUserSetupCalls }}
                         promptSuggestions={{ calls: hostPromptSuggestionsCalls }}
                         compactionSizes={{ calls: hostContextCompactionSizesCalls }}
+                        catuiSettings={(command, serverId) =>
+                          runTeamEffect(
+                            hostCatuiSettings(hostRequest(serverId), command).pipe(
+                              Effect.mapError((error) => error.cause),
+                            ),
+                          )
+                        }
                         providerEnvironment={{ calls: hostProviderEnvironmentCalls }}
                         hostModelVisibility={{ calls: hostModelVisibilityCalls }}
                         hostDefaultProvider={{ calls: providerAdmin.hostDefaultProviderCalls }}

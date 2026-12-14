@@ -2,6 +2,11 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
+  "error.provider.catuiStorage": "无法读取或保存加密的连接配置。",
+  "error.provider.catuiConflict": "连接已更改。请重新加载设置后重试。",
+  "error.provider.catuiUrl": "请输入 HTTPS 基础地址，例如 https://api.openai.com/v1。本机 localhost 也可使用 HTTP。",
+  "error.provider.catuiKey": "请为此地址输入 API 密钥。",
+  "error.provider.catuiTest": "连接失败。请检查地址、模型和 API 密钥。",
   "error.provider.mcpConfig":
     "Catnip 无法在 Codex 配置中注册 MCP 服务器。请检查你的 Codex config.toml 是否有效且可写，然后重启 Catnip。",
   "error.provider.computerUseConfig":

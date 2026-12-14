@@ -2,6 +2,11 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
+  "error.provider.catuiStorage": "อ่านหรือบันทึกการเชื่อมต่อที่เข้ารหัสไม่ได้",
+  "error.provider.catuiConflict": "การเชื่อมต่อเปลี่ยนไป โหลดการตั้งค่าใหม่แล้วลองอีกครั้ง",
+  "error.provider.catuiUrl": "ใช้ URL ฐานแบบ HTTPS เช่น https://api.openai.com/v1 หรือ HTTP บน localhost",
+  "error.provider.catuiKey": "ป้อนคีย์ API สำหรับที่อยู่นี้",
+  "error.provider.catuiTest": "เชื่อมต่อไม่สำเร็จ ตรวจสอบที่อยู่ โมเดล และคีย์ API",
   "error.provider.mcpConfig":
     "Catnip ไม่สามารถลงทะเบียนเซิร์ฟเวอร์ MCP ในการกำหนดค่า Codex ได้ ตรวจสอบว่า config.toml ของ Codex ถูกต้องและเขียนได้ แล้วรีสตาร์ต Catnip",
   "error.provider.computerUseConfig":

@@ -2,6 +2,11 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
+  "error.provider.catuiStorage": "Impossible de lire ou d’enregistrer la connexion chiffrée.",
+  "error.provider.catuiConflict": "La connexion a changé. Rechargez les paramètres et réessayez.",
+  "error.provider.catuiUrl": "Utilisez une URL de base HTTPS comme https://api.openai.com/v1 ou HTTP sur localhost.",
+  "error.provider.catuiKey": "Entrez une clé API pour cette adresse.",
+  "error.provider.catuiTest": "Échec de connexion. Vérifiez l’adresse, le modèle et la clé API.",
   "error.provider.mcpConfig":
     "Catnip n’a pas pu enregistrer les serveurs MCP dans la configuration de Codex. Vérifiez que votre fichier config.toml de Codex est valide et accessible en écriture, puis redémarrez Catnip.",
   "error.provider.computerUseConfig":
