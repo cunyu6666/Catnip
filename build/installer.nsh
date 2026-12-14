@@ -33,6 +33,14 @@
     HideWindow
     ${StdUtils.ExecShellAsUser} $0 "$1\${APP_EXECUTABLE_FILENAME}" "open" ""
   ${endIf}
+  ${if} ${isUpdated}
+  ${andIf} ${isForceRun}
+  ${andIf} $1 != ""
+  ${andIf} ${FileExists} "$1\OpenBot.exe"
+  ${andIf} ${FileExists} "$1\resources\app.asar"
+    HideWindow
+    ${StdUtils.ExecShellAsUser} $0 "$1\OpenBot.exe" "open" ""
+  ${endIf}
 !macroend
 
 ; This replaces the check after the earlier version is removed, so it keeps that check first.
@@ -98,6 +106,7 @@
   Var openBotRegisteredInDataFolder
   ; The folder with user data that holds an earlier OpenBot.exe. The update removes that copy.
   Var openBotDataFolderInstall
+  Var openBotDataFolderExecutable
 
   ; The assisted installer accepted a folder that did not exist yet, so a first installation could go
   ; to %USERPROFILE%\OpenBot, and the app then made the agent folders in it. The earlier uninstaller
@@ -108,17 +117,27 @@
   ; default folder: this macro sets it for a silent run, and in a visible run the page after the folder
   ; page (`customPageAfterChangeDir`) refuses the folder with user data.
   !macro customInit
+    StrCpy $openBotDataFolderExecutable "${APP_EXECUTABLE_FILENAME}"
     ReadRegStr $1 SHCTX "${INSTALL_REGISTRY_KEY}" InstallLocation
     !insertmacro openBotHoldsUserData $1 $0
     ${if} $0 == "1"
       StrCpy $openBotRegisteredInDataFolder "1"
       ${if} ${FileExists} "$1\${APP_EXECUTABLE_FILENAME}"
         StrCpy $openBotDataFolderInstall $1
+      ${elseIf} ${FileExists} "$1\OpenBot.exe"
+        StrCpy $openBotDataFolderInstall $1
+        StrCpy $openBotDataFolderExecutable "OpenBot.exe"
       ${endIf}
     ${elseIf} ${FileExists} "$PROFILE\OpenBot\${APP_EXECUTABLE_FILENAME}"
       StrCpy $openBotDataFolderInstall "$PROFILE\OpenBot"
+    ${elseIf} ${FileExists} "$PROFILE\OpenBot\OpenBot.exe"
+      StrCpy $openBotDataFolderInstall "$PROFILE\OpenBot"
+      StrCpy $openBotDataFolderExecutable "OpenBot.exe"
     ${elseIf} ${FileExists} "$APPDATA\OpenBot\${APP_EXECUTABLE_FILENAME}"
       StrCpy $openBotDataFolderInstall "$APPDATA\OpenBot"
+    ${elseIf} ${FileExists} "$APPDATA\OpenBot\OpenBot.exe"
+      StrCpy $openBotDataFolderInstall "$APPDATA\OpenBot"
+      StrCpy $openBotDataFolderExecutable "OpenBot.exe"
     ${endIf}
     !insertmacro openBotHoldsUserData $INSTDIR $0
     ${if} $0 == "1"
@@ -136,7 +155,7 @@
     ${if} $openBotRegisteredInDataFolder == "1"
     ${andIf} $openBotDataFolderInstall != ""
       Push $INSTDIR
-      StrCpy $INSTDIR "$openBotDataFolderInstall\${APP_EXECUTABLE_FILENAME}"
+      StrCpy $INSTDIR "$openBotDataFolderInstall\$openBotDataFolderExecutable"
     ${endIf}
     !insertmacro _CHECK_APP_RUNNING
     ${if} $openBotRegisteredInDataFolder == "1"
@@ -173,6 +192,10 @@
   ${andIf} ${FileExists} "$LocalAppData\Programs\${APP_FILENAME}\${APP_EXECUTABLE_FILENAME}"
     !insertmacro openBotRemoveAppFiles "$LocalAppData\Programs\${APP_FILENAME}"
   ${endIf}
+  ${if} $INSTDIR == "$LocalAppData\Programs\OpenBot\OpenBot"
+  ${andIf} ${FileExists} "$LocalAppData\Programs\OpenBot\OpenBot.exe"
+    !insertmacro openBotRemoveAppFiles "$LocalAppData\Programs\OpenBot"
+  ${endIf}
 !macroend
 
 ; Only the files and folders that an OpenBot installation has are deleted from FOLDER, so the agent
@@ -186,11 +209,16 @@
   StrCpy $0 ${FOLDER}
   ReadRegStr $1 HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "${APP_ID}"
   ${StrContains} $2 "$0\${APP_EXECUTABLE_FILENAME}" $1
+  ${if} $2 == ""
+    ${StrContains} $2 "$0\OpenBot.exe" $1
+  ${endIf}
   ${if} $2 != ""
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "${APP_ID}" '"$appExe"'
   ${endIf}
   Delete "$0\${APP_EXECUTABLE_FILENAME}"
   Delete "$0\${UNINSTALL_FILENAME}"
+  Delete "$0\OpenBot.exe"
+  Delete "$0\Uninstall OpenBot.exe"
   Delete "$0\uninstallerIcon.ico"
   Delete "$0\chrome_100_percent.pak"
   Delete "$0\chrome_200_percent.pak"
