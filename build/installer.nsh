@@ -319,6 +319,7 @@
     ${endIf}
   FunctionEnd
 
+  !undef MUI_PAGE_CUSTOMFUNCTION_PRE
   !define MUI_PAGE_CUSTOMFUNCTION_PRE openBotInstFilesPre
 
   Function openBotSafeInstallDirectory
