@@ -57,6 +57,7 @@ jobs:
         run: |
           7z x -y -o.openbot-build/released ".openbot-build/installers/OpenBot-$APP_VERSION-x64.exe" '$PLUGINSDIR/app-64.7z'
           7z x -y -o.openbot-build/app '.openbot-build/released/$PLUGINSDIR/app-64.7z'
+          mv .openbot-build/app/OpenBot.exe .openbot-build/app/Catnip.exe
           bunx electron-builder --win nsis --x64 --publish never --prepackaged .openbot-build/app \
             -c.directories.output=.openbot-build/installer
 
