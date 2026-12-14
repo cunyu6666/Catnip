@@ -187,7 +187,7 @@ function browserRequest(accountFetch: typeof fetch) {
       credentials: "same-origin",
       cache: "no-store",
       signal: AbortSignal.timeout(timeoutMs),
-      headers: post ? { "Content-Type": "application/json", "X-Catnip-Browser": "1" } : {},
+      headers: post ? { "Content-Type": "application/json", "X-OpenBot-Browser": "1" } : {},
       ...(post ? { body } : {}),
     }).catch(() => {
       throw new Error(errorMessage(null));
