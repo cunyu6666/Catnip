@@ -313,10 +313,7 @@
     ${if} ${isUpdated}
       Return
     ${endIf}
-    ${StrContains} $0 "${APP_FILENAME}" $INSTDIR
-    ${if} $0 == ""
-      StrCpy $INSTDIR "$INSTDIR\${APP_FILENAME}"
-    ${endIf}
+    Call instFilesPre
   FunctionEnd
 
   !undef MUI_PAGE_CUSTOMFUNCTION_PRE
