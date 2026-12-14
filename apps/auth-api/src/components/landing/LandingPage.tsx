@@ -14,10 +14,8 @@ import { LandingBeam } from "./LandingBeam";
 import { LandingFooter } from "./LandingFooter";
 import { LandingGlow } from "./LandingGlow";
 import { LandingTextProvider, useLandingText } from "./LandingText";
-import { PricingSection } from "./PricingSection";
 import { SiteHeader } from "./SiteHeader";
 import { useSitePath } from "./SiteText";
-import { TeamsSection } from "./TeamsSection";
 
 function latch(): { open: () => void; opened: Promise<void> } {
   let open = () => {};
@@ -177,8 +175,6 @@ function LandingPageContent() {
         </section>
         <AgentMachineSection />
         <FeaturesSection />
-        <PricingSection />
-        <TeamsSection />
         <FaqSection />
         <DownloadSection />
         <ContentCallToAction />

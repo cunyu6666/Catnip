@@ -29,8 +29,6 @@ import { isIOS } from "@/shared/lib/platform";
 import type { SaveFailure } from "@/shared/lib/save-failure";
 import { currentText, useText } from "@/shared/lib/text";
 
-const INVITE_PLACEHOLDER = "https://openbot.run/join?…";
-
 function normalizeInviteUrl(value: string, options: InviteLinkOptions): string | null {
   const invite = value.trim();
   if (!invite) return null;
@@ -199,7 +197,7 @@ export function AddServerScreen({
               inputMode="url"
               label={t("mobile.server.join.inviteLink")}
               maxLength={500}
-              placeholder={INVITE_PLACEHOLDER}
+              placeholder={t("mobile.server.join.inviteLink")}
               returnKeyType="go"
               value={inviteLink}
               onChangeText={changeLink}

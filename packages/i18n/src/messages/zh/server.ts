@@ -151,21 +151,6 @@ export const messages = {
     other: "一个账号最多可以有 {count} 台付费服务器。要添加服务器，请先删除一台。",
   },
   "server.add.limit.manage": "前往管理服务器",
-  "server.upsell.modal.title": "电脑一休眠，自动化任务就会停下",
-  "server.upsell.modal.description": "{name} 仅在你的电脑开机时运行。Catnip 服务器可让它 24/7 持续运行。",
-  "server.upsell.modal.computer": "本机电脑",
-  "server.upsell.modal.server": "Catnip 云端服务器",
-  "server.upsell.modal.running": "在运行",
-  "server.upsell.modal.stopped": "已停下",
-  "server.upsell.notice.title.local": {
-    other: "有 {count} 个自动化任务需要这台电脑保持开机",
-  },
-  "server.upsell.notice.title.remote": {
-    other: "有 {count} 个自动化任务需要 {server} 保持开启",
-  },
-  "server.upsell.notice.description": "Catnip 服务器可 24/7 运行它们。",
-  "server.upsell.offline": "Catnip 服务器 24/7 保持开机，自动化任务因此持续运行。",
-  "server.upsell.seePlans": "了解套餐",
   "server.upsell.notNow": "以后再说",
   "server.upgrade.title": "你的智能体空间即将用完",
   "server.upgrade.description": "{server} 的可用空间所剩无几。升级后，你的智能体可以不间断地继续工作。",
@@ -711,7 +696,7 @@ export const messages = {
   "server.update.path.container":
     "在 Docker 主机上，拉取新的 Catnip 镜像，并使用相同的数据卷重新创建容器。请先等待进行中的工作完成。保留现有数据卷即可保住你的数据。",
   "server.update.path.manual":
-    "此安装无法自行更新。请让主机管理员从 github.com/nightly-labs/openbot/releases 安装兼容的版本，并保留现有的 Catnip 数据。",
+    "此安装无法自行更新。请让主机管理员从 github.com/cunyu6666/Catnip/releases 安装兼容的版本，并保留现有的 Catnip 数据。",
   "server.update.path.unavailable": "这是开发版本。请使用已安装的 Catnip 正式版本来检查更新。",
   "server.update.check": "查看有无更新",
   "server.update.start": "空闲后更新",

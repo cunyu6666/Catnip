@@ -37,7 +37,7 @@ function searchDescription(text: string): string {
 }
 
 function articleOgImageAlt(title: string): string {
-  return `${title} — OpenBot`;
+  return `${title} — Catnip`;
 }
 
 export function collectionIndexHead(collection: ContentCollection, siteUrl: string) {
@@ -53,7 +53,7 @@ export function collectionIndexHead(collection: ContentCollection, siteUrl: stri
       { name: "description", content: collection.indexDescription },
       { "script:ld+json": collectionStructuredData(collection, siteUrl) },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "OpenBot" },
+      { property: "og:site_name", content: "Catnip" },
       { property: "og:locale", content: "en_US" },
       { property: "og:url", content: url },
       { property: "og:title", content: collection.indexTitle },
@@ -87,7 +87,7 @@ export function articleHead(
   const url = articleUrl(collection, article.slug, siteUrl);
   const image = articleOgImageUrl(collection, article.slug, siteUrl);
   const alt = articleOgImageAlt(article.title);
-  const title = `${article.title} — OpenBot`;
+  const title = `${article.title} — Catnip`;
 
   return {
     meta: [
@@ -97,7 +97,7 @@ export function articleHead(
       { "script:ld+json": articleStructuredData(collection, article, siteUrl) },
       { "script:ld+json": articleBreadcrumbData(collection, article, siteUrl) },
       { property: "og:type", content: "article" },
-      { property: "og:site_name", content: "OpenBot" },
+      { property: "og:site_name", content: "Catnip" },
       { property: "og:locale", content: "en_US" },
       { property: "og:url", content: url },
       { property: "og:title", content: title },
@@ -144,7 +144,7 @@ function articleStructuredData(collection: ContentCollection, article: Collectio
     author: { "@type": "Person", name: article.author },
     publisher: {
       "@type": "Organization",
-      name: "OpenBot",
+      name: "Catnip",
       url: OPENBOT_SITE_URL,
       logo: { "@type": "ImageObject", url: OPENBOT_LOGO_URL, width: 512, height: 512 },
     },
@@ -156,7 +156,7 @@ function articleStructuredData(collection: ContentCollection, article: Collectio
 
 function articleBreadcrumbData(collection: ContentCollection, article: CollectionArticle, siteUrl: string) {
   const trail = [
-    { name: "OpenBot", url: siteUrl },
+    { name: "Catnip", url: siteUrl },
     { name: collection.name, url: collectionIndexUrl(collection, siteUrl) },
     { name: article.title, url: articleUrl(collection, article.slug, siteUrl) },
   ];
@@ -207,7 +207,7 @@ function collectionStructuredData(collection: ContentCollection, siteUrl: string
 
 export function pluginHead(plugin: SitePlugin, siteUrl: string) {
   const url = pluginUrl(plugin.slug, siteUrl);
-  const title = `${plugin.name} MCP Server and Connector for AI Agents — OpenBot`;
+  const title = `${plugin.name} MCP Server and Connector for AI Agents — Catnip`;
   const description = searchDescription(plugin.description);
   const image = pageSocialImageMeta(PLUGIN_PAGE_SOCIAL_IMAGE, siteUrl);
 
@@ -217,7 +217,7 @@ export function pluginHead(plugin: SitePlugin, siteUrl: string) {
       { name: "description", content: description },
       { "script:ld+json": pluginStructuredData(plugin, siteUrl) },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "OpenBot" },
+      { property: "og:site_name", content: "Catnip" },
       { property: "og:locale", content: "en_US" },
       { property: "og:url", content: url },
       { property: "og:title", content: title },
@@ -241,7 +241,7 @@ function pluginStructuredData(plugin: SitePlugin, siteUrl: string) {
     applicationCategory: "DeveloperApplication",
     softwareVersion: plugin.version,
     author: { "@type": "Organization", name: plugin.creatorName },
-    isPartOf: { "@type": "SoftwareApplication", name: "OpenBot", url: OPENBOT_SITE_URL },
+    isPartOf: { "@type": "SoftwareApplication", name: "Catnip", url: OPENBOT_SITE_URL },
     mainEntityOfPage: { "@type": "WebPage", "@id": pluginUrl(plugin.slug, siteUrl) },
     url: pluginUrl(plugin.slug, siteUrl),
   };

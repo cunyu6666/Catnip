@@ -2,8 +2,6 @@ export const CONTACT_ROUTE = "/contact";
 
 export const CONTACT_SOCIAL_IMAGE_PATH = "/social/contact.jpg";
 
-export const CONTACT_EMAIL = "hello@openbot.run";
-
 export const CONTACT_TOPICS = [
   { id: "setup", label: "Custom setup" },
   { id: "partnership", label: "Partnership" },

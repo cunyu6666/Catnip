@@ -1,11 +1,6 @@
-import { AppLogo } from "@openbot/brand";
 import { Link } from "@tanstack/solid-router";
 import { For, Show } from "solid-js";
-import { COMPARE_COLLECTION } from "../../lib/compare";
-import { LANDING_COMPARISON_LINKS } from "../../lib/landing-content";
 import { EXTERNAL_LINK_REL } from "../../lib/landing-links";
-import { RivalMark } from "../compare/RivalMark";
-import { ArticleGradient } from "../content/ArticleGradient";
 import { createLandingReveal } from "./createLandingReveal";
 import { LandingIcon } from "./LandingIcon";
 import { useLandingText } from "./LandingText";
@@ -63,36 +58,6 @@ export function FaqSection() {
             </div>
           </div>
         </div>
-        <nav class="landing-compare-links" aria-labelledby="landing-compare-title">
-          <h3 id="landing-compare-title">{text().compare}</h3>
-          <ul>
-            <For each={LANDING_COMPARISON_LINKS}>
-              {(comparison, index) => {
-                let card: HTMLAnchorElement | undefined;
-                return (
-                  <li style={{ "--landing-index": index() }}>
-                    <Link ref={card} to="/compare/$slug" params={{ slug: comparison.slug }}>
-                      <span class="landing-compare-art" aria-hidden="true">
-                        <ArticleGradient
-                          title={comparison.title}
-                          art={{ collection: COMPARE_COLLECTION, slug: comparison.slug, shape: "card" }}
-                          mode="hover"
-                          hoverTarget={() => card}
-                        />
-                        <span class="landing-compare-marks">
-                          <AppLogo variant="production" class="landing-compare-mark" />
-                          <RivalMark name={comparison.mark} class="landing-compare-mark landing-compare-mark-rival" />
-                        </span>
-                      </span>
-                      <span class="landing-compare-label">{comparison.label}</span>
-                      <LandingIcon name="arrow-right" class="landing-compare-arrow" />
-                    </Link>
-                  </li>
-                );
-              }}
-            </For>
-          </ul>
-        </nav>
       </div>
     </section>
   );

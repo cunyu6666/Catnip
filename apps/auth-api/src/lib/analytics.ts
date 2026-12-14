@@ -26,7 +26,6 @@ import {
   OPENBOT_LINKS,
 } from "./landing-links";
 import { MARKETPLACE_TAB_ROUTES } from "./marketplace-routes";
-import { MOBILE_APPS } from "./mobile-apps";
 import { PRICING_ROUTE } from "./pricing-page";
 import { PRIVACY_POLICY_ROUTE } from "./privacy-policy";
 import { localizedPagePath, TRANSLATED_SITE_LOCALES } from "./site-paths";
@@ -217,8 +216,6 @@ const DOWNLOAD_PLATFORMS_BY_HREF = new Map<string, LandingDownloadPlatform>([
   [OPENBOT_DOWNLOAD_LINKS.linux, "linux"],
   [OPENBOT_ALTERNATE_DOWNLOAD_LINKS.macos, "macos"],
   [OPENBOT_ALTERNATE_DOWNLOAD_LINKS.linux, "linux"],
-  [MOBILE_APPS.ios.href, "ios"],
-  [MOBILE_APPS.android.href, "android"],
   [OPENBOT_ANDROID_APK_LINK, "android"],
   [CHROME_EXTENSION.href, "chrome"],
 ]);

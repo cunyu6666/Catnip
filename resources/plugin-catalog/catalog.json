@@ -60,37 +60,37 @@
       "slug": "gmail",
       "version": "1.0.0",
       "featured": false,
-      "detailSha256": "cd5029b07035b2cf6df5566904556680f78b581c2fd0e49e7f50c30d1f16a6db"
+      "detailSha256": "24f7483de97eb47f273ef6c31a71e2bedab398b925d53644e01b6f020f43dc42"
     },
     {
       "slug": "google-calendar",
       "version": "1.0.0",
       "featured": false,
-      "detailSha256": "e1602fbbf8c9f1feaf06452bfeb2efb120b5ee9885628ebb6fa771c3e21b8cac"
+      "detailSha256": "0aae6df3cd8c4b3865c8ac5d416b56973478a7400d4779fc295b0a0a8b7bdbf4"
     },
     {
       "slug": "google-drive",
       "version": "1.0.0",
       "featured": false,
-      "detailSha256": "7fdd7236bcdb340d97da54a57e7c9e4bf097fb36fa2fbb4ff1731d4ae0ba2400"
+      "detailSha256": "5b965e5d8b17115e48f6e3219fad1df2fca947eb73ce67459d2bfe0b1e172f76"
     },
     {
       "slug": "google-docs",
       "version": "1.0.0",
       "featured": false,
-      "detailSha256": "1cf45d70d42e9f352a74241ca4001b4afde12260708f6f3c8af93dda073c8bf5"
+      "detailSha256": "438fefbbd13c054613b9e686ed86c05a52cc6bea4e5d68e32d4f29a9b3fd16d2"
     },
     {
       "slug": "google-sheets",
       "version": "1.0.0",
       "featured": false,
-      "detailSha256": "e582aa7f6344b7324ec2b5faa34fe25fab0c6899cdd140a2177c9b423179a2df"
+      "detailSha256": "74abd0c71404a9181f025b699676f5b598eb6212841995d7ac03a8fe48799564"
     },
     {
       "slug": "google-slides",
       "version": "1.0.0",
       "featured": false,
-      "detailSha256": "4dbd57291452779ac4f8bbd5fad49ac257c217ea882720fd7bea656edf9fc328"
+      "detailSha256": "aabfaaa76e67f07ab0e3fe5e76b12e5cc394df8f86df3f2364f3acdf8e2ea40d"
     },
     {
       "slug": "cobrain",
@@ -102,19 +102,19 @@
       "slug": "honcho",
       "version": "1.0.0",
       "featured": false,
-      "detailSha256": "644f128f33b1196b2937804d5a44a1174667447881515b235f03a767f03c5ae3"
+      "detailSha256": "3293f3b1fc79ece6caa0a390cc6c8e6bee5ddc40c18f605276e2cacbc9aef3ee"
     },
     {
       "slug": "hindsight",
       "version": "1.0.0",
       "featured": false,
-      "detailSha256": "8ecc544dca109f960949c8ae554a61fc49246c4fa61d419b139ecbdae1f95b37"
+      "detailSha256": "82856de8c45d862e8c0b53569ae7482be948708881c817a706447a5ef1d466f5"
     },
     {
       "slug": "mem0",
       "version": "1.0.0",
       "featured": false,
-      "detailSha256": "1e2cdabd40b600c6853d645cba552d619ce92ab196a3c52ad6493ed6f506e0a9"
+      "detailSha256": "4f0564a194229aa6c3a167e5c703430cc6e8cdaa4f8370ce0b8ad5bdafa98d25"
     },
     {
       "slug": "figma",
@@ -126,7 +126,7 @@
       "slug": "paper",
       "version": "1.0.1",
       "featured": false,
-      "detailSha256": "d15a140eec6ab0a0a6e79e354ccaba88d035435112bdb7a044528b2a4c7a1548"
+      "detailSha256": "11186ddb0b3952d3fc522a93be79d948229d6f1b3fa38ec4eac6cb6fd5bcdbf0"
     },
     {
       "slug": "higgsfield",
@@ -150,7 +150,7 @@
       "slug": "apple-apps",
       "version": "1.1.1",
       "featured": false,
-      "detailSha256": "f65b7f2d31d489f42dd45f2b888959bd9d90ff6cf1abd9568ecc5fb58cf81b7b"
+      "detailSha256": "43447dadb6c76d8a673f5627153d0f20e1e174de6fdaa1a39dea5361fc3cfb6c"
     },
     {
       "slug": "sentry",
@@ -864,7 +864,7 @@
       "slug": "hevy",
       "version": "1.0.0",
       "featured": false,
-      "detailSha256": "e3afcff53786cdc2feec4f4dc98e4db425d4b4528d99a79889dda877df0518bb"
+      "detailSha256": "5e3e794541ac598b09fe54cd6d8b2d40371efcb4b0e3ffbbbb6bee52d9faea2e"
     },
     {
       "slug": "hex",

@@ -158,22 +158,6 @@ export const messages = {
     other: "계정당 유료 서버를 {count}개까지 둘 수 있어요. 서버를 추가하려면 먼저 하나를 삭제하세요.",
   },
   "server.add.limit.manage": "서버 관리",
-  "server.upsell.modal.title": "컴퓨터가 절전 모드가 되면 루틴이 멈춰요",
-  "server.upsell.modal.description":
-    "{name}은(는) 컴퓨터가 켜져 있을 때만 실행돼요. Catnip 서버를 쓰면 24시간 계속 실행돼요.",
-  "server.upsell.modal.computer": "내 컴퓨터",
-  "server.upsell.modal.server": "Catnip 서버",
-  "server.upsell.modal.running": "실행 중",
-  "server.upsell.modal.stopped": "중지됨",
-  "server.upsell.notice.title.local": {
-    other: "루틴 {count}개를 실행하려면 이 컴퓨터가 켜져 있어야 해요",
-  },
-  "server.upsell.notice.title.remote": {
-    other: "루틴 {count}개를 실행하려면 {server}이(가) 켜져 있어야 해요",
-  },
-  "server.upsell.notice.description": "Catnip 서버는 루틴을 24시간 실행해요.",
-  "server.upsell.offline": "Catnip 서버는 24시간 켜져 있어서 루틴이 계속 실행돼요.",
-  "server.upsell.seePlans": "요금제 보기",
   "server.upsell.notNow": "나중에",
   "server.upgrade.title": "에이전트의 공간이 부족해요",
   "server.upgrade.description":
@@ -723,7 +707,7 @@ export const messages = {
   "server.update.path.container":
     "Docker 호스트에서 새 Catnip 이미지를 가져온 후 같은 데이터 볼륨으로 컨테이너를 다시 만드세요. 먼저 진행 중인 작업이 끝나기를 기다려 주세요. 데이터를 보존하려면 기존 볼륨을 유지하세요.",
   "server.update.path.manual":
-    "이 설치본은 스스로 교체할 수 없어요. 호스트 관리자에게 github.com/nightly-labs/openbot/releases의 호환되는 릴리스를 설치해 달라고 요청하세요. 기존 Catnip 데이터는 유지하세요.",
+    "이 설치본은 스스로 교체할 수 없어요. 호스트 관리자에게 github.com/cunyu6666/Catnip/releases의 호환되는 릴리스를 설치해 달라고 요청하세요. 기존 Catnip 데이터는 유지하세요.",
   "server.update.path.unavailable": "개발 빌드예요. 업데이트를 확인하려면 설치된 Catnip 릴리스를 사용하세요.",
   "server.update.check": "업데이트 확인",
   "server.update.start": "대기 상태일 때 업데이트",

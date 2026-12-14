@@ -2,6 +2,7 @@ import { CONTENT_COLLECTIONS } from "../lib/content";
 import { articlePath, articleUrl, type ContentCollection, findArticle } from "../lib/content-collection";
 import { siteUrlForPage } from "../lib/site-metadata";
 import { FEED_CACHE_CONTROL } from "./content-feed";
+import { llmsTxt } from "./llms-txt";
 
 type RenderPage = (request: Request) => Response | Promise<Response>;
 
@@ -331,7 +332,7 @@ export async function pageMarkdownResponse(request: Request, renderPage: RenderP
           pages.push(`Source: ${articleUrl(collection, article.slug, siteUrl)}\n\n${rendered.markdown}`);
         }
       }
-      fullText = pages.join("\n---\n\n");
+      fullText = pages.length === 0 ? llmsTxt(siteUrl) : pages.join("\n---\n\n");
       FULL_TEXT_BY_SITE.set(siteUrl, fullText);
     }
     return new Response(fullText, {

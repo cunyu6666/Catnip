@@ -1,10 +1,4 @@
-import { COMPARISONS } from "../content/compare";
-import { OPENBOT_PLANS } from "../content/compare/comparison";
-import { PROVIDER_PAGES } from "../content/providers";
 import { ANDROID_APK_AVAILABLE } from "../lib/android-apk";
-import { CHANGELOG_DESCRIPTION, changelogUrl } from "../lib/changelog";
-import { CONTENT_COLLECTIONS } from "../lib/content";
-import { articleUrl, type CollectionId, collectionIndexUrl } from "../lib/content-collection";
 import {
   OPENBOT_ALTERNATE_DOWNLOAD_LINKS,
   OPENBOT_ANDROID_APK_LINK,
@@ -13,34 +7,21 @@ import {
   OPENBOT_LINKS,
 } from "../lib/landing-links";
 import { PLUGINS_DESCRIPTION, pluginIndexUrl } from "../lib/plugins";
-import { OPENBOT_SITE_DESCRIPTION, OPENBOT_SITE_URL } from "../lib/site-metadata";
+import { OPENBOT_SITE_DESCRIPTION, siteUrlForPage } from "../lib/site-metadata";
 import { FEED_CACHE_CONTROL } from "./content-feed";
 
-function referenceAnswer(collection: CollectionId, slug: string): string | undefined {
-  if (collection === "compare") return COMPARISONS[slug]?.answer;
-  if (collection === "providers") return PROVIDER_PAGES[slug]?.answer;
-  return undefined;
-}
-
-function absolute(path: string): string {
-  return new URL(path, OPENBOT_SITE_URL).href;
-}
-
-function llmsTxt(): string {
+export function llmsTxt(siteUrl: string): string {
+  const absolute = (path: string) => new URL(path, siteUrl).href;
   const lines = [
-    "# OpenBot",
+    "# Catnip",
     "",
     `> ${OPENBOT_SITE_DESCRIPTION}`,
     "",
-    "OpenBot is a desktop app for macOS, Windows and Linux. Each agent has its own workspace, thread and history, and keeps them when you change its provider or restart the app. Agents can give work to other agents, and can move to a backup model on another provider when a plan reaches its limit. Agents also answer in Slack, Discord and Telegram. Chats, files and workspaces stay on your computer; OpenBot has no server that holds them. The app is free for noncommercial use. iPhone and Android apps connect to OpenBot on your own computer.",
+    "Catnip is a desktop workspace for AI agents. Each agent keeps its own workspace, threads and history. Agents can delegate tasks in a shared channel. Chats, files and workspaces stay on the host computer.",
     "",
-    `Each article below also has its text as Markdown, at its URL with \`.md\` added. [llms-full.txt](${absolute("/llms-full.txt")}) holds all of them in one file.`,
+    "## Model settings",
     "",
-    "## Models and plans",
-    "",
-    "OpenBot sells no model. Each agent uses a plan or a key you already have:",
-    "",
-    ...OPENBOT_PLANS.map((plan) => `- ${plan.name}: ${plan.plan}`),
+    "Catnip uses the Catui SDK. Set the OpenAI-compatible base URL, API key and model in the server settings. All agents on that host share the connection and model.",
     "",
     "## Download",
     "",
@@ -60,32 +41,18 @@ function llmsTxt(): string {
     "",
   ];
 
-  for (const collection of CONTENT_COLLECTIONS) {
-    lines.push(
-      `## ${collection.name}`,
-      "",
-      `${collection.indexDescription} [All](${collectionIndexUrl(collection)})`,
-      "",
-    );
-    for (const article of collection.articles) {
-      const answer = referenceAnswer(collection.id, article.slug);
-      lines.push(`- [${article.title}](${articleUrl(collection, article.slug)}): ${answer ?? article.description}`);
-    }
-    lines.push("");
-  }
-
   lines.push(
     "## Optional",
     "",
-    `- [Marketplace apps](${pluginIndexUrl()}): ${PLUGINS_DESCRIPTION}`,
-    `- [Changelog](${changelogUrl()}): ${CHANGELOG_DESCRIPTION}`,
+    `- [Marketplace apps](${pluginIndexUrl(siteUrl)}): ${PLUGINS_DESCRIPTION}`,
+    `- [Releases](${OPENBOT_LINKS.releases})`,
     "",
   );
   return lines.join("\n");
 }
 
-export function llmsTxtResponse(): Response {
-  return new Response(llmsTxt(), {
+export function llmsTxtResponse(request: Request): Response {
+  return new Response(llmsTxt(siteUrlForPage(new URL(request.url))), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": FEED_CACHE_CONTROL,

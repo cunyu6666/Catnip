@@ -159,24 +159,6 @@ export const messages = {
     other: "Een account kan {count} betaalde servers hebben. Verwijder eerst een server om er een toe te voegen.",
   },
   "server.add.limit.manage": "Beheer servers",
-  "server.upsell.modal.title": "Routines stoppen als je computer slaapt",
-  "server.upsell.modal.description":
-    "{name} draait alleen zolang je computer aan staat. Een Catnip-server houdt hem 24/7 draaiende.",
-  "server.upsell.modal.computer": "Je computer",
-  "server.upsell.modal.server": "Catnip-server",
-  "server.upsell.modal.running": "Actief",
-  "server.upsell.modal.stopped": "Gestopt",
-  "server.upsell.notice.title.local": {
-    one: "{count} routine heeft deze computer aan nodig",
-    other: "{count} routines hebben deze computer aan nodig",
-  },
-  "server.upsell.notice.title.remote": {
-    one: "{count} routine heeft {server} aan nodig",
-    other: "{count} routines hebben {server} aan nodig",
-  },
-  "server.upsell.notice.description": "Een Catnip-server voert ze 24/7 uit.",
-  "server.upsell.offline": "Een Catnip-server blijft 24/7 aan, dus routines blijven draaien.",
-  "server.upsell.seePlans": "Bekijk abonnementen",
   "server.upsell.notNow": "Niet nu",
   "server.upgrade.title": "Je agents hebben bijna geen ruimte meer",
   "server.upgrade.description":
@@ -752,7 +734,7 @@ export const messages = {
   "server.update.path.container":
     "Haal op de Docker-host de nieuwe Catnip-image op en maak de container opnieuw met dezelfde datavolumes. Wacht eerst tot actief werk klaar is. Behoud de bestaande volumes om je gegevens te bewaren.",
   "server.update.path.manual":
-    "Deze installatie kan zichzelf niet vervangen. Vraag de beheerder van de host om de compatibele release te installeren vanaf github.com/nightly-labs/openbot/releases. Behoud de bestaande Catnip-gegevens.",
+    "Deze installatie kan zichzelf niet vervangen. Vraag de beheerder van de host om de compatibele release te installeren vanaf github.com/cunyu6666/Catnip/releases. Behoud de bestaande Catnip-gegevens.",
   "server.update.path.unavailable":
     "Dit is een ontwikkelbuild. Gebruik een geïnstalleerde Catnip-release om naar updates te zoeken.",
   "server.update.check": "Zoek naar updates",

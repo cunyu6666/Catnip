@@ -1,4 +1,5 @@
 import {
+  isCatnipMobileRelease,
   isNewerMobileVersion,
   MOBILE_CHANGELOG_PATH,
   type MobileReleaseNotes,
@@ -28,7 +29,7 @@ const IOS_STORE_WEB_URL = "https://apps.apple.com/app/id6807024266";
 const ANDROID_STORE_URL = "market://details?id=run.openbot.mobile";
 const ANDROID_STORE_WEB_URL = "https://openbot.run/download/android";
 
-export const MOBILE_CHANGELOG_URL = "https://openbot.run/changelog?platform=mobile";
+export const MOBILE_CHANGELOG_URL = "https://github.com/cunyu6666/Catnip/releases";
 const NOTES_TIMEOUT_MS = 10_000;
 const NOTES_STALE_MS = 10 * 60_000;
 
@@ -207,7 +208,7 @@ async function fetchReleaseNotes(apiUrl: string, after: string | null, signal: A
     if (!response.ok) throw new Error(`The release notes answered ${response.status}.`);
     const notes = parseMobileReleaseNotes(await response.json());
     if (!notes) throw new Error("The release notes could not be read.");
-    return notes;
+    return notes.filter(isCatnipMobileRelease);
   } finally {
     clearTimeout(timeout);
     signal.removeEventListener("abort", abort);

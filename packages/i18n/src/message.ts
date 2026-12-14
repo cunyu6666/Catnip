@@ -80,7 +80,10 @@ export function createTranslate<Source extends MessageCatalog>(input: {
     const text = typeof message === "string" ? message : selectForm(message, countOf(values), locale);
     const display =
       !input.wireFormat && text.includes("OpenBot") && (key.startsWith("error.") || key.startsWith("status."))
-        ? text.replace(/(?<!Shared with |@)OpenBot(?! GitHub App)/gu, "Catnip").replaceAll("an Catnip", "a Catnip")
+        ? text
+            .replace(/(?<!Shared with |@)OpenBot(?! GitHub App)/gu, "Catnip")
+            .replaceAll("an Catnip", "a Catnip")
+            .replaceAll("openbot.run/download", "github.com/cunyu6666/Catnip/releases")
         : text;
     return values ? interpolate(display, values) : display;
   };

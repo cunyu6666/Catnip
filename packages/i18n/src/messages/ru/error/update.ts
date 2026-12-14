@@ -17,7 +17,7 @@ export const messages = {
     "Catnip не смог сам установить обновление, потому что macOS запрашивает пароль администратора для замены Catnip. Нажмите «Перезапустить» на этом компьютере, затем введите пароль.",
   "error.update.downloadFailed": "Не удалось скачать обновление. Повторите попытку.",
   "error.update.signatureNotConfirmed":
-    "Catnip не удалось проверить обновление. Повторите попытку. Если ошибка повторяется, скачайте Catnip на openbot.run/download.",
+    "Catnip не удалось проверить обновление. Повторите попытку. Если ошибка повторяется, скачайте Catnip на github.com/cunyu6666/Catnip/releases.",
   "error.update.checkFailed": "Не удалось проверить наличие обновлений. Повторите попытку.",
   "error.update.checkStalled": "Проверка обновлений зависла. Попробуйте ещё раз.",
   "error.update.checkOffline":

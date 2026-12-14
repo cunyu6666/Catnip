@@ -2105,7 +2105,7 @@ export const messages = {
   "mobile.server.update.path.container":
     "على مضيف Docker، اسحب صورة Catnip الجديدة وأنشئ الحاوية مجددًا بوحدات تخزين البيانات نفسها. انتظر انتهاء العمل النشط أولًا. أبقِ وحدات التخزين الحالية للحفاظ على بياناتك.",
   "mobile.server.update.path.manual":
-    "لا يستطيع هذا التثبيت استبدال نفسه. اطلب من مسؤول المضيف تثبيت الإصدار المتوافق من github.com/nightly-labs/openbot/releases. أبقِ بيانات Catnip الحالية.",
+    "لا يستطيع هذا التثبيت استبدال نفسه. اطلب من مسؤول المضيف تثبيت الإصدار المتوافق من github.com/cunyu6666/Catnip/releases. أبقِ بيانات Catnip الحالية.",
   "mobile.server.update.path.unavailable": "هذا إصدار تطوير. استخدم إصدار Catnip مثبّتًا للتحقق من وجود تحديثات.",
   "mobile.server.update.check": "التحقق من وجود تحديثات",
   "mobile.server.update.start": "التحديث عند الخمول",

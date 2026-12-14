@@ -72,6 +72,12 @@ export function isNewerMobileVersion(candidate: string, current: string): boolea
 
 export const MOBILE_CHANGELOG_PATH = "/v1/mobile/changelog";
 
+const LAST_UPSTREAM_MOBILE_VERSION = "1.4.17";
+
+export function isCatnipMobileRelease({ version }: { version: string }): boolean {
+  return isNewerMobileVersion(version, LAST_UPSTREAM_MOBILE_VERSION);
+}
+
 export interface MobileReleaseNoteGroup {
   type: string;
   heading: string;

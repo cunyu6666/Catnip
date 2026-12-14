@@ -18,7 +18,7 @@ export const messages = {
     "macOS が Catnip の置き換えに管理者パスワードを求めるため、Catnip はアップデートを自動でインストールできませんでした。このコンピュータで「再起動」をクリックし、パスワードを入力してください。",
   "error.update.downloadFailed": "アップデートをダウンロードできませんでした。もう一度お試しください。",
   "error.update.signatureNotConfirmed":
-    "Catnip はアップデートを検証できませんでした。もう一度お試しください。エラーが続く場合は、openbot.run/download から Catnip をダウンロードしてください。",
+    "Catnip はアップデートを検証できませんでした。もう一度お試しください。エラーが続く場合は、github.com/cunyu6666/Catnip/releases から Catnip をダウンロードしてください。",
   "error.update.checkFailed": "アップデートを確認できませんでした。もう一度お試しください。",
   "error.update.checkStalled": "アップデートの確認が応答しなくなりました。もう一度お試しください。",
   "error.update.checkOffline":

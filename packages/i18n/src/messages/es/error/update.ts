@@ -17,7 +17,7 @@ export const messages = {
     "Catnip no pudo instalar la actualización por sí solo, porque macOS pide una contraseña de administrador para reemplazar Catnip. Haz clic en Reiniciar en este ordenador y luego introduce la contraseña.",
   "error.update.downloadFailed": "No se pudo descargar la actualización. Inténtalo de nuevo.",
   "error.update.signatureNotConfirmed":
-    "Catnip no pudo verificar la actualización. Inténtalo de nuevo. Si el error continúa, descarga Catnip desde openbot.run/download.",
+    "Catnip no pudo verificar la actualización. Inténtalo de nuevo. Si el error continúa, descarga Catnip desde github.com/cunyu6666/Catnip/releases.",
   "error.update.checkFailed": "No se pudieron buscar actualizaciones. Inténtalo de nuevo.",
   "error.update.checkStalled": "La búsqueda de actualizaciones dejó de responder. Inténtalo de nuevo.",
   "error.update.checkOffline":

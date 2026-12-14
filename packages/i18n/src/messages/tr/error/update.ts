@@ -16,7 +16,7 @@ export const messages = {
     "macOS, Catnip'u değiştirmek için yönetici parolası istediğinden Catnip güncellemeyi kendisi yükleyemedi. Bu bilgisayarda Yeniden başlat'a tıklayın, ardından parolayı girin.",
   "error.update.downloadFailed": "Güncelleme indirilemedi. Yeniden deneyin.",
   "error.update.signatureNotConfirmed":
-    "Catnip güncellemeyi doğrulayamadı. Tekrar deneyin. Bu hata sürerse Catnip'u openbot.run/download adresinden indirin.",
+    "Catnip güncellemeyi doğrulayamadı. Tekrar deneyin. Bu hata sürerse Catnip'u github.com/cunyu6666/Catnip/releases adresinden indirin.",
   "error.update.checkFailed": "Güncellemeler denetlenemedi. Tekrar deneyin.",
   "error.update.checkStalled": "Güncelleme denetimi yanıt vermeyi durdurdu. Tekrar deneyin.",
   "error.update.checkOffline": "Güncelleme hizmetine ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.",

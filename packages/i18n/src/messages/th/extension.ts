@@ -3,8 +3,8 @@ import type { messages as source } from "../en/extension";
 
 export const messages = {
   "extension.signIn.title": "ลงชื่อเข้าใช้ Catnip",
-  "extension.signIn.withWeb": "ลงชื่อเข้าใช้ด้วย openbot.run",
-  "extension.signIn.waiting": "ทำให้เสร็จในหน้าต่าง openbot.run…",
+  "extension.signIn.withWeb": "ลงชื่อเข้าใช้ด้วย Catnip Web",
+  "extension.signIn.waiting": "ทำให้เสร็จในหน้าต่าง Catnip Web…",
   "extension.signIn.withCode": "ใช้รหัสทางอีเมลแทน",
   "extension.signIn.cancelled": "ยกเลิกการลงชื่อเข้าใช้แล้ว",
   "extension.signIn.failed": "ลงชื่อเข้าใช้ไม่สำเร็จ",
@@ -19,7 +19,7 @@ export const messages = {
   "extension.signIn.tipIt": "ขอให้ฝ่ายไอทีอนุญาต {host}",
   "extension.signIn.tipFirewall": "อนุญาต Chrome ในไฟร์วอลล์",
   "extension.signIn.connected": "เชื่อมต่อกับ Catnip แล้ว",
-  "extension.signIn.companyUnsupported": "อีเมลนี้ลงชื่อเข้าใช้ผ่านบริษัทของคุณ ย้อนกลับแล้วใช้ ลงชื่อเข้าใช้ด้วย openbot.run",
+  "extension.signIn.companyUnsupported": "อีเมลนี้ลงชื่อเข้าใช้ผ่านบริษัทของคุณ ย้อนกลับแล้วใช้ ลงชื่อเข้าใช้ด้วย Catnip Web",
   "extension.connection.connecting": "กำลังเชื่อมต่อกับ {server}…",
   "extension.connection.offline": "{server} ออฟไลน์",
   "extension.connection.changed": "เซิร์ฟเวอร์เปลี่ยนไปแล้ว ลองอีกครั้ง",

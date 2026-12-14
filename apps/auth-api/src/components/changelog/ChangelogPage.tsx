@@ -17,7 +17,7 @@ import { ChangelogRelease } from "./ChangelogRelease";
 import { ChangelogStores } from "./ChangelogStores";
 import { ChangelogSwap, createPlatformSwap } from "./ChangelogSwap";
 
-const HERO_GRADIENT_SEED = "OpenBot releases";
+const HERO_GRADIENT_SEED = "Catnip releases";
 
 const ACTIVE_LINE = 0.3;
 
@@ -32,8 +32,8 @@ interface ReleaseMonth {
 }
 
 const PRODUCT_NAMES: Record<ChangelogPlatform, string> = {
-  desktop: "OpenBot",
-  mobile: "OpenBot Mobile",
+  desktop: "Catnip",
+  mobile: "Catnip Mobile",
 };
 
 function releaseMonths(releases: readonly Release[]): ReleaseMonth[] {
@@ -138,12 +138,9 @@ export function ChangelogPage(props: ChangelogPageProps) {
             <div class="changelog-hero-copy" data-enter="post-copy">
               <p class="changelog-eyebrow">Changelog</p>
               <h1 class="changelog-title" id="changelog-title">
-                What's new in OpenBot
+                What's new in Catnip
               </h1>
-              <p class="changelog-lede">
-                New providers, new ways to work as a team, and the fixes that make each release steadier. Every release
-                is here, newest first, with what to do after you upgrade.
-              </p>
+              <p class="changelog-lede">Read the changes and upgrade instructions for Catnip releases.</p>
             </div>
           </section>
 
@@ -201,7 +198,7 @@ export function ChangelogPage(props: ChangelogPageProps) {
 
             <ChangelogSwap swap={swap} class="changelog-releases">
               {(platform) => (
-                <For each={CHANGELOG_RELEASES[platform]}>
+                <For each={CHANGELOG_RELEASES[platform]} fallback={<p>No Catnip releases yet.</p>}>
                   {(release, position) => (
                     <ChangelogRelease release={release} product={PRODUCT_NAMES[platform]} latest={position() === 0} />
                   )}

@@ -24,7 +24,7 @@ export const messages = defineMessages("onboarding", {
   "onboarding.setup.remoteRouteDetail": "Use agents and conversations from an existing Catnip host.",
   "onboarding.setup.defaultProvider": "Default provider",
   "onboarding.setup.invitation": "Host invitation",
-  "onboarding.setup.invitationPlaceholder": "Paste an https://openbot.run/join invitation link",
+  "onboarding.setup.invitationPlaceholder": "Paste an invitation link",
   "onboarding.setup.otherInvitation": "Use another invitation",
   "onboarding.setup.joinNote":
     "You will join as {email}. Email invitations only work for the address that received them.",

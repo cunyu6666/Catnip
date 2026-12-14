@@ -1,16 +1,14 @@
 import type { LandingIconName } from "../components/landing/LandingIcon";
 import { BRAND_ROUTE } from "./brand-page";
-import { CHANGELOG_ROUTE } from "./changelog";
-import { HEADER_COLLECTIONS } from "./content";
+import type { HEADER_COLLECTIONS } from "./content";
 import type { CollectionArticle, ContentCollection } from "./content-collection";
 import { OPENBOT_LINKS } from "./landing-links";
 import { MARKETPLACE_APPS_ROUTE } from "./marketplace-routes";
 import { SITE_PLUGINS, type SitePlugin } from "./plugins";
-import { PRICING_ROUTE } from "./pricing-page";
+import type { PRICING_ROUTE } from "./pricing-page";
 import type { SiteLinkId, SiteResourceId } from "./site-text";
-import { TEAMS_ROUTE } from "./teams-page";
+import type { TEAMS_ROUTE } from "./teams-page";
 
-const PANEL_ARTICLE_COUNT = 4;
 const PANEL_PLUGIN_COUNT = 6;
 
 type HeaderCollectionId = (typeof HEADER_COLLECTIONS)[number]["id"];
@@ -35,7 +33,7 @@ export type ResourceLink = {
   id: SiteResourceId;
   seed: string;
   icon: LandingIconName | "logo";
-} & ({ to: typeof CHANGELOG_ROUTE | typeof BRAND_ROUTE | "/download" } | { href: string });
+} & ({ to: typeof BRAND_ROUTE | "/download" } | { href: string });
 
 export interface ResourceNavigationSection {
   kind: "resources";
@@ -47,15 +45,6 @@ export interface ResourceNavigationSection {
 export type SiteNavigationSection = ArticleNavigationSection | PluginNavigationSection | ResourceNavigationSection;
 
 export const SITE_NAVIGATION_SECTIONS: readonly SiteNavigationSection[] = [
-  ...HEADER_COLLECTIONS.map(
-    (collection): ArticleNavigationSection => ({
-      kind: "articles",
-      id: collection.id,
-      indexRoute: collection.indexRoute,
-      collection,
-      articles: collection.articles.slice(0, PANEL_ARTICLE_COUNT),
-    }),
-  ),
   {
     kind: "plugins",
     id: "plugins",
@@ -72,10 +61,9 @@ export const SITE_NAVIGATION_SECTIONS: readonly SiteNavigationSection[] = [
     footer: { href: OPENBOT_LINKS.repository },
     links: [
       { id: "download", seed: "Download", icon: "download", to: "/download" },
-      { id: "changelog", seed: "Changelog", icon: "refresh", to: CHANGELOG_ROUTE },
+      { id: "changelog", seed: "Changelog", icon: "refresh", href: OPENBOT_LINKS.releases },
       { id: "documentation", seed: "Documentation", icon: "folder", href: OPENBOT_LINKS.documentation },
       { id: "brand", seed: "Brand", icon: "logo", to: BRAND_ROUTE },
-      { id: "status", seed: "Status", icon: "cloud", href: OPENBOT_LINKS.status },
     ],
   },
 ];
@@ -85,7 +73,4 @@ export interface SiteNavigationLink {
   to: typeof TEAMS_ROUTE | typeof PRICING_ROUTE;
 }
 
-export const SITE_NAVIGATION_LINKS: readonly SiteNavigationLink[] = [
-  { id: "teams", to: TEAMS_ROUTE },
-  { id: "pricing", to: PRICING_ROUTE },
-];
+export const SITE_NAVIGATION_LINKS: readonly SiteNavigationLink[] = [];

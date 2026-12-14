@@ -25,7 +25,7 @@ export const messages = {
   "onboarding.setup.remoteRouteDetail": "Usa los agentes y las conversaciones de un host de Catnip existente.",
   "onboarding.setup.defaultProvider": "Proveedor predeterminado",
   "onboarding.setup.invitation": "Invitación al host",
-  "onboarding.setup.invitationPlaceholder": "Pega un enlace de invitación https://openbot.run/join",
+  "onboarding.setup.invitationPlaceholder": "Pega un enlace de invitación",
   "onboarding.setup.otherInvitation": "Usar otra invitación",
   "onboarding.setup.joinNote":
     "Te unirás como {email}. Las invitaciones por correo solo funcionan con la dirección que las recibió.",

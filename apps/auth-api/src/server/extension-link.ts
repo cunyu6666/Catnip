@@ -1,13 +1,12 @@
-import { X_EXTENSION_URL } from "@openbot/contracts/browser-extension-x";
+import { CHROME_EXTENSION } from "../lib/browser-extension";
 import { type PageSocialImage, pageSocialImageMeta, siteUrlForPage } from "../lib/site-metadata";
 
-const EXTENSION_TITLE = "OpenBot for Chrome";
-const EXTENSION_DESCRIPTION =
-  "Chat with your OpenBot agents beside any page. Add the OpenBot extension to Chrome from the Chrome Web Store.";
+const EXTENSION_TITLE = "Catnip for Chrome";
+const EXTENSION_DESCRIPTION = "View the source code for the Catnip Chrome extension on GitHub.";
 
 const EXTENSION_SOCIAL_IMAGE: PageSocialImage = {
   path: "/social/chrome-extension.jpg",
-  alt: "One click away. OpenBot agents around a paper browser window",
+  alt: "One click away. Catnip agents around a paper browser window",
 };
 
 function escapeAttribute(value: string): string {
@@ -30,7 +29,7 @@ export function extensionLinkResponse(request: Request): Response {
   const siteUrl = siteUrlForPage(new URL(request.url));
   const pageUrl = new URL("/chrome-extension", siteUrl).toString();
   const imageTags = socialImageTags(siteUrl);
-  const storeUrl = escapeAttribute(X_EXTENSION_URL);
+  const sourceUrl = escapeAttribute(CHROME_EXTENSION.href);
   const html = [
     "<!doctype html>",
     '<html lang="en">',
@@ -39,11 +38,11 @@ export function extensionLinkResponse(request: Request): Response {
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     `<title>${escapeAttribute(EXTENSION_TITLE)}</title>`,
     metaTag("name", "description", EXTENSION_DESCRIPTION),
-    `<meta http-equiv="refresh" content="0; url=${storeUrl}">`,
+    `<meta http-equiv="refresh" content="0; url=${sourceUrl}">`,
     `<link rel="canonical" href="${escapeAttribute(pageUrl)}">`,
     '<link rel="icon" href="/favicon.ico" sizes="any">',
     metaTag("property", "og:type", "website"),
-    metaTag("property", "og:site_name", "OpenBot"),
+    metaTag("property", "og:site_name", "Catnip"),
     metaTag("property", "og:locale", "en_US"),
     metaTag("property", "og:url", pageUrl),
     metaTag("property", "og:title", EXTENSION_TITLE),
@@ -55,7 +54,7 @@ export function extensionLinkResponse(request: Request): Response {
     ...imageTags.twitter,
     "</head>",
     '<body style="background:#1a1a1a;color:#f5f5f5;font-family:system-ui,sans-serif">',
-    `<p><a href="${storeUrl}" style="color:inherit">${escapeAttribute(EXTENSION_TITLE)}</a></p>`,
+    `<p><a href="${sourceUrl}" style="color:inherit">${escapeAttribute(EXTENSION_TITLE)}</a></p>`,
     "</body>",
     "</html>",
   ].join("\n");

@@ -152,21 +152,6 @@ export const messages = {
     other: "一個帳號最多可以有 {count} 台付費伺服器。要新增伺服器，請先刪除一台。",
   },
   "server.add.limit.manage": "前往管理伺服器",
-  "server.upsell.modal.title": "電腦一休眠，自動化任務就會停下",
-  "server.upsell.modal.description": "{name} 僅在你的電腦開機時執行。Catnip 伺服器可讓它 24/7 持續執行。",
-  "server.upsell.modal.computer": "本機電腦",
-  "server.upsell.modal.server": "Catnip 雲端伺服器",
-  "server.upsell.modal.running": "在執行",
-  "server.upsell.modal.stopped": "已停下",
-  "server.upsell.notice.title.local": {
-    other: "有 {count} 個自動化任務需要這台電腦保持開機",
-  },
-  "server.upsell.notice.title.remote": {
-    other: "有 {count} 個自動化任務需要 {server} 保持開啟",
-  },
-  "server.upsell.notice.description": "Catnip 伺服器可 24/7 執行它們。",
-  "server.upsell.offline": "Catnip 伺服器 24/7 保持開機，自動化任務因此持續執行。",
-  "server.upsell.seePlans": "瞭解方案",
   "server.upsell.notNow": "以後再說",
   "server.upgrade.title": "你的智慧體空間即將用完",
   "server.upgrade.description": "{server} 的可用空間所剩無幾。升級後，你的智慧體可以不間斷地繼續工作。",
@@ -712,7 +697,7 @@ export const messages = {
   "server.update.path.container":
     "在 Docker 主機上，拉取新的 Catnip 映象，並使用相同的資料卷重新建立容器。請先等待進行中的工作完成。保留現有資料卷即可保住你的資料。",
   "server.update.path.manual":
-    "此安裝無法自行更新。請讓主機管理員從 github.com/nightly-labs/openbot/releases 安裝相容的版本，並保留現有的 Catnip 資料。",
+    "此安裝無法自行更新。請讓主機管理員從 github.com/cunyu6666/Catnip/releases 安裝相容的版本，並保留現有的 Catnip 資料。",
   "server.update.path.unavailable": "這是開發版本。請使用已安裝的 Catnip 正式版本來檢查更新。",
   "server.update.check": "檢視有無更新",
   "server.update.start": "空閒後更新",

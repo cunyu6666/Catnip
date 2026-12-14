@@ -562,9 +562,6 @@ A host advertises `email-templates-v1` when it has email. The template routes
 the desktop with a joined server and the web client show the menu only with the capability, and the
 IPC handler refuses a template for a host without it.
 
-`apps/auth-api/scripts/kamil-emails.ts` keeps the Catnip marketing emails as static HTML files. They
-are not composer templates.
-
 ## Workflows
 
 A workflow can start on new mail and send mail; see [Workflows](agents.md#workflows). The watcher

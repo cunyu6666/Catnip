@@ -1632,7 +1632,7 @@ export const messages = {
   "mobile.server.update.path.container":
     "Sull'host Docker, scarica la nuova immagine di Catnip e crea di nuovo il container con gli stessi volumi di dati. Attendi prima la fine del lavoro in corso. Mantieni i volumi esistenti per conservare i tuoi dati.",
   "mobile.server.update.path.manual":
-    "Questa installazione non può aggiornarsi da sola. Chiedi all'amministratore dell'host di installare la versione compatibile da github.com/nightly-labs/openbot/releases. Mantieni i dati di Catnip esistenti.",
+    "Questa installazione non può aggiornarsi da sola. Chiedi all'amministratore dell'host di installare la versione compatibile da github.com/cunyu6666/Catnip/releases. Mantieni i dati di Catnip esistenti.",
   "mobile.server.update.path.unavailable":
     "Questa è una build di sviluppo. Usa una versione di Catnip installata per cercare aggiornamenti.",
   "mobile.server.update.check": "Cerca aggiornamenti",

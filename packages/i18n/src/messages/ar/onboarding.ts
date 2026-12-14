@@ -24,7 +24,7 @@ export const messages = {
   "onboarding.setup.remoteRouteDetail": "استخدم الوكلاء والمحادثات من مضيف Catnip موجود.",
   "onboarding.setup.defaultProvider": "المزوّد الافتراضي",
   "onboarding.setup.invitation": "دعوة المضيف",
-  "onboarding.setup.invitationPlaceholder": "الصق رابط دعوة https://openbot.run/join",
+  "onboarding.setup.invitationPlaceholder": "الصق رابط الدعوة",
   "onboarding.setup.otherInvitation": "استخدام دعوة أخرى",
   "onboarding.setup.joinNote": "ستنضم باسم {email}. تعمل دعوات البريد الإلكتروني فقط للعنوان الذي تلقّاها.",
   "onboarding.setup.connect": "الاتصال بالمضيف",

@@ -162,12 +162,7 @@ export function nearSignedText(t: AppTranslate) {
 
 export type NearSignedText = ReturnType<typeof nearSignedText>;
 
-const EMAIL_MARKER = "";
-
 export function reportSiteText(t: AppTranslate) {
-  const [writeToBefore = "", writeToAfter = ""] = t("sitePage.report.writeTo", { email: EMAIL_MARKER }).split(
-    EMAIL_MARKER,
-  );
   return {
     pageTitle: t("sitePage.report.pageTitle"),
     title: t("sitePage.report.title"),
@@ -189,7 +184,6 @@ export function reportSiteText(t: AppTranslate) {
     sending: t("sitePage.report.sending"),
     tooMany: t("sitePage.report.tooMany"),
     sendFailed: t("sitePage.report.sendFailed"),
-    writeTo: { before: writeToBefore, after: writeToAfter },
     sentTitle: t("sitePage.report.sentTitle"),
     sentBody: t("sitePage.report.sentBody"),
     home: t("sitePage.report.home"),

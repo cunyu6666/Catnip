@@ -163,24 +163,6 @@ export const messages = defineMessages("server", {
     other: "An account can have {count} paid servers. To add a server, delete one first.",
   },
   "server.add.limit.manage": "Manage servers",
-  "server.upsell.modal.title": "Routines stop when your computer sleeps",
-  "server.upsell.modal.description":
-    "{name} runs only while your computer is on. A Catnip server keeps it running 24/7.",
-  "server.upsell.modal.computer": "Your computer",
-  "server.upsell.modal.server": "Catnip server",
-  "server.upsell.modal.running": "Running",
-  "server.upsell.modal.stopped": "Stopped",
-  "server.upsell.notice.title.local": {
-    one: "{count} routine needs this computer on",
-    other: "{count} routines need this computer on",
-  },
-  "server.upsell.notice.title.remote": {
-    one: "{count} routine needs {server} on",
-    other: "{count} routines need {server} on",
-  },
-  "server.upsell.notice.description": "A Catnip server runs them 24/7.",
-  "server.upsell.offline": "A Catnip server stays on 24/7, so routines keep running.",
-  "server.upsell.seePlans": "See plans",
   "server.upsell.notNow": "Not now",
   "server.upgrade.title": "Your agents are running out of space",
   "server.upgrade.description":
@@ -784,7 +766,7 @@ export const messages = defineMessages("server", {
   "server.update.path.container":
     "On the Docker host, pull the new Catnip image and create the container again with the same data volumes. Wait for active work to finish first. Keep the existing volumes to preserve your data.",
   "server.update.path.manual":
-    "This installation cannot replace itself. Ask the host administrator to install the compatible release from github.com/nightly-labs/openbot/releases. Keep the existing Catnip data.",
+    "This installation cannot replace itself. Ask the host administrator to install the compatible release from github.com/cunyu6666/Catnip/releases. Keep the existing Catnip data.",
   "server.update.path.unavailable":
     "This is a development build. Use an installed Catnip release to check for updates.",
   "server.update.check": "Check for updates",

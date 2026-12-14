@@ -27,7 +27,7 @@ export const messages = {
     "Hâlihazırda çalışan bir Catnip ana makinesindeki ajanlarla ve konuşmalarla çalışın.",
   "onboarding.setup.defaultProvider": "Öntanımlı sağlayıcı",
   "onboarding.setup.invitation": "Ana makinenin daveti",
-  "onboarding.setup.invitationPlaceholder": "https://openbot.run/join davet bağlantısını yapıştırın",
+  "onboarding.setup.invitationPlaceholder": "Davet bağlantısını yapıştırın",
   "onboarding.setup.otherInvitation": "Başka bir davetle gir",
   "onboarding.setup.joinNote": "{email} olarak katılacaksınız. E-posta davetleri yalnızca onu alan adres için çalışır.",
   "onboarding.setup.connect": "Ana makineyle bağlantı kur",

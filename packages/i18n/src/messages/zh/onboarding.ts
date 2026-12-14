@@ -24,7 +24,7 @@ export const messages = {
   "onboarding.setup.remoteRouteDetail": "使用已有 Catnip 主机里的助手和对话。",
   "onboarding.setup.defaultProvider": "首选服务商",
   "onboarding.setup.invitation": "主机的邀请",
-  "onboarding.setup.invitationPlaceholder": "请粘贴 https://openbot.run/join 开头的邀请链接",
+  "onboarding.setup.invitationPlaceholder": "请粘贴邀请链接",
   "onboarding.setup.otherInvitation": "改用其他邀请",
   "onboarding.setup.joinNote": "你将以 {email} 的身份加入。电子邮件邀请只对收到它的地址有效。",
   "onboarding.setup.connect": "连接主机",

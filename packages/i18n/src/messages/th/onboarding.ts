@@ -24,7 +24,7 @@ export const messages = {
   "onboarding.setup.remoteRouteDetail": "ใช้เอเจนต์และบทสนทนาจากโฮสต์ Catnip ที่มีอยู่",
   "onboarding.setup.defaultProvider": "ผู้ให้บริการเริ่มต้น",
   "onboarding.setup.invitation": "คำเชิญโฮสต์",
-  "onboarding.setup.invitationPlaceholder": "วางลิงก์คำเชิญ https://openbot.run/join",
+  "onboarding.setup.invitationPlaceholder": "วางลิงก์คำเชิญ",
   "onboarding.setup.otherInvitation": "ใช้คำเชิญอื่น",
   "onboarding.setup.joinNote": "คุณจะเข้าร่วมในชื่อ {email} คำเชิญทางอีเมลใช้ได้กับที่อยู่ที่ได้รับคำเชิญเท่านั้น",
   "onboarding.setup.connect": "เชื่อมต่อกับโฮสต์",

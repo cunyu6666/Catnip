@@ -108,7 +108,6 @@ export function createLicenseStore(
       const message = text.errorMessage(error, text.t("billing.license.actionFailed"));
       if (action === "checkout")
         toast.error(message, {
-          description: text.t("billing.license.contactSales"),
           error,
           report: { operation: "other", source: "action", cause_code: classifyFailure(error) },
         });

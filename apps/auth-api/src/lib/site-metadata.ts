@@ -4,7 +4,7 @@ import { OPENBOT_ALTERNATE_DOWNLOAD_LINKS, OPENBOT_DOWNLOAD_LINKS, OPENBOT_LINKS
 export const OPENBOT_SITE_URL = "https://openbot.run/";
 export const OPENBOT_SITE_TITLE = "Catnip: Run a team of AI agents on your computer";
 export const OPENBOT_SITE_DESCRIPTION =
-  "A free desktop app that runs AI agents as a team on your own computer, with the ChatGPT, Claude, Gemini or Grok plan you already pay for, or your own model.";
+  "Run a team of AI agents on your computer with the Catui SDK. All agents on a host share one OpenAI-compatible connection and model.";
 const SOCIAL_IMAGE_PATH = "/icon-512x512.png";
 export const OPENBOT_SOCIAL_IMAGE_URL = new URL(SOCIAL_IMAGE_PATH, OPENBOT_SITE_URL).toString();
 const OPENBOT_REPOSITORY_URL = OPENBOT_LINKS.repository;
