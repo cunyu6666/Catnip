@@ -3,7 +3,7 @@ import { createLandingReveal } from "../landing/createLandingReveal";
 import { useSiteChrome, useSitePath } from "../landing/SiteText";
 import { ButtonLink } from "../ui/button";
 
-const COMB_ROWS = honeycombRows(12, 22, 5, "post-cta");
+const COMB_ROWS = honeycombRows(12, 22, "post-cta");
 
 export function ContentCallToAction() {
   let section: HTMLElement | undefined;

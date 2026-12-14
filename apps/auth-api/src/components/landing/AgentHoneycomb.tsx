@@ -1,29 +1,10 @@
 import { createSignal, For, lazy, onSettled, Show } from "solid-js";
-import { articleGradient, articleGradientCss } from "../../lib/article-gradient";
-import { articleArtPath } from "../../lib/content-collection";
-import { NEWS_COLLECTION } from "../../lib/news";
 
 const AgentAvatar = lazy(() =>
   import("@openbot/ui/features/agents/AgentAvatar").then((module) => ({ default: module.AgentAvatar })),
 );
 
-const ART_SLUGS = new Set([
-  "introducing-openbot",
-  "channels-put-agents-in-one-room",
-  "every-agent-gets-a-workspace",
-  "one-agent-many-providers",
-  "routines-give-an-agent-a-schedule",
-  "your-work-stays-on-your-computer",
-]);
-
-const ART = NEWS_COLLECTION.articles
-  .filter((article) => ART_SLUGS.has(article.slug))
-  .map((article) => ({
-    src: articleArtPath(NEWS_COLLECTION, article.slug, "card"),
-    gradient: articleGradientCss(articleGradient(article.title)),
-  }));
-
-type HoneycombTile = { kind: "agent"; seed: string } | ({ kind: "art" } & (typeof ART)[number]);
+type HoneycombTile = { kind: "agent"; seed: string };
 
 interface HoneycombCell {
   index: number;
@@ -34,13 +15,11 @@ function scatteredPhase(index: number): number {
   return ((Math.imul(index + 1, 0x9e3779b1) >>> 0) / 0x100000000) * 60;
 }
 
-export function honeycombRows(rows: number, columns: number, artEvery: number, prefix: string): HoneycombCell[][] {
+export function honeycombRows(rows: number, columns: number, prefix: string): HoneycombCell[][] {
   return Array.from({ length: rows }, (_, row) =>
     Array.from({ length: columns }, (_, column) => {
       const index = row * columns + column;
-      const art = artEvery > 0 && (index * 7 + 3) % artEvery === 0 ? ART[(index * 5) % ART.length] : undefined;
-      const tile: HoneycombTile = art ? { kind: "art", ...art } : { kind: "agent", seed: `${prefix}-${index}` };
-      return { index, tile };
+      return { index, tile: { kind: "agent", seed: `${prefix}-${index}` } };
     }),
   );
 }
@@ -113,28 +92,17 @@ export function AgentHoneycomb(props: { rows: HoneycombCell[][]; stillUnder: () 
                   onPointerEnter={() => setHovered(cell.index)}
                   onPointerLeave={() => setHovered((index) => (index === cell.index ? null : index))}
                 >
-                  {cell.tile.kind === "art" ? (
-                    <span
-                      class="agent-honeycomb-art"
-                      style={{
-                        "background-image": near()
-                          ? `url("${cell.tile.src}"), ${cell.tile.gradient}`
-                          : cell.tile.gradient,
-                      }}
+                  <Show when={near()}>
+                    <AgentAvatar
+                      seed={cell.tile.seed}
+                      hue={null}
+                      shape="squircle"
+                      motion={awake().has(cell.index) && !scrolling() ? "always" : "hover"}
+                      animationOffset={scatteredPhase(cell.index)}
+                      followPointer={hovered() === cell.index}
+                      class="agent-honeycomb-avatar"
                     />
-                  ) : (
-                    <Show when={near()}>
-                      <AgentAvatar
-                        seed={cell.tile.seed}
-                        hue={null}
-                        shape="squircle"
-                        motion={awake().has(cell.index) && !scrolling() ? "always" : "hover"}
-                        animationOffset={scatteredPhase(cell.index)}
-                        followPointer={hovered() === cell.index}
-                        class="agent-honeycomb-avatar"
-                      />
-                    </Show>
-                  )}
+                  </Show>
                 </span>
               )}
             </For>
