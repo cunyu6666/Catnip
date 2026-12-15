@@ -21,7 +21,7 @@ import {
 import { sourceText } from "@openbot/i18n/source";
 import { Effect, Exit, Schema, Semaphore } from "effect";
 import type { AgentProvider } from "../agent-client";
-import { type AgentStore, DEFAULT_AGENT_PROVIDER } from "../agent-store";
+import type { AgentStore } from "../agent-store";
 import { causeHelpers } from "../effect-boundary";
 import type { MailboxStore } from "../mailbox-store";
 import type { ConversationRuntime } from "./conversation-runtime";
@@ -283,9 +283,7 @@ export class CustomEndpoints {
   #harnessFallback(harness: CustomProviderHarness, remaining: AgentModelOption[]): AgentModelOption | null {
     return (
       startingModel(harness, remaining, this.#hooks.preference()) ??
-      (this.#hooks.providerAvailable(DEFAULT_AGENT_PROVIDER)
-        ? startingModel(DEFAULT_AGENT_PROVIDER, remaining, this.#hooks.preference())
-        : null)
+      (this.#hooks.providerAvailable("codex") ? startingModel("codex", remaining, this.#hooks.preference()) : null)
     );
   }
 

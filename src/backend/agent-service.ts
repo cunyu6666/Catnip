@@ -414,7 +414,7 @@ import {
   type HistoryThread,
   type ImportHistoryThreadInput,
 } from "./agent-history-transfer";
-import { type AgentStore, DEFAULT_AGENT_PROVIDER } from "./agent-store";
+import type { AgentStore } from "./agent-store";
 import { type AgentTaskBranchFailed, AgentTasks, type ShownTaskReport } from "./agent-tasks/agent-tasks";
 import { type AgentThreadRecord, AgentThreadStore } from "./agent-threads/agent-thread-store";
 import { AgentWaitStore } from "./agent-waits/agent-wait-store";
@@ -828,7 +828,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       mailbox,
       browser,
       requestTimeoutMs = 30_000,
-      preferredProvider = DEFAULT_AGENT_PROVIDER,
+      preferredProvider = "codex",
       preferredModel = null,
       clientFactory = null,
       bundledExecutables = DEFAULT_BUNDLED_EXECUTABLES,
