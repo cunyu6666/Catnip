@@ -135,7 +135,7 @@ enum ShortcutVoiceActivity {
   @MainActor
   static func keepAppRunning() {
     var task = UIBackgroundTaskIdentifier.invalid
-    task = UIApplication.shared.beginBackgroundTask(withName: "OpenBot voice launch") {
+    task = UIApplication.shared.beginBackgroundTask(withName: "Catnip voice launch") {
       UIApplication.shared.endBackgroundTask(task)
       task = .invalid
     }

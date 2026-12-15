@@ -414,7 +414,7 @@ import {
   type HistoryThread,
   type ImportHistoryThreadInput,
 } from "./agent-history-transfer";
-import type { AgentStore } from "./agent-store";
+import { type AgentStore, DEFAULT_AGENT_PROVIDER } from "./agent-store";
 import { type AgentTaskBranchFailed, AgentTasks, type ShownTaskReport } from "./agent-tasks/agent-tasks";
 import { type AgentThreadRecord, AgentThreadStore } from "./agent-threads/agent-thread-store";
 import { AgentWaitStore } from "./agent-waits/agent-wait-store";
@@ -828,7 +828,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       mailbox,
       browser,
       requestTimeoutMs = 30_000,
-      preferredProvider = "codex",
+      preferredProvider = DEFAULT_AGENT_PROVIDER,
       preferredModel = null,
       clientFactory = null,
       bundledExecutables = DEFAULT_BUNDLED_EXECUTABLES,
@@ -1224,6 +1224,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
                     : reportOriginalFailure(cause, (failure) => this.#emitError("delivery_reconcile_failed", failure)),
                 ),
               );
+            if (this.#providers.usesCatui()) yield* this.#syncCatuiAgents();
             yield* this.channels.recover();
             this.#channelRoutines.reconcileAll();
             yield* this.#boot.backfillProviderHistory().pipe(
@@ -1322,6 +1323,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         },
         onProviderActivated: (provider, configRevision) =>
           Effect.gen({ self: this }, function* () {
+            if (provider === "catui") return;
             if (isCustomProviderHarness(provider)) {
               this.#endpoints.clearReleased(provider, configRevision);
               logUnlistedEndpoints(
@@ -4124,7 +4126,29 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     return this.#providers.preferredProvider();
   }
 
+  readonly #syncCatuiAgents = Effect.fn("AgentService.syncCatuiAgents")(function* (this: AgentService) {
+    const model = this.#providers.preferredModel();
+    if (!model) return;
+    for (const agent of this.#store.list()) {
+      if (this.#stopping || model !== this.#providers.preferredModel()) return;
+      if (agent.provider === "catui" && agent.model === model && !agent.providerAccountId && !agent.pendingRuntime)
+        continue;
+      yield* this.updateAgent({
+        agentId: agent.id,
+        provider: "catui",
+        model,
+        providerAccountId: null,
+        reasoningEffort: "medium",
+      }).pipe(
+        Effect.catch((failure) =>
+          Effect.sync(() => this.#emitError("pending_runtime_switch_failed", failure.cause, agent.id)),
+        ),
+      );
+    }
+  });
+
   newAgentProvider(input: Pick<CreateAgentInput, "provider" | "model"> = {}): AgentProvider | null {
+    if (this.#providers.usesCatui()) return this.#startingChoice()?.provider ?? null;
     return (
       (
         creationModel(input, this.#endpoints.available(), this.#providers.status().providers, (model) =>
@@ -4241,6 +4265,14 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     return this.#endpoints
       .runExclusive(() =>
         Effect.gen({ self: this }, function* () {
+          if (this.#providers.usesCatui()) {
+            const starting = this.#startingChoice();
+            if (!starting)
+              return yield* lifecycleStep("select shared model", () => {
+                throw new AgentSettingsRefused(agentProviderDescriptor("catui").signInMessage);
+              });
+            return yield* this.#landOnStartingChoice(agent, starting);
+          }
           const available = this.#endpoints.available();
           const poolAccount =
             input.provider && input.model && !input.providerAccountId

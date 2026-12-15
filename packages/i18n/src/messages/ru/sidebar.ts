@@ -219,7 +219,7 @@ export const messages = {
   "sidebar.delete.pending": "Удаляем…",
   "sidebar.delete.title": "Удалить {name}?",
   "sidebar.delete.agentDescription":
-    "Агент и его диалог в OpenBot будут удалены из приложения. Его очередь, воспоминания, регулярные задачи и рабочее пространство удаляются. История, которую отдельно хранит подключённый CLI-провайдер, не удаляется.",
+    "Агент и его диалог в Catnip будут удалены из приложения. Его очередь, воспоминания, регулярные задачи и рабочее пространство удаляются. История, которую отдельно хранит подключённый CLI-провайдер, не удаляется.",
   "sidebar.delete.channelDescription":
     "Канал будет остановлен. Его история останется в разделе «Удалённые каналы» только для просмотра, и оттуда канал можно восстановить. Агенты-участники сохраняются.",
   "sidebar.delete.sectionDescription":
@@ -233,13 +233,6 @@ export const messages = {
   "sidebar.announce.movedPinned": "Закреплённый чат теперь на позиции {position} из {total}.",
   "sidebar.announce.personFallback": "пользователь",
   "sidebar.announce.chatFallback": "диалог",
-  "sidebar.mobileApp.pocketTitle": "Ваши агенты — в кармане",
-  "sidebar.mobileApp.iphone": "iPhone",
-  "sidebar.mobileApp.android": "Android",
-  "sidebar.mobileApp.dismiss": "Закрыть объявление о мобильном приложении",
-  "sidebar.chromeExtension.title": "Ваши агенты в Chrome",
-  "sidebar.chromeExtension.add": "Установить в Chrome",
-  "sidebar.chromeExtension.dismiss": "Закрыть объявление о расширении Chrome",
   "sidebar.storage.lowTitle": "Хранилище почти заполнено",
   "sidebar.storage.fullTitle": "Хранилище заполнено",
   "sidebar.storage.body": "Занято {used} из {total} на {server}.",
@@ -261,9 +254,4 @@ export const messages = {
   "sidebar.machine.alertTo": "Оповещение получит {name}",
   "sidebar.machine.details": "Подробнее",
   "sidebar.machine.dismiss": "Скрыть до следующего оповещения",
-  "sidebar.community.title": "Присаживайтесь.",
-  "sidebar.community.body": "В будущем ИИ есть место для вас. Присоединяйтесь к сообществу в Discord и X.",
-  "sidebar.community.joinDiscord": "Войти в Discord",
-  "sidebar.community.followX": "Читать OpenBot в X",
-  "sidebar.community.dismiss": "Закрыть приглашение в сообщество",
 } as const satisfies PartialTranslation<typeof source>;

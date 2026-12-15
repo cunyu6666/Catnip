@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/auth";
 
 export const messages = {
-  "mobile.auth.logo.animate": "Оживить логотип OpenBot",
+  "mobile.auth.logo.animate": "Оживить логотип Catnip",
   "mobile.auth.logo.animateHint": "Логотип подмигивает",
   "mobile.auth.scanQrCode": "Считать QR-код",
   "mobile.auth.closeScanner": "Закрыть окно сканера",
@@ -16,19 +16,19 @@ export const messages = {
   "mobile.auth.scanner.verifying": "Проверка одноразового кода.",
   "mobile.auth.scanner.checkingServer": "Проверка подлинности сервера.",
   "mobile.auth.scanner.keepCentered": "Держите QR-код по центру рамки.",
-  "mobile.auth.scanner.connectFallback": "OpenBot не смог подключить этот телефон.",
+  "mobile.auth.scanner.connectFallback": "Catnip не смог подключить этот телефон.",
   "mobile.auth.scanner.cameraFailed": "Не удалось запустить камеру. Повторите попытку.",
   "mobile.auth.camera.pairingReason":
-    "OpenBot использует камеру только для сканирования одноразового QR-кода, который показывает приложение для компьютера.",
-  "mobile.auth.camera.invitationReason": "Камера нужна OpenBot только для того, чтобы сканировать QR-код приглашения.",
+    "Catnip использует камеру только для сканирования одноразового QR-кода, который показывает приложение для компьютера.",
+  "mobile.auth.camera.invitationReason": "Камера нужна Catnip только для того, чтобы сканировать QR-код приглашения.",
   "mobile.auth.signIn.title": "Ваши агенты всегда с вами.",
-  "mobile.auth.signIn.subtitle": "Подключитесь к OpenBot на своём компьютере.",
+  "mobile.auth.signIn.subtitle": "Подключитесь к Catnip на своём компьютере.",
   "mobile.auth.signIn.helpTitle": "Где найти QR-код?",
-  "mobile.auth.signIn.helpStep1": "1. Запустите OpenBot на компьютере.",
+  "mobile.auth.signIn.helpStep1": "1. Запустите Catnip на компьютере.",
   "mobile.auth.signIn.helpStep2": "2. Откройте «Настройки» → «Mobile Connect».",
   "mobile.auth.signIn.helpStep3": "3. Нажмите «Добавить телефон» → «Да, войти» и отсканируйте код здесь.",
   "mobile.auth.signIn.helpEmail":
-    "Если вы используете OpenBot в браузере или на сервере, нажмите «Продолжить с эл. почтой». Укажите почту своего аккаунта OpenBot.",
+    "Если вы используете Catnip в браузере или на сервере, нажмите «Продолжить с эл. почтой». Укажите почту своего аккаунта Catnip.",
   "mobile.auth.signIn.emailButton": "Продолжить с эл. почтой",
   "mobile.auth.done.title": "Подключено",
   "mobile.auth.done.body": "Вы вошли в аккаунт.",
@@ -63,25 +63,25 @@ export const messages = {
     "Письмо на этот адрес не доставлено. Проверьте адрес или используйте другую почту.",
   "mobile.auth.email.error.wait": "Подождите, прежде чем запросить новый код.",
   "mobile.auth.email.error.deliveryUnconfirmed":
-    "OpenBot не удалось подтвердить отправку кода. Проверьте доставку, прежде чем отправлять новый код.",
-  "mobile.auth.email.error.sendFailed": "OpenBot не удалось отправить код. Повторите попытку.",
+    "Catnip не удалось подтвердить отправку кода. Проверьте доставку, прежде чем отправлять новый код.",
+  "mobile.auth.email.error.sendFailed": "Catnip не удалось отправить код. Повторите попытку.",
   "mobile.auth.email.error.codeIncorrect": "Неверный код. Повторите попытку.",
   "mobile.auth.email.error.codeExpired": "Срок действия кода истёк. Отправьте новый код.",
   "mobile.auth.email.error.tooManyAttempts": "Слишком много неверных кодов. Отправьте новый код.",
-  "mobile.auth.email.error.verifyFailed": "OpenBot не удалось проверить код. Повторите попытку.",
+  "mobile.auth.email.error.verifyFailed": "Catnip не удалось проверить код. Повторите попытку.",
   "mobile.auth.error.sessionEnded": "Сеанс завершён. Войдите снова.",
   "mobile.auth.error.connectionInProgress": "Выполняется другое подключение. Дождитесь его завершения.",
-  "mobile.auth.error.invalidCode": "Это недопустимый код Mobile Connect для OpenBot.",
+  "mobile.auth.error.invalidCode": "Это недопустимый код Mobile Connect для Catnip.",
   "mobile.auth.error.codeOutdated": "Создайте новый код Mobile Connect в обновлённом приложении для компьютера.",
   "mobile.auth.error.alreadySignedIn": "Вы уже вошли в аккаунт. Выйдите, прежде чем подключать другой.",
   "mobile.auth.error.desktopUnreachable":
-    "OpenBot не удалось подключиться к вашему компьютеру. Держите оба устройства в одной сети Wi-Fi и разрешите доступ к локальной сети.",
+    "Catnip не удалось подключиться к вашему компьютеру. Держите оба устройства в одной сети Wi-Fi и разрешите доступ к локальной сети.",
   "mobile.auth.error.accountServiceUnreachable":
-    "OpenBot не удалось подключиться к службе аккаунтов. Проверьте подключение и повторите попытку.",
+    "Catnip не удалось подключиться к службе аккаунтов. Проверьте подключение и повторите попытку.",
   "mobile.auth.error.codeExpired": "Этот код Mobile Connect недействителен или срок его действия истёк.",
   "mobile.auth.error.revokePreviousFailed":
     "Не удалось отозвать предыдущий мобильный сеанс. Проверьте подключение и отсканируйте код снова.",
-  "mobile.auth.error.verifyFailed": "OpenBot не смог проверить этот мобильный сеанс.",
+  "mobile.auth.error.verifyFailed": "Catnip не смог проверить этот мобильный сеанс.",
   "mobile.auth.error.sessionsLoadFailed": "Сеансы аккаунта не загрузились. Попробуйте ещё раз.",
   "mobile.auth.error.useSignOut": "Чтобы отключить это устройство, используйте «Выйти».",
   "mobile.auth.error.desktopSession": "Сеансы компьютера нельзя отключить с мобильного устройства.",
@@ -109,9 +109,9 @@ export const messages = {
   "mobile.auth.extensionSignIn.snoozeOff": "Пока я не включу снова",
   "mobile.auth.extensionSignIn.snoozedTitle": "Запросы на вход отложены",
   "mobile.auth.extensionSignIn.snoozedBody":
-    "OpenBot отклонил этот запрос. Новые запросы на вход от расширения скрыты до {time}.",
+    "Catnip отклонил этот запрос. Новые запросы на вход от расширения скрыты до {time}.",
   "mobile.auth.extensionSignIn.snoozedBodyOff":
-    "OpenBot отклонил этот запрос. Новые запросы на вход от расширения скрыты, пока вы не включите их снова в разделе Настройки > Профиль.",
+    "Catnip отклонил этот запрос. Новые запросы на вход от расширения скрыты, пока вы не включите их снова в разделе Настройки > Профиль.",
   "mobile.auth.extensionSignIn.undo": "Отменить",
   "mobile.auth.extensionSignIn.approvedTitle": "Вход в расширение выполнен",
   "mobile.auth.extensionSignIn.approvedBody": "Теперь расширение использует {email}.",
@@ -119,7 +119,7 @@ export const messages = {
   "mobile.auth.extensionSignIn.blockedBody":
     "Число не совпало, поэтому никто не вошёл. Если вы этого не запрашивали, просто проигнорируйте.",
   "mobile.auth.extensionSignIn.failedTitle": "Не удалось ответить",
-  "mobile.auth.extensionSignIn.failedBody": "OpenBot не смог связаться с сервисом аккаунтов. Расширение всё ещё ждёт.",
+  "mobile.auth.extensionSignIn.failedBody": "Catnip не смог связаться с сервисом аккаунтов. Расширение всё ещё ждёт.",
   "mobile.auth.extensionSignIn.expiredTitle": "Срок запроса истёк",
   "mobile.auth.extensionSignIn.expiredBody": "Расширение перестало ждать. Начните заново в расширении.",
 } as const satisfies PartialTranslation<typeof source>;

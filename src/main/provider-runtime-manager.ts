@@ -243,7 +243,8 @@ export class ProviderRuntimeManager extends EventEmitter<ProviderRuntimeManagerE
     return Effect.gen({ self: this }, function* (): Effect.fn.Return<ProviderRuntimeSnapshot, ProviderRuntimeFailure> {
       yield* runtimeIO(async () => await mkdir(this.#root, { recursive: true }));
       yield* this.#removeAbandonedStagingEffect();
-      yield* Effect.forEach(RUNTIMES, (runtime) => this.#inspectEffect(runtime, true), {
+      const runtimes = RUNTIMES.filter((runtime) => isManagedToolRuntime(runtime) || this.#runsHere(runtime));
+      yield* Effect.forEach(runtimes, (runtime) => this.#inspectEffect(runtime, true), {
         concurrency: "unbounded",
         discard: true,
       });
@@ -423,7 +424,7 @@ export class ProviderRuntimeManager extends EventEmitter<ProviderRuntimeManagerE
   }
 
   startUpdateChecks(options: { intervalMs?: number } = {}): void {
-    if (this.#checkTimer || !this.#target || this.#stopping) return;
+    if (this.#checkTimer || !this.#target || this.#stopping || !PROVIDERS.some(this.#runsHere)) return;
     this.#checkIntervalMs = options.intervalMs ?? UPDATE_CHECK_INTERVAL_MS;
     const check = () => void runCauseEffect(this.checkForUpdates()).catch(() => undefined);
     this.#checkTimer = setInterval(check, this.#checkIntervalMs);

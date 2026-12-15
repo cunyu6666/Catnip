@@ -172,8 +172,13 @@ export function ProviderModelPicker(props: ProviderModelPickerProps) {
   let root: HTMLDivElement | undefined;
   let popover: HTMLElement | undefined;
 
-  const visibleProviders = createMemo(() =>
-    PROVIDERS.filter((provider) => provider === CUSTOM_RAIL || !providerTurnedOff(props.agentStatus, provider)),
+  const visibleProviders = createMemo<RailId[]>(() =>
+    props.agentStatus?.providers?.some((row) => row.id === "catui") || props.provider === "catui"
+      ? ["catui"]
+      : PROVIDERS.filter(
+          (provider) =>
+            provider !== "catui" && (provider === CUSTOM_RAIL || !providerTurnedOff(props.agentStatus, provider)),
+        ),
   );
   const railPool = (rail: RailId) => {
     if (rail === CUSTOM_RAIL) return null;

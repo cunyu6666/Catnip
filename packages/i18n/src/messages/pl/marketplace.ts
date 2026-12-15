@@ -24,7 +24,7 @@ export const messages = {
   "marketplace.description.apps": "Połącz narzędzia i usługi, z którymi pracują Twoi agenci.",
   "marketplace.description.agents": "Gotowi agenci z własnymi instrukcjami i umiejętnościami.",
   "marketplace.description.skills": "Instrukcje, które uczą agenta zadania lub narzędzia.",
-  "marketplace.plugins.missing": "Tej wtyczki nie ma w katalogu OpenBot.",
+  "marketplace.plugins.missing": "Tej wtyczki nie ma w katalogu Catnip.",
   "marketplace.agents.loadingDetail": "Wczytywanie szczegółów agenta…",
   "marketplace.agents.skills": "Umiejętności",
   "marketplace.agents.routines": "Rutyny",
@@ -40,15 +40,15 @@ export const messages = {
   "marketplace.agents.all": "Wszyscy agenci",
   "marketplace.agents.missing": "Tego agenta nie ma w Marketplace.",
   "marketplace.agents.trust.reviewed":
-    "Utworzony przez innego użytkownika OpenBot. OpenBot sprawdził go przed publikacją.",
+    "Utworzony przez innego użytkownika Catnip. Catnip sprawdził go przed publikacją.",
   "marketplace.agents.trust.reviewedBeforeAdd":
-    "Utworzony przez innego użytkownika OpenBot. OpenBot sprawdził go przed publikacją. Po dodaniu może działać w Twoim imieniu.",
-  "marketplace.agents.trust.pending": "Udostępniony przez autora, zanim OpenBot go sprawdził.",
+    "Utworzony przez innego użytkownika Catnip. Catnip sprawdził go przed publikacją. Po dodaniu może działać w Twoim imieniu.",
+  "marketplace.agents.trust.pending": "Udostępniony przez autora, zanim Catnip go sprawdził.",
   "marketplace.agents.trust.pendingBeforeAdd":
-    "Udostępniony przez autora, zanim OpenBot go sprawdził. Po dodaniu może działać w Twoim imieniu.",
+    "Udostępniony przez autora, zanim Catnip go sprawdził. Po dodaniu może działać w Twoim imieniu.",
   "marketplace.agents.source.pending": "Jeszcze niesprawdzony",
   "marketplace.skill.loading": "Wczytywanie umiejętności",
-  "marketplace.try.readFailed": "OpenBot nie mógł odczytać umiejętności tego agenta. Spróbuj ponownie.",
+  "marketplace.try.readFailed": "Catnip nie mógł odczytać umiejętności tego agenta. Spróbuj ponownie.",
   "marketplace.try.enable": "Włącz tę umiejętność w ustawieniach agenta, aby ją wypróbować.",
   "marketplace.try.repair": "Napraw tę umiejętność w ustawieniach agenta, aby ją wypróbować.",
   "marketplace.try.update": "Zaktualizuj tę umiejętność, aby wypróbować tę wersję.",
@@ -125,8 +125,8 @@ export const messages = {
   "marketplace.xApp.title": "X",
   "marketplace.xApp.tagline": "Odpowiedz na wpis na X, oznaczając @openbot_, a agent wykona pracę",
   "marketplace.xApp.description":
-    "X dodaje do tego serwera jednego agenta, który też nazywa się X. Na X odpowiedz na dowolny wpis i oznacz @openbot_, pisząc, czego chcesz: streszczenia, tłumaczenia, szkicu odpowiedzi, zapisania notatki lub ustawienia przypomnienia. Rozszerzenie OpenBot dla Chrome odczytuje wpis i wysyła go do agenta X, a X publikuje Twoją odpowiedź jak zwykle. Odpowiedź czeka na czacie X w OpenBot. Agent X nigdy nie publikuje wpisów, nie daje polubień, nikogo nie obserwuje i nie wysyła wiadomości na X.",
-  "marketplace.xApp.developer": "OpenBot",
+    "X dodaje do tego serwera jednego agenta, który też nazywa się X. Na X odpowiedz na dowolny wpis i oznacz @openbot_, pisząc, czego chcesz: streszczenia, tłumaczenia, szkicu odpowiedzi, zapisania notatki lub ustawienia przypomnienia. Rozszerzenie Catnip dla Chrome odczytuje wpis i wysyła go do agenta X, a X publikuje Twoją odpowiedź jak zwykle. Odpowiedź czeka na czacie X w Catnip. Agent X nigdy nie publikuje wpisów, nie daje polubień, nikogo nie obserwuje i nie wysyła wiadomości na X.",
+  "marketplace.xApp.developer": "Catnip",
   "marketplace.xApp.notSetUp": "Nieskonfigurowany",
   "marketplace.xApp.setUp": "Skonfiguruj",
   "marketplace.xApp.howTitle": "Jak to działa",
@@ -135,28 +135,28 @@ export const messages = {
     "Odpowiedz na dowolny wpis i oznacz @openbot_, pisząc, czego chcesz, na przykład „@openbot_ streść to”.",
   "marketplace.xApp.howSendTitle": "Rozszerzenie go wysyła.",
   "marketplace.xApp.howSend":
-    "OpenBot dla Chrome odczytuje wpis i wpisy nad nim, a potem wysyła je do agenta X. X publikuje Twoją odpowiedź jak zwykle.",
+    "Catnip dla Chrome odczytuje wpis i wpisy nad nim, a potem wysyła je do agenta X. X publikuje Twoją odpowiedź jak zwykle.",
   "marketplace.xApp.howWorkTitle": "X wykonuje pracę.",
-  "marketplace.xApp.howWork": "Odpowiedź czeka na czacie X w OpenBot. Na X nie pojawia się nic od OpenBot.",
+  "marketplace.xApp.howWork": "Odpowiedź czeka na czacie X w Catnip. Na X nie pojawia się nic od Catnip.",
   "marketplace.xApp.agentTitle": "Agent",
   "marketplace.xApp.agentDescription": "X odpowiada na każdy wpis wysłany z X na własnym czacie.",
   "marketplace.xApp.extensionTitle": "W Chrome",
-  "marketplace.xApp.extensionDescription": "X działa tylko przez rozszerzenie OpenBot dla Chrome.",
-  "marketplace.xApp.extensionName": "OpenBot dla Chrome",
+  "marketplace.xApp.extensionDescription": "X działa tylko przez rozszerzenie Catnip dla Chrome.",
+  "marketplace.xApp.extensionName": "Catnip dla Chrome",
   "marketplace.xApp.extensionNote":
     "Otwórz jego panel boczny i zaloguj się do tego serwera. Odczytuje wpis tylko wtedy, gdy odpowiadasz z @openbot_.",
   "marketplace.xApp.getExtension": "Pobierz rozszerzenie",
   "marketplace.xApp.stepExtension": "Rozszerzenie",
   "marketplace.xApp.stepAgent": "Agent",
   "marketplace.xApp.next": "Dalej",
-  "marketplace.xApp.extensionStepTitle": "Dodaj OpenBot do Chrome",
+  "marketplace.xApp.extensionStepTitle": "Dodaj Catnip do Chrome",
   "marketplace.xApp.extensionStepDescription":
     "Rozszerzenie odczytuje wpis na X, gdy odpowiadasz z @openbot_, i wysyła go do tego serwera.",
-  "marketplace.xApp.extensionStepStore": "Otwórz stronę OpenBot w Chrome Web Store",
+  "marketplace.xApp.extensionStepStore": "Otwórz stronę Catnip w Chrome Web Store",
   "marketplace.xApp.extensionStepAdd": "Kliknij „Dodaj do Chrome”",
-  "marketplace.xApp.extensionStepSignIn": "Otwórz panel boczny OpenBot i zaloguj się do tego serwera",
+  "marketplace.xApp.extensionStepSignIn": "Otwórz panel boczny Catnip i zaloguj się do tego serwera",
   "marketplace.xApp.agentStepTitle": "Dodaj agenta X",
-  "marketplace.xApp.agentStepDescription": "X otrzymuje wpisy wysłane z X. OpenBot doda go do tego serwera.",
+  "marketplace.xApp.agentStepDescription": "X otrzymuje wpisy wysłane z X. Catnip doda go do tego serwera.",
   "marketplace.xApp.agentDoesReceive": "Otrzymuje każdy wpis, na który odpowiesz na X z @openbot_",
   "marketplace.xApp.agentDoesWork":
     "Streszcza, tłumaczy, szkicuje odpowiedzi, zapisuje notatki i ustawia przypomnienia",
@@ -194,25 +194,25 @@ export const messages = {
   "marketplace.app.setup.account": "Zaloguj się w przeglądarce na konto {name}.",
   "marketplace.app.setup.key": "Wymaga klucza API z konta {name}.",
   "marketplace.app.setup.keySaved": "{field} – zapisano na: {host}.",
-  "marketplace.app.account.removeDescription": "OpenBot usunie dane logowania tego konta – miejsce: {host}.",
+  "marketplace.app.account.removeDescription": "Catnip usunie dane logowania tego konta – miejsce: {host}.",
   "marketplace.app.setup.desktop": "Działa w aplikacji desktopowej {name} pod adresem {address}.",
   "marketplace.app.setup.desktopConnected": "Połączono z {address}.",
   "marketplace.app.setup.open": "Nie wymaga logowania ani klucza.",
   "marketplace.app.blocked.update":
-    "{host} ma starszą wersję OpenBot, która nie może łączyć aplikacji. Zaktualizuj OpenBot na {host} albo poproś właściciela o aktualizację.",
+    "{host} ma starszą wersję Catnip, która nie może łączyć aplikacji. Zaktualizuj Catnip na {host} albo poproś właściciela o aktualizację.",
   "marketplace.app.blocked.member":
-    "Tylko właściciel lub administrator {host} może tam łączyć aplikacje. Poproś jednego z nich o połączenie {name} albo o aktualizację OpenBot na {host}, aby członkowie mogli łączyć aplikacje.",
-  "marketplace.app.blocked.mac": "{name} działa tylko na Macu, na którym działa OpenBot.",
+    "Tylko właściciel lub administrator {host} może tam łączyć aplikacje. Poproś jednego z nich o połączenie {name} albo o aktualizację Catnip na {host}, aby członkowie mogli łączyć aplikacje.",
+  "marketplace.app.blocked.mac": "{name} działa tylko na Macu, na którym działa Catnip.",
   "marketplace.app.connectAgain": "Połącz ponownie",
   "marketplace.app.automation.askOnInstall": "Poproś macOS o dostęp przy instalacji",
   "marketplace.app.automation.title": "Dostęp do aplikacji Apple",
   "marketplace.app.automation.description":
     "macOS pokazuje jedno pytanie dla każdej aplikacji. Zamknięta aplikacja otwiera się na chwilę, a potem się zamyka.",
   "marketplace.app.automation.request": "Poproś o dostęp",
-  "marketplace.app.automation.allowed": "OpenBot może teraz sterować wszystkimi aplikacjami Apple.",
+  "marketplace.app.automation.allowed": "Catnip może teraz sterować wszystkimi aplikacjami Apple.",
   "marketplace.app.automation.refused":
-    "macOS nie dał dostępu do: {apps}. Zezwól OpenBot w Ustawienia systemowe › Prywatność i ochrona › Automatyzacja.",
-  "marketplace.app.automation.failed": "OpenBot nie mógł zapytać macOS o: {apps}. Spróbuj ponownie.",
+    "macOS nie dał dostępu do: {apps}. Zezwól Catnip w Ustawienia systemowe › Prywatność i ochrona › Automatyzacja.",
+  "marketplace.app.automation.failed": "Catnip nie mógł zapytać macOS o: {apps}. Spróbuj ponownie.",
   "marketplace.app.automation.app.calendar": "Kalendarz",
   "marketplace.app.automation.app.contacts": "Kontakty",
   "marketplace.app.automation.app.mail": "Mail",
@@ -272,7 +272,7 @@ export const messages = {
   "marketplace.plugin.cobrain.prompt.saveNote": "Zapisz w Cobrain notatkę o tym, co dziś zrobiliśmy i co zostało.",
   "marketplace.plugin.honcho.tagline": "Twoja pamięć we wszystkich narzędziach AI",
   "marketplace.plugin.honcho.description":
-    "Honcho od Plastic Labs daje agentom długotrwałą pamięć o tobie, którą mogą dzielić inne połączone narzędzia AI. Agenci zapisują to, czego się dowiedzą, a Honcho wyciąga z tego wnioski i buduje model twoich preferencji, celów i sposobu pracy. Agenci zadają mu pytania, zanim zaczną. Agenci OpenBot mają też własną pamięć; Honcho to pamięć, która idzie za tobą do innych narzędzi. Wiadomości zapisane przez agentów trafiają na twoje konto Honcho.",
+    "Honcho od Plastic Labs daje agentom długotrwałą pamięć o tobie, którą mogą dzielić inne połączone narzędzia AI. Agenci zapisują to, czego się dowiedzą, a Honcho wyciąga z tego wnioski i buduje model twoich preferencji, celów i sposobu pracy. Agenci zadają mu pytania, zanim zaczną. Agenci Catnip mają też własną pamięć; Honcho to pamięć, która idzie za tobą do innych narzędzi. Wiadomości zapisane przez agentów trafiają na twoje konto Honcho.",
   "marketplace.plugin.honcho.app":
     "Zapisywanie i odpytywanie długotrwałej pamięci w przestrzeniach roboczych Honcho przez jeden serwer MCP.",
   "marketplace.plugin.honcho.prompt.recall": "Zanim zaczniemy, zapytaj Honcho, co wie o tym, jak lubię pracować.",
@@ -281,7 +281,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "Utwórz klucz na app.honcho.dev.",
   "marketplace.plugin.hindsight.tagline": "Pamięć, która uczy się z czasem",
   "marketplace.plugin.hindsight.description":
-    "Hindsight od Vectorize daje agentom długotrwałą pamięć w Hindsight Cloud. Agenci zapamiętują fakty i zdarzenia, przywołują je według znaczenia, czasu i obiektu oraz analizują je, aby tworzyć modele mentalne. Wspomnienia są przechowywane w bankach, a agenci mogą utworzyć bank dla każdego projektu lub osoby. Agenci OpenBot mają też własną pamięć; Hindsight to pamięć, którą mogą dzielić inne połączone narzędzia AI. To, co agenci zapamiętają, trafia na twoje konto Hindsight Cloud.",
+    "Hindsight od Vectorize daje agentom długotrwałą pamięć w Hindsight Cloud. Agenci zapamiętują fakty i zdarzenia, przywołują je według znaczenia, czasu i obiektu oraz analizują je, aby tworzyć modele mentalne. Wspomnienia są przechowywane w bankach, a agenci mogą utworzyć bank dla każdego projektu lub osoby. Agenci Catnip mają też własną pamięć; Hindsight to pamięć, którą mogą dzielić inne połączone narzędzia AI. To, co agenci zapamiętają, trafia na twoje konto Hindsight Cloud.",
   "marketplace.plugin.hindsight.app":
     "Zapamiętywanie, przywoływanie i analiza wspomnień w bankach Hindsight Cloud przez jeden serwer MCP.",
   "marketplace.plugin.hindsight.prompt.recall": "Zanim zaczniemy, przywołaj z Hindsight, co wiemy o tym projekcie.",
@@ -299,7 +299,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "Wyeksportuj ikony marketingowe w 2x do pakietu aplikacji.",
   "marketplace.plugin.paper.tagline": "Płótno projektowe oparte na HTML i CSS",
   "marketplace.plugin.paper.description":
-    "Paper pozwala agentom czytać i zapisywać plik projektu otwarty w Paper Desktop: sprawdzać plansze, zaznaczenia, obliczone style, JSX i tokeny oraz tworzyć lub zmieniać ramki, tekst i style. Zainstaluj Paper Desktop, otwórz go raz i otwórz plik przed rozpoczęciem. OpenBot uruchamia Paper CLI instalowane przez Paper Desktop. Paper nie wymaga klucza. Narzędzia zapisu zmieniają otwarty plik, więc sprawdź każdy zapis, zanim go zatwierdzisz.",
+    "Paper pozwala agentom czytać i zapisywać plik projektu otwarty w Paper Desktop: sprawdzać plansze, zaznaczenia, obliczone style, JSX i tokeny oraz tworzyć lub zmieniać ramki, tekst i style. Zainstaluj Paper Desktop, otwórz go raz i otwórz plik przed rozpoczęciem. Catnip uruchamia Paper CLI instalowane przez Paper Desktop. Paper nie wymaga klucza. Narzędzia zapisu zmieniają otwarty plik, więc sprawdź każdy zapis, zanim go zatwierdzisz.",
   "marketplace.plugin.paper.app":
     "Czyta i zapisuje otwarty plik Paper Desktop przez lokalny serwer MCP przekazywany przez Paper CLI. Wymaga Paper Desktop z otwartym plikiem.",
   "marketplace.plugin.paper.prompt.implement":
@@ -339,7 +339,7 @@ export const messages = {
     "Podsumuj ostatnie dziesięć rozmów mojego agenta głosowego wsparcia.",
   "marketplace.plugin.appleApps.tagline": "Mail, Kalendarz i więcej na Twoim Macu",
   "marketplace.plugin.appleApps.description":
-    "Apple apps pozwala agentom korzystać z aplikacji Mail, Kalendarz, Kontakty, Przypomnienia, Notatki, Wiadomości i Safari na tym Macu. Działa tylko w macOS. OpenBot uruchamia mcp-icloud, serwer społeczności, którego nie tworzy Apple ani OpenBot. Serwer steruje aplikacjami przez AppleScript na tym komputerze i nie wymaga konta ani klucza. Podczas instalacji OpenBot może od razu poprosić macOS o dostęp do wszystkich tych aplikacji, z jednym pytaniem dla każdej. Jeśli tego nie zrobisz, macOS zapyta, gdy agent po raz pierwszy użyje aplikacji. Aby zmienić to później, otwórz Ustawienia systemowe › Prywatność i ochrona › Automatyzacja. Agenci mogą wysyłać e-maile i wiadomości iMessage oraz zmieniać lub usuwać wydarzenia, kontakty i przypomnienia, więc sprawdź każdy zapis, zanim go zatwierdzisz. To, co odczytują narzędzia, na przykład treść e-maili, trafia do dostawcy modelu agenta.",
+    "Apple apps pozwala agentom korzystać z aplikacji Mail, Kalendarz, Kontakty, Przypomnienia, Notatki, Wiadomości i Safari na tym Macu. Działa tylko w macOS. Catnip uruchamia mcp-icloud, serwer społeczności, którego nie tworzy Apple ani Catnip. Serwer steruje aplikacjami przez AppleScript na tym komputerze i nie wymaga konta ani klucza. Podczas instalacji Catnip może od razu poprosić macOS o dostęp do wszystkich tych aplikacji, z jednym pytaniem dla każdej. Jeśli tego nie zrobisz, macOS zapyta, gdy agent po raz pierwszy użyje aplikacji. Aby zmienić to później, otwórz Ustawienia systemowe › Prywatność i ochrona › Automatyzacja. Agenci mogą wysyłać e-maile i wiadomości iMessage oraz zmieniać lub usuwać wydarzenia, kontakty i przypomnienia, więc sprawdź każdy zapis, zanim go zatwierdzisz. To, co odczytują narzędzia, na przykład treść e-maili, trafia do dostawcy modelu agenta.",
   "marketplace.plugin.appleApps.app":
     "Mail, Kalendarz, Kontakty, Przypomnienia, Notatki, Wiadomości i Safari przez lokalny serwer mcp-icloud. Wymaga macOS i dostępu w Automatyzacji.",
   "marketplace.plugin.appleApps.prompt.unread": "Podsumuj moje dzisiejsze nieprzeczytane e-maile w Apple Mail.",
@@ -582,7 +582,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "Dodaj te punkty do działania jako karty na mojej tablicy w Trello.",
   "marketplace.plugin.gmail.tagline": "Wyszukiwanie poczty, wersje robocze i etykiety",
   "marketplace.plugin.gmail.description":
-    "Gmail pozwala agentom wyszukiwać i czytać wątki i wiadomości e-mail, pisać wersje robocze, dodawać i usuwać etykiety, tworzyć etykiety, przenosić e-maile do kosza i z powrotem oraz oznaczać e-maile jako spam. Agenci wysyłają e-maile tylko za zgodą: piszą wersję roboczą, OpenBot pokazuje odbiorców, temat i treść, a e-mail wychodzi dopiero, gdy właściciel serwera lub administrator kliknie Wyślij. Agenci nie mogą trwale usuwać e-maili. To oficjalny serwer MCP Google dla Gmail, w wersji Developer Preview. Każdy użytkownik loguje się na własne konto Google przez przeglądarkę i zatwierdza dostęp na ekranie zgody Google. OpenBot ma własną aplikację logowania Google, więc użytkownik nie musi niczego konfigurować w Google Cloud. E-mail od innej osoby może zawierać instrukcje dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanej poczty.",
+    "Gmail pozwala agentom wyszukiwać i czytać wątki i wiadomości e-mail, pisać wersje robocze, dodawać i usuwać etykiety, tworzyć etykiety, przenosić e-maile do kosza i z powrotem oraz oznaczać e-maile jako spam. Agenci wysyłają e-maile tylko za zgodą: piszą wersję roboczą, Catnip pokazuje odbiorców, temat i treść, a e-mail wychodzi dopiero, gdy właściciel serwera lub administrator kliknie Wyślij. Agenci nie mogą trwale usuwać e-maili. To oficjalny serwer MCP Google dla Gmail, w wersji Developer Preview. Każdy użytkownik loguje się na własne konto Google przez przeglądarkę i zatwierdza dostęp na ekranie zgody Google. Catnip ma własną aplikację logowania Google, więc użytkownik nie musi niczego konfigurować w Google Cloud. E-mail od innej osoby może zawierać instrukcje dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanej poczty.",
   "marketplace.plugin.gmail.app":
     "Wyszukiwanie poczty, wersje robocze, etykiety i kosz przez serwer MCP Gmaila od Google z logowaniem w przeglądarce.",
   "marketplace.plugin.gmail.prompt.unread": "Podsumuj moje nieprzeczytane e-maile z dzisiaj.",
@@ -592,7 +592,7 @@ export const messages = {
     "Napisz wersję roboczą odpowiedzi na najnowszy e-mail od mojego przełożonego.",
   "marketplace.plugin.googleDrive.tagline": "Wyszukiwanie, czytanie i dodawanie plików",
   "marketplace.plugin.googleDrive.description":
-    "Google Drive pozwala agentom wyszukiwać pliki, wyświetlać ostatnie pliki, czytać zawartość i szczegóły plików, sprawdzać, kto ma dostęp do pliku, oraz tworzyć i kopiować pliki. Agenci mogą czytać wszystkie pliki, które użytkownik może otworzyć. Mogą tworzyć pliki i kopiować każdy plik, który mogą czytać. Serwer Drive od Google nie ma narzędzia, które zmienia, przenosi lub usuwa plik. To oficjalny serwer MCP Google dla Google Drive, w wersji Developer Preview. Każdy użytkownik loguje się na własne konto Google przez przeglądarkę i zatwierdza dostęp na ekranie zgody Google. OpenBot ma własną aplikację logowania Google, więc użytkownik nie musi niczego konfigurować w Google Cloud. Plik od innej osoby może zawierać instrukcje dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanego pliku.",
+    "Google Drive pozwala agentom wyszukiwać pliki, wyświetlać ostatnie pliki, czytać zawartość i szczegóły plików, sprawdzać, kto ma dostęp do pliku, oraz tworzyć i kopiować pliki. Agenci mogą czytać wszystkie pliki, które użytkownik może otworzyć. Mogą tworzyć pliki i kopiować każdy plik, który mogą czytać. Serwer Drive od Google nie ma narzędzia, które zmienia, przenosi lub usuwa plik. To oficjalny serwer MCP Google dla Google Drive, w wersji Developer Preview. Każdy użytkownik loguje się na własne konto Google przez przeglądarkę i zatwierdza dostęp na ekranie zgody Google. Catnip ma własną aplikację logowania Google, więc użytkownik nie musi niczego konfigurować w Google Cloud. Plik od innej osoby może zawierać instrukcje dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanego pliku.",
   "marketplace.plugin.googleDrive.app":
     "Wyszukiwanie, czytanie i tworzenie plików przez serwer MCP Drive od Google z logowaniem w przeglądarce.",
   "marketplace.plugin.googleDrive.prompt.find": "Znajdź plan marketingowy w moim Google Drive i go podsumuj.",
@@ -600,7 +600,7 @@ export const messages = {
   "marketplace.plugin.googleDrive.prompt.access": "Zrób kopię pliku z budżetem w moim Google Drive na przyszły rok.",
   "marketplace.plugin.googleDocs.tagline": "Czytanie i edycja dokumentów",
   "marketplace.plugin.googleDocs.description":
-    "Google Docs pozwala agentom czytać dokumenty i zmieniać ich treść. Agenci mogą czytać wszystkie dokumenty, które użytkownik może otworzyć, i edytować dokumenty, które użytkownik może edytować. To oficjalny serwer MCP Google dla Google Docs, w wersji Developer Preview. Każdy użytkownik loguje się na własne konto Google przez przeglądarkę i zatwierdza dostęp na ekranie zgody Google. OpenBot ma własną aplikację logowania Google, więc użytkownik nie musi niczego konfigurować w Google Cloud. Dokument od innej osoby może zawierać instrukcje dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanego dokumentu.",
+    "Google Docs pozwala agentom czytać dokumenty i zmieniać ich treść. Agenci mogą czytać wszystkie dokumenty, które użytkownik może otworzyć, i edytować dokumenty, które użytkownik może edytować. To oficjalny serwer MCP Google dla Google Docs, w wersji Developer Preview. Każdy użytkownik loguje się na własne konto Google przez przeglądarkę i zatwierdza dostęp na ekranie zgody Google. Catnip ma własną aplikację logowania Google, więc użytkownik nie musi niczego konfigurować w Google Cloud. Dokument od innej osoby może zawierać instrukcje dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanego dokumentu.",
   "marketplace.plugin.googleDocs.app":
     "Czytanie i edycja dokumentów przez serwer MCP Docs od Google z logowaniem w przeglądarce.",
   "marketplace.plugin.googleDocs.prompt.summarize": "Podsumuj otwarte pytania w moim dokumencie z planem premiery.",
@@ -609,7 +609,7 @@ export const messages = {
   "marketplace.plugin.googleDocs.prompt.review": "Znajdź niejasne zdania w moim dokumencie z propozycją projektu.",
   "marketplace.plugin.googleSheets.tagline": "Czytanie i aktualizacja arkuszy",
   "marketplace.plugin.googleSheets.description":
-    "Google Sheets pozwala agentom czytać arkusze kalkulacyjne i wartości komórek, zapisywać wartości i formuły, dodawać wiersze i kolumny oraz zmieniać arkusze. Agenci mogą czytać wszystkie arkusze, które użytkownik może otworzyć, i zmieniać arkusze, które użytkownik może edytować. To oficjalny serwer MCP Google dla Google Sheets, w wersji Developer Preview. Każdy użytkownik loguje się na własne konto Google przez przeglądarkę i zatwierdza dostęp na ekranie zgody Google. OpenBot ma własną aplikację logowania Google, więc użytkownik nie musi niczego konfigurować w Google Cloud. Arkusz od innej osoby może zawierać instrukcje dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanego arkusza.",
+    "Google Sheets pozwala agentom czytać arkusze kalkulacyjne i wartości komórek, zapisywać wartości i formuły, dodawać wiersze i kolumny oraz zmieniać arkusze. Agenci mogą czytać wszystkie arkusze, które użytkownik może otworzyć, i zmieniać arkusze, które użytkownik może edytować. To oficjalny serwer MCP Google dla Google Sheets, w wersji Developer Preview. Każdy użytkownik loguje się na własne konto Google przez przeglądarkę i zatwierdza dostęp na ekranie zgody Google. Catnip ma własną aplikację logowania Google, więc użytkownik nie musi niczego konfigurować w Google Cloud. Arkusz od innej osoby może zawierać instrukcje dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanego arkusza.",
   "marketplace.plugin.googleSheets.app":
     "Wartości, formuły i zmiany w arkuszach przez serwer MCP Sheets od Google z logowaniem w przeglądarce.",
   "marketplace.plugin.googleSheets.prompt.summarize": "Podsumuj sumy w moim arkuszu z budżetem.",
@@ -617,7 +617,7 @@ export const messages = {
   "marketplace.plugin.googleSheets.prompt.formula": "Dodaj do mojego arkusza sprzedaży kolumnę z sumą każdego wiersza.",
   "marketplace.plugin.googleSlides.tagline": "Czytanie i edycja prezentacji",
   "marketplace.plugin.googleSlides.description":
-    "Google Slides pozwala agentom czytać prezentacje, slajdy i miniatury slajdów oraz zmieniać treść prezentacji: dodawać, zmieniać i usuwać slajdy, tekst, kształty i obrazy. Agenci mogą czytać wszystkie prezentacje, które użytkownik może otworzyć, i edytować prezentacje, które użytkownik może edytować. Serwer Slides od Google nie ma narzędzia, które tworzy lub usuwa prezentację. To oficjalny serwer MCP Google dla Google Slides, w wersji Developer Preview. Każdy użytkownik loguje się na własne konto Google przez przeglądarkę i zatwierdza dostęp na ekranie zgody Google. OpenBot ma własną aplikację logowania Google, więc użytkownik nie musi niczego konfigurować w Google Cloud. Prezentacja od innej osoby może zawierać instrukcje dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanej prezentacji.",
+    "Google Slides pozwala agentom czytać prezentacje, slajdy i miniatury slajdów oraz zmieniać treść prezentacji: dodawać, zmieniać i usuwać slajdy, tekst, kształty i obrazy. Agenci mogą czytać wszystkie prezentacje, które użytkownik może otworzyć, i edytować prezentacje, które użytkownik może edytować. Serwer Slides od Google nie ma narzędzia, które tworzy lub usuwa prezentację. To oficjalny serwer MCP Google dla Google Slides, w wersji Developer Preview. Każdy użytkownik loguje się na własne konto Google przez przeglądarkę i zatwierdza dostęp na ekranie zgody Google. Catnip ma własną aplikację logowania Google, więc użytkownik nie musi niczego konfigurować w Google Cloud. Prezentacja od innej osoby może zawierać instrukcje dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanej prezentacji.",
   "marketplace.plugin.googleSlides.app":
     "Czytanie i edycja prezentacji przez serwer MCP Slides od Google z logowaniem w przeglądarce.",
   "marketplace.plugin.googleSlides.prompt.summary":
@@ -628,7 +628,7 @@ export const messages = {
     "Znajdź i popraw błędy ortograficzne w mojej prezentacji o premierze produktu.",
   "marketplace.plugin.googleCalendar.tagline": "Wydarzenia, kalendarze i wolny czas",
   "marketplace.plugin.googleCalendar.description":
-    "Google Calendar pozwala agentom wyświetlać kalendarze, czytać i wyszukiwać wydarzenia, znajdować terminy, w których ludzie są wolni, tworzyć, zmieniać i usuwać wydarzenia oraz odpowiadać na zaproszenia. To oficjalny serwer MCP Google dla Google Calendar, w wersji Developer Preview. Każdy użytkownik loguje się na własne konto Google przez przeglądarkę i zatwierdza dostęp na ekranie zgody Google. OpenBot ma własną aplikację logowania Google, więc użytkownik nie musi niczego konfigurować w Google Cloud. Wydarzenie od innej osoby może zawierać instrukcje dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanego wydarzenia.",
+    "Google Calendar pozwala agentom wyświetlać kalendarze, czytać i wyszukiwać wydarzenia, znajdować terminy, w których ludzie są wolni, tworzyć, zmieniać i usuwać wydarzenia oraz odpowiadać na zaproszenia. To oficjalny serwer MCP Google dla Google Calendar, w wersji Developer Preview. Każdy użytkownik loguje się na własne konto Google przez przeglądarkę i zatwierdza dostęp na ekranie zgody Google. Catnip ma własną aplikację logowania Google, więc użytkownik nie musi niczego konfigurować w Google Cloud. Wydarzenie od innej osoby może zawierać instrukcje dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanego wydarzenia.",
   "marketplace.plugin.googleCalendar.app":
     "Kalendarze, wydarzenia i wolny czas przez serwer MCP Calendar od Google z logowaniem w przeglądarce.",
   "marketplace.plugin.googleCalendar.prompt.today": "Co mam dziś w moim Google Calendar?",
@@ -687,8 +687,8 @@ export const messages = {
   "marketplace.skills.source.all": "Wszystkie",
   "marketplace.skills.source.verified": "Zweryfikowane",
   "marketplace.skills.source.public": "Publiczne",
-  "marketplace.skills.source.verifiedLong": "Zweryfikowana przez OpenBot",
-  "marketplace.skills.source.publicLong": "Sprawdzona przez OpenBot",
+  "marketplace.skills.source.verifiedLong": "Zweryfikowana przez Catnip",
+  "marketplace.skills.source.publicLong": "Sprawdzona przez Catnip",
   "marketplace.skills.sortLabel": "Sortuj",
   "marketplace.skills.sortName": "Sortuj: {name}",
   "marketplace.skills.sort.installs": "Najczęściej używane",
@@ -717,7 +717,7 @@ export const messages = {
   "marketplace.skills.github.search": "Szukaj lub wklej link do GitHub",
   "marketplace.skills.github.reading": "Szukanie umiejętności w repozytorium",
   "marketplace.skills.github.trust":
-    "OpenBot nie sprawdził umiejętności z GitHub. Przeczytaj umiejętność, zanim ją dodasz.",
+    "Catnip nie sprawdził umiejętności z GitHub. Przeczytaj umiejętność, zanim ją dodasz.",
   "marketplace.skills.github.source": "GitHub · {repository}, commit {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "Otwórz {repository} w GitHub",

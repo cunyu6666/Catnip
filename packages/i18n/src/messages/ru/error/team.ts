@@ -2,14 +2,14 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/team";
 
 export const messages = {
-  "error.team.ownerNotLinked": "Этот хост не привязан к аккаунту владельца OpenBot.",
-  "error.team.ownerEmailRequired": "Войдите с адресом электронной почты OpenBot, с которым создан этот хост.",
+  "error.team.ownerNotLinked": "Этот хост не привязан к аккаунту владельца Catnip.",
+  "error.team.ownerEmailRequired": "Войдите с адресом электронной почты Catnip, с которым создан этот хост.",
   "error.team.hostNotConfigured": "Хост команды ещё не настроен.",
   "error.team.alreadyConfigured": "Сервер команды уже был настроен.",
   "error.team.identityCreateFailed": "Идентификатор команды создать не удалось.",
   "error.team.accountChangedDuringCreate":
     "Пока создавался этот сервер, учётная запись, с которой выполнен вход, сменилась.",
-  "error.team.notConfigured": "Этот OpenBot ещё не настроен.",
+  "error.team.notConfigured": "Этот Catnip ещё не настроен.",
   "error.team.keyRotationMissing": "Нет ожидающей смены ключа сервера.",
   "error.team.serverNotActive": "Для текущей учётной записи этот сервер больше не активен.",
   "error.team.logoInvalid": "Выберите допустимое изображение PNG, JPEG или WebP размером до 512 КБ.",
@@ -22,9 +22,9 @@ export const messages = {
   "error.team.inviteEmailMismatch": "Это приглашение выдано на другой адрес электронной почты.",
   "error.team.memberDisabled": "Этого участника команды отключили.",
   "error.team.memberLimit": "У хоста может быть не больше {limit} участников.",
-  "error.team.accountNotMember": "Эта учётная запись OpenBot не состоит в команде.",
+  "error.team.accountNotMember": "Эта учётная запись Catnip не состоит в команде.",
   "error.team.usernameTaken": "Такое имя пользователя уже занято.",
-  "error.team.inviteRequiresAccount": "Для этого приглашения требуется подтверждённая учётная запись OpenBot.",
+  "error.team.inviteRequiresAccount": "Для этого приглашения требуется подтверждённая учётная запись Catnip.",
   "error.team.loginIncorrect": "Имя пользователя или пароль указаны неверно.",
   "error.team.currentPasswordIncorrect": "Текущий пароль неверный.",
   "error.team.memberNotFound": "Такого участника команды нет.",
@@ -47,22 +47,22 @@ export const messages = {
     "Имя пользователя: от 3 до 32 символов, допускаются буквы, цифры, точки, дефисы и подчёркивания.",
   "error.team.passwordLength": "Длина пароля: от 12 до 256 символов.",
   "error.team.bindFailed": "Не удалось привязать Team API.",
-  "error.team.signInRequired": "Нужно войти в OpenBot.",
+  "error.team.signInRequired": "Нужно войти в Catnip.",
   "error.team.authenticationRequired": "Нужна аутентификация.",
   "error.team.agentNotFound": "Такого агента нет.",
   "error.team.routeNotFound": "Такого маршрута нет.",
   "error.team.requestFailed": "Запрос не выполнен.",
   "error.team.tooManySignInAttempts": "Слишком много попыток входа. Повторите попытку позже.",
-  "error.team.clientUpdateRequired": "Прежде чем подключаться к этому хосту, обновите этот клиент OpenBot.",
-  "error.team.hostUpdateRequired": "Прежде чем подключаться, обновите OpenBot на хосте.",
-  "error.team.serverSafeMode": "Этот сервер находится в безопасном режиме, потому что OpenBot на нём не запускается.",
+  "error.team.clientUpdateRequired": "Прежде чем подключаться к этому хосту, обновите этот клиент Catnip.",
+  "error.team.hostUpdateRequired": "Прежде чем подключаться, обновите Catnip на хосте.",
+  "error.team.serverSafeMode": "Этот сервер находится в безопасном режиме, потому что Catnip на нём не запускается.",
   "error.team.serverSafeModeNewerDatabase":
-    "OpenBot {version} на этом сервере не может открыть свои данные, потому что их сохранила более новая версия OpenBot. Более новый выпуск OpenBot на сервере устранит проблему.",
+    "Catnip {version} на этом сервере не может открыть свои данные, потому что их сохранила более новая версия Catnip. Более новый выпуск Catnip на сервере устранит проблему.",
   "error.team.serverSafeModeStartFailed":
-    "OpenBot {version} на этом сервере остановлен после многих неудачных запусков. Более новый выпуск OpenBot на сервере устранит проблему.",
+    "Catnip {version} на этом сервере остановлен после многих неудачных запусков. Более новый выпуск Catnip на сервере устранит проблему.",
   "error.team.sidebarLayoutUnavailable": "Макет боковой панели недоступен.",
   "error.team.providersUnsupported": "Настройки провайдеров через это подключение недоступны.",
-  "error.team.providerNotManaged": "CLI этого провайдера не находится под управлением OpenBot.",
+  "error.team.providerNotManaged": "CLI этого провайдера не находится под управлением Catnip.",
   "error.team.channelsUnsupported": "Чаты каналов через это подключение недоступны.",
   "error.team.channelContextUnsupported": "Это подключение не поддерживает новый разговор и сжатие в канале.",
   "error.team.channelPictureUnsupported": "Это подключение не поддерживает изображения каналов.",
@@ -104,11 +104,11 @@ export const messages = {
   "error.team.dashboardPagesUnsupported": "Это подключение не поддерживает страницы Панели.",
   "error.team.workflowFoldersUnsupported": "Это подключение не поддерживает папки рабочих процессов.",
   "error.team.agentNotificationLevelsUnsupported":
-    "Этот сервер не может хранить ваш уровень уведомлений для каждого агента. Обновите OpenBot на компьютере, где он работает.",
+    "Этот сервер не может хранить ваш уровень уведомлений для каждого агента. Обновите Catnip на компьютере, где он работает.",
   "error.team.notificationRulesUnsupported":
-    "Этот сервер не может хранить ваши правила уведомлений. Обновите OpenBot на компьютере, где он работает.",
+    "Этот сервер не может хранить ваши правила уведомлений. Обновите Catnip на компьютере, где он работает.",
   "error.team.sidebarPinsUnsupported":
-    "Этот сервер не может хранить закреплённые чаты для всех ваших устройств. Обновите OpenBot на компьютере, на котором он работает.",
+    "Этот сервер не может хранить закреплённые чаты для всех ваших устройств. Обновите Catnip на компьютере, на котором он работает.",
   "error.team.agentInstructionsUnsupported": "Это подключение не поддерживает редактирование инструкций агентов.",
   "error.team.agentPublishUnsupported": "Публикация агентов через это подключение недоступна.",
   "error.team.agentUpdateUnsupported": "Обновление агентов через это подключение недоступно.",
@@ -120,14 +120,14 @@ export const messages = {
   "error.team.threadMessageSearchUnsupported": "Это подключение не поддерживает поиск в побочных ветках.",
   "error.team.sideQuestionUnsupported": "Это подключение не поддерживает побочные вопросы.",
   "error.team.liveVoiceUnsupported":
-    "Этот сервер не поддерживает живой голос Codex. Обновите OpenBot на компьютере, где он работает.",
+    "Этот сервер не поддерживает живой голос Codex. Обновите Catnip на компьютере, где он работает.",
   "error.team.geminiLiveVoiceUnsupported":
-    "Этот сервер не поддерживает живой голос Gemini. Обновите OpenBot на компьютере, где он работает.",
+    "Этот сервер не поддерживает живой голос Gemini. Обновите Catnip на компьютере, где он работает.",
   "error.team.clientComputerUnsupported":
-    "Этот сервер не поддерживает общие компьютеры. Обновите OpenBot на компьютере, где он работает.",
+    "Этот сервер не поддерживает общие компьютеры. Обновите Catnip на компьютере, где он работает.",
   "error.team.clientComputerCommandUnknown": "Агент больше не ждёт этого действия на вашем компьютере.",
   "error.team.routineFlowsUnsupported":
-    "Этот сервер не поддерживает цепочки регулярных задач. Обновите OpenBot на компьютере, где он работает.",
+    "Этот сервер не поддерживает цепочки регулярных задач. Обновите Catnip на компьютере, где он работает.",
   "error.team.routineCanvasTooLarge":
     "Эта схема регулярных задач слишком велика для отправки на это устройство. Сократите инструкции регулярных задач на компьютере, где работает сервер.",
   "error.team.conversationPageTooLarge":
@@ -177,15 +177,15 @@ export const messages = {
   "error.team.browserSessionNotFound": "Сеанс просмотра браузера не найден.",
   "error.team.mcpUnsupported": "Серверы MCP через это подключение недоступны.",
   "error.team.mcpServerListNeedsUpdate":
-    "Обновите OpenBot на этом устройстве, чтобы использовать на этом сервере больше {limit} серверов MCP.",
+    "Обновите Catnip на этом устройстве, чтобы использовать на этом сервере больше {limit} серверов MCP.",
   "error.team.providerAccountListNeedsUpdate":
-    "Обновите OpenBot на этом устройстве, чтобы использовать на этом сервере больше {limit} аккаунтов одного провайдера.",
+    "Обновите Catnip на этом устройстве, чтобы использовать на этом сервере больше {limit} аккаунтов одного провайдера.",
   "error.team.storageUnsupported": "Хранилище через это подключение недоступно.",
   "error.team.machineResourcesUnsupported": "Это подключение не поддерживает данные о машине.",
   "error.team.machineAlertMemberInvalid":
     "Оповещения о машине может получать только владелец или администратор этого сервера.",
   "error.team.hostedSitesUnsupported": "Сайты через это подключение недоступны.",
-  "error.team.hostedSitesUnregistered": "Этот сервер не зарегистрирован в OpenBot, поэтому сайтов у него нет.",
+  "error.team.hostedSitesUnregistered": "Этот сервер не зарегистрирован в Catnip, поэтому сайтов у него нет.",
   "error.team.hostedSiteNotFound": "Такого сайта нет.",
   "error.team.markUnreadUnsupported": "Помечать диалоги непрочитанными в этом клиенте нельзя.",
   "error.team.inviteServiceUnavailable": "Сервис приглашений недоступен.",
@@ -209,10 +209,10 @@ export const messages = {
   "error.team.mcpServerNotYours": "Изменить этот MCP-сервер может только тот, кто его добавил, или администратор.",
   "error.team.ownerRequired": "Это может сделать только владелец сервера.",
   "error.team.requestTooLarge": "Тело запроса превышает допустимый размер.",
-  "error.team.signInRelayUnsupported": "Этот сервер не может передавать входы. Обновите OpenBot на хосте.",
-  "error.team.connectorsUnsupported": "Подключениями этого сервера нельзя управлять отсюда. Обновите OpenBot на хосте.",
-  "error.team.discordAccessUnsupported": "Этот сервер не может задать роли Discord. Обновите на нём OpenBot.",
-  "error.team.connectorPageRefused": "Сервер прислал страницу, которую OpenBot не открывает.",
+  "error.team.signInRelayUnsupported": "Этот сервер не может передавать входы. Обновите Catnip на хосте.",
+  "error.team.connectorsUnsupported": "Подключениями этого сервера нельзя управлять отсюда. Обновите Catnip на хосте.",
+  "error.team.discordAccessUnsupported": "Этот сервер не может задать роли Discord. Обновите на нём Catnip.",
+  "error.team.connectorPageRefused": "Сервер прислал страницу, которую Catnip не открывает.",
   "error.team.signInRelayUnknown": "Этот вход завершён или не существует.",
   "error.team.signInRelayUsed": "Этот вход уже отправлен.",
   "error.team.signInRelayMismatch": "Этот адрес не относится к этому входу.",
@@ -231,11 +231,11 @@ export const messages = {
   "error.team.providerUseUnsupported": "Это подключение не поддерживает включение и выключение провайдеров.",
   "error.team.providerUseInvalid": "У этого провайдера нет переключателя включения.",
   "error.team.mediaApprovalChoiceUnsupported":
-    "Этот сервер не поддерживает выбор модели в одобрениях медиа. Обновите OpenBot на сервере.",
+    "Этот сервер не поддерживает выбор модели в одобрениях медиа. Обновите Catnip на сервере.",
   "error.team.mediaApprovalChoiceInvalid": "Выбор в одобрении медиа недействителен.",
   "error.team.remoteChatContentUnsupported":
-    "Это подключение не поддерживает настройку внешнего контента. Обновите OpenBot на сервере.",
+    "Это подключение не поддерживает настройку внешнего контента. Обновите Catnip на сервере.",
   "error.team.remoteChatContentRequired": "Настройка внешнего контента должна быть включена или выключена.",
-  "error.team.turnRetryUnsupported": "Этот сервер не может повторить ход. Обновите OpenBot на сервере.",
+  "error.team.turnRetryUnsupported": "Этот сервер не может повторить ход. Обновите Catnip на сервере.",
   "error.team.retryModelInvalid": "Модель для повтора недопустима.",
 } as const satisfies PartialTranslation<typeof source>;

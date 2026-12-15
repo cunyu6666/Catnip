@@ -186,7 +186,7 @@ function previousTag(ageDays?: number): string {
 
 function artifactName(version: string): string {
   if (target === "macos") return `OpenBot-${version}-${process.arch === "arm64" ? "arm64" : "x64"}.zip`;
-  if (target === "windows") return `OpenBot-${version}-x64.exe`;
+  if (target === "windows") return `Catnip-${version}-x64.exe`;
   return `OpenBot-${version}-${target === "linux" ? "x86_64" : "arm64"}.AppImage`;
 }
 
@@ -239,13 +239,13 @@ async function newArtifact(): Promise<string> {
 }
 
 const macApplications = join(root, "Applications");
-const macBundle = join(macApplications, "OpenBot.app");
+const macBundle = join(macApplications, "Catnip.app");
 const windowsFolder = join(process.env.LOCALAPPDATA ?? "", "Programs", "OpenBot");
 const linuxAppImage = "/opt/OpenBot/OpenBot.AppImage";
 
 function executablePath(): string {
   if (target === "macos") return join(macBundle, "Contents", "MacOS", "OpenBot");
-  if (target === "windows") return join(windowsFolder, "OpenBot.exe");
+  if (target === "windows") return join(windowsFolder, "Catnip.exe");
   return linuxAppImage;
 }
 
@@ -287,7 +287,7 @@ async function installPrevious(artifact: string): Promise<void> {
     check(!existsSync(executablePath()), `${windowsFolder} already has OpenBot. Use a computer with no OpenBot.`);
     const exitCode = await runInstaller(artifact, "/S");
     check(exitCode === 0, `The installer of the previous release exited with code ${exitCode}.`);
-    check(existsSync(executablePath()), "The installer of the previous release did not install OpenBot.exe.");
+    check(existsSync(executablePath()), "The installer of the previous release did not install Catnip.exe.");
     return;
   }
   await access("/opt/OpenBot", constants.W_OK).catch(() => {
@@ -304,7 +304,7 @@ async function installNew(artifact: string): Promise<void> {
     await mkdir(staging);
     extractMacZip(artifact, staging);
     await rm(macBundle, { recursive: true, force: true });
-    await rename(join(staging, "OpenBot.app"), macBundle);
+    await rename(join(staging, "Catnip.app"), macBundle);
     verifyMacSignature();
     return;
   }

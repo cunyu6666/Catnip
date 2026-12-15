@@ -60,7 +60,7 @@ export const messages = defineMessages("agent", {
   "agent.screenAsk.cover": "Hide details",
   "agent.screenAsk.shortcut": "Click the keys to set a shortcut that works in any app.",
   "agent.screenAsk.taken": "{shortcut} is unavailable. Try another shortcut.",
-  "agent.screenAsk.permission": "Allow Screen Recording for OpenBot in System Settings. Then quit and reopen OpenBot.",
+  "agent.screenAsk.permission": "Allow Screen Recording for Catnip in System Settings. Then quit and reopen Catnip.",
   "agent.dock.label": "Agent dock",
   "agent.dock.chatWith": "Chat with {name}",
   "agent.dock.add": "Add to the dock",

@@ -62,7 +62,7 @@ export const messages = {
   "agent.screenAsk.shortcut": "Нажмите на клавиши, чтобы задать сочетание для всех приложений.",
   "agent.screenAsk.taken": "Сочетание {shortcut} недоступно. Попробуйте другое.",
   "agent.screenAsk.permission":
-    "В системных настройках разрешите OpenBot запись экрана. Затем закройте OpenBot и откройте его снова.",
+    "В системных настройках разрешите Catnip запись экрана. Затем закройте Catnip и откройте его снова.",
   "agent.dock.label": "Док агентов",
   "agent.dock.chatWith": "Чат с {name}",
   "agent.dock.add": "Добавить в док",

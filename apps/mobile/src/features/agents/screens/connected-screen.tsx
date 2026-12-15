@@ -96,7 +96,6 @@ import { useChannels } from "@/features/channels/components/use-channels";
 import { useApplyThreadRead } from "@/features/chat/components/use-agent-thread-reads";
 import { OnboardingFlow } from "@/features/onboarding/components/onboarding-flow";
 import { useHomeOnboarding } from "@/features/onboarding/context/home-onboarding-context";
-import { useRatingAskGate } from "@/features/rating-ask/model/use-rating-ask-gate";
 import { workloadProbe } from "@/features/screen-metrics/workload-probe";
 import {
   HOME_SEARCH_HEIGHT,
@@ -660,7 +659,6 @@ export function ConnectedScreen({ variant = "screen" }: { variant?: "screen" | "
   const appUpdate = useAppUpdate();
   const updateHeader = useAppUpdateHeader(searchShows && appUpdate?.kind === "store" ? appUpdate : null);
   const otaBanner = useOtaUpdateBanner(searchShows && appUpdate?.kind === "ready" ? appUpdate : null);
-  useRatingAskGate(!pane && searchShows && !search.open && !updateHeader.shown && !otaBanner.update);
   const { open: searchOpen, closeSearch } = search;
   useEffect(() => {
     if (!searchShows && searchOpen) closeSearch();

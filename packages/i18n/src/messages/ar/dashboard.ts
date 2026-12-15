@@ -94,7 +94,7 @@ export const messages = {
   "dashboard.doc.password.change": "تغيير كلمة المرور",
   "dashboard.doc.password.remove": "إزالة كلمة المرور",
   "dashboard.doc.password.title": "كلمة المرور لـ “{title}”",
-  "dashboard.doc.password.text": "لا يتغير الرابط العام. لا يمكن لـ OpenBot عرض كلمة المرور مرة أخرى.",
+  "dashboard.doc.password.text": "لا يتغير الرابط العام. لا يمكن لـ Catnip عرض كلمة المرور مرة أخرى.",
   "dashboard.doc.password.save": "حفظ",
   "dashboard.doc.unpublishConfirm.title": "هل تريد إيقاف نشر “{title}”؟",
   "dashboard.doc.unpublishConfirm.text":

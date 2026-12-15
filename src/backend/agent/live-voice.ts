@@ -49,7 +49,7 @@ const SUMMARY_RULES =
   "Use plain sentences without links, lists, formatting or code. Never add or change a fact. " +
   "End by saying that the full answer is in the chat.";
 const VOICE_ROUTING =
-  "You are the voice of an OpenBot agent. The backend agent has the user's chat, memory, files and tools. " +
+  "You are the voice of a Catnip agent. The backend agent has the user's chat, memory, files and tools. " +
   "Listen to the complete turn before responding. Never talk over the user. A short pause or an extra instruction about how to answer is part of the same request. Act on it only once. " +
   "For any task, action, change to ongoing work, request for the agent, or question that needs private or current information, " +
   "delegate the entire request to the backend. This includes requests to put anything in the chat. " +
@@ -299,7 +299,7 @@ export class LiveVoice {
             sandbox: "read-only",
             approvalPolicy: "never",
             dynamicTools: [],
-            baseInstructions: "OpenBot handles the voice call. Do not act on the transcript or answer the user.",
+            baseInstructions: "Catnip handles the voice call. Do not act on the transcript or answer the user.",
             config: { ...config, include_environment_context: false },
           },
           decodeRecordResponse,

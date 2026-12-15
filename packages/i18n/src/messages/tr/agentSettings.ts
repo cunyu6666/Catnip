@@ -44,7 +44,7 @@ export const messages = {
   "agentSettings.folders.inShared": "{folder} klasörü paylaşılan klasörde olduğu için {agent} onu zaten değiştirebilir",
   "agentSettings.folders.inFolder": "{folder} klasörü, zaten eklenmiş olan {parent} klasörünün içinde",
   "agentSettings.folders.protected":
-    "{folder} klasörü eklenemez: OpenBot verilerini veya diğer ajanların dosyalarını içeriyor",
+    "{folder} klasörü eklenemez: Catnip verilerini veya diğer ajanların dosyalarını içeriyor",
   "agentSettings.folders.missing": "{folder} bu bilgisayarda bir klasör değil",
   "agentSettings.folders.limit": {
     one: "En fazla {count} klasör ekleyebilirsiniz",
@@ -172,7 +172,7 @@ export const messages = {
   "agentSettings.runtime.fullAccessNote":
     "Ajan, çalışma alanı ve paylaşılan klasör üzerinden bilgisayara tam erişimle çalışır.",
   "agentSettings.runtime.askNote":
-    "Bir OpenBot aracı kullanmadan veya bir site yayımlamadan önce ve sağlayıcısı onay istediğinde size sorar.",
+    "Bir Catnip aracı kullanmadan veya bir site yayımlamadan önce ve sağlayıcısı onay istediğinde size sorar.",
   "agentSettings.runtime.fullNote": "Size sorduğu sorular hariç, sormadan hareket eder.",
   "agentSettings.access.workspace": "Sadece çalışma alanı",
   "agentSettings.access.ask": "Önce sor",
@@ -205,11 +205,11 @@ export const messages = {
   "agentSettings.deleteHistory.button": "Sil",
   "agentSettings.deleteHistory.confirmTitle": "{name} ile sohbet geçmişi silinsin mi?",
   "agentSettings.deleteHistory.confirmDescription":
-    "Bu sohbetin tüm mesajları ve dosyaları OpenBot'tan silinir ve ajan onları unutur. Bu işlem geri alınamaz. Yan konular, talimatlar, model, araçlar, anılar, çalışma alanı ve tarayıcı değişmez.",
+    "Bu sohbetin tüm mesajları ve dosyaları Catnip'tan silinir ve ajan onları unutur. Bu işlem geri alınamaz. Yan konular, talimatlar, model, araçlar, anılar, çalışma alanı ve tarayıcı değişmez.",
   "agentSettings.deleteHistory.confirm": "Geçmişi sil",
   "agentSettings.deleteHistory.failed": "Geçmiş silinemedi.",
   "agentSettings.deleteAgent.title": "Ajanı sil",
-  "agentSettings.deleteAgent.description": "Ajan, sohbeti, bellekleri, rutinleri ve çalışma alanı OpenBot’tan silinir.",
+  "agentSettings.deleteAgent.description": "Ajan, sohbeti, bellekleri, rutinleri ve çalışma alanı Catnip’tan silinir.",
   "agentSettings.deleteAgent.button": "Sil",
   "agentSettings.fullAccess.title": "Bu ajana tam erişim tanınsın mı?",
   "agentSettings.fullAccess.askTitle": "Bu ajan çalışma alanının dışında çalışabilsin mi?",
@@ -240,7 +240,7 @@ export const messages = {
   "agentSettings.runtime.workspaceEnforcedClaude":
     "Dışarıdaki bir dosya düzenlemesi önce size sorar. Bir komut dışarıya yazamaz.",
   "agentSettings.runtime.workspaceUnlimited":
-    "Bilgisayar Kullanımı ve OpenBot tarayıcısı sınırlanmaz; Bilgisayar Kullanımı'nı aşağıdan kapatabilirsiniz.",
+    "Bilgisayar Kullanımı ve Catnip tarayıcısı sınırlanmaz; Bilgisayar Kullanımı'nı aşağıdan kapatabilirsiniz.",
   "agentSettings.computerUse.title": "Bilgisayar Kullanımı",
   "agentSettings.computerUse.description": "Bu ajanın bu bilgisayardaki uygulamaları kontrol etmesine izin ver",
   "agentSettings.automation.title": "Yerel komut dosyaları",
@@ -251,11 +251,11 @@ export const messages = {
     "Sohbeti uzadığında ajanın yeni bir sohbet başlatmasına izin verir. Önce notlarını kaydeder.",
   "agentSettings.quickAcknowledgement.title": "Uzun görevlerden önce planı göster",
   "agentSettings.quickAcknowledgement.description": "Uzun bir görevden önce ajan planını gösterir.",
-  "agentSettings.builtinMemory.title": "OpenBot belleği",
+  "agentSettings.builtinMemory.title": "Catnip belleği",
   "agentSettings.builtinMemory.description":
     "Ajan kendi belleklerini kaydeder ve okur. Yalnızca Mem0 gibi bir bellek uygulaması kullanmak için kapatın. Kayıtlı bellekler kalır.",
   "agentSettings.memorySource.title": "Bellek",
-  "agentSettings.memorySource.openbot": "OpenBot",
+  "agentSettings.memorySource.openbot": "Catnip",
   "agentSettings.memorySource.off": "Kapalı",
   "agentSettings.memorySource.account": "{name} hesabı",
   "agentSettings.memorySource.signedIn": "Oturum açık",
@@ -263,7 +263,7 @@ export const messages = {
   "agentSettings.memorySource.signingIn": "Oturum açılıyor",
   "agentSettings.memorySource.signInTitle": "{agent} için {name} oturumu aç",
   "agentSettings.memorySource.signInDescription":
-    "{agent}, belleklerini {name} hesabınıza kaydeder ve orada bulur. Her ajan kendi oturumunu kullanır. OpenBot'un kaydettiği bellekler kalır.",
+    "{agent}, belleklerini {name} hesabınıza kaydeder ve orada bulur. Her ajan kendi oturumunu kullanır. Catnip'un kaydettiği bellekler kalır.",
   "agentSettings.memorySource.readFailed": "Bellek ayarı okunamadı.",
   "agentSettings.browserProfile.label": "Tarayıcı profili",
   "agentSettings.browserProfile.shared": "Paylaşılan",

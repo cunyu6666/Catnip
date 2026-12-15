@@ -87,7 +87,7 @@ public final class WatchLink: NSObject, WCSessionDelegate, @unchecked Sendable {
       keepGeneration += 1
       let generation = keepGeneration
       let previous = keepTask
-      keepTask = UIApplication.shared.beginBackgroundTask(withName: "OpenBot watch link") { [weak self] in
+      keepTask = UIApplication.shared.beginBackgroundTask(withName: "Catnip watch link") { [weak self] in
         self?.endKeepAwake(generation: generation)
       }
       if previous != .invalid { UIApplication.shared.endBackgroundTask(previous) }
@@ -183,7 +183,7 @@ public final class WatchLink: NSObject, WCSessionDelegate, @unchecked Sendable {
     }
     let id = UUID().uuidString
     DispatchQueue.main.async { [self] in
-      let task = UIApplication.shared.beginBackgroundTask(withName: "OpenBot watch command") { [weak self] in
+      let task = UIApplication.shared.beginBackgroundTask(withName: "Catnip watch command") { [weak self] in
         self?.finish(id: id, reply: ["result": #"{"ok":false,"error":"timeout","message":""}"#])
       }
       lock.lock()

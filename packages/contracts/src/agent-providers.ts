@@ -5,6 +5,7 @@ import type { ExternalDestination } from "./ipc-app-auth";
 import { isOneOf, isString } from "./runtime-values";
 
 export const AGENT_PROVIDERS = [
+  "catui",
   "codex",
   "claude",
   "grok",
@@ -90,11 +91,34 @@ export interface AgentProviderDescriptor {
 }
 
 const AGENT_PROVIDER_DESCRIPTOR_TABLE = {
+  catui: {
+    id: "catui",
+    displayName: "Catui",
+    cliName: "Catui SDK",
+    onboardingDescription: "Use the shared connection in Catnip settings",
+    signInMessage: "Set up the shared connection in Catnip settings to continue.",
+    installGuideLink: null,
+    defaultModel: "default",
+    legacyModelPrefix: null,
+    authKind: "catui",
+    pickerOrder: -1,
+    localCodeSignIn: null,
+    signInPageEnd: "callback",
+    skillFolders: [".agents/skills"],
+    homeSkills: "instructions",
+    workspaceInstructionFiles: ["AGENTS.md"],
+    workspaceEnforcement: "tool-sandbox",
+    steer: "deferred",
+    concurrentTurns: false,
+    reportsUsage: true,
+    approvalsInFullAccess: true,
+    foldersInFullAccess: false,
+  },
   codex: {
     id: "codex",
     displayName: "ChatGPT",
     cliName: "Codex CLI",
-    onboardingDescription: "Included with OpenBot",
+    onboardingDescription: "Included with Catnip",
     signInMessage: "Connect ChatGPT to continue.",
     installGuideLink: null,
     defaultModel: "gpt-6.3-astra",
@@ -119,7 +143,7 @@ const AGENT_PROVIDER_DESCRIPTOR_TABLE = {
     id: "claude",
     displayName: "Claude",
     cliName: "Claude Code",
-    onboardingDescription: "Included with OpenBot",
+    onboardingDescription: "Included with Catnip",
     signInMessage: "Connect Claude to continue.",
     installGuideLink: "claude-install",
     defaultModel: "claude-haiku-5-5",
@@ -145,7 +169,7 @@ const AGENT_PROVIDER_DESCRIPTOR_TABLE = {
     id: "grok",
     displayName: "Grok",
     cliName: "Grok CLI",
-    onboardingDescription: "Included with OpenBot",
+    onboardingDescription: "Included with Catnip",
     signInMessage: "Run `grok login` or set XAI_API_KEY to use Grok.",
     installGuideLink: null,
     defaultModel: "grok-4.7",
@@ -358,7 +382,7 @@ const AGENT_PROVIDER_DESCRIPTOR_TABLE = {
     id: "pi",
     displayName: "Pi",
     cliName: "Pi CLI",
-    onboardingDescription: "Included with OpenBot",
+    onboardingDescription: "Included with Catnip",
     signInMessage: "Use /login in Pi on the host computer. Close Pi when sign-in is complete.",
     installGuideLink: null,
     defaultModel: "",
@@ -381,7 +405,7 @@ const AGENT_PROVIDER_DESCRIPTOR_TABLE = {
     id: "muse",
     displayName: "Muse",
     cliName: "Muse CLI",
-    onboardingDescription: "Included with OpenBot",
+    onboardingDescription: "Included with Catnip",
     signInMessage: "Sign in to Muse on the host computer to continue.",
     installGuideLink: null,
     defaultModel: "",
@@ -602,7 +626,7 @@ export function isLocalOnlyProvider(provider: AgentProviderId): boolean {
   return isOneOf(LOCAL_ONLY_PROVIDERS, provider);
 }
 
-export const UNPOOLED_ACCOUNT_PROVIDERS = ["antigravity"] as const satisfies readonly AgentProviderId[];
+export const UNPOOLED_ACCOUNT_PROVIDERS = ["catui", "antigravity"] as const satisfies readonly AgentProviderId[];
 
 export function poolsProviderAccounts(provider: AgentProviderRef): boolean {
   return !isOneOf(UNPOOLED_ACCOUNT_PROVIDERS, provider);

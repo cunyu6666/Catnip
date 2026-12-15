@@ -30,6 +30,7 @@
   fill: var(--app-logo-background);
 }
 
+.app-logo-outline,
 .app-logo-eye {
   fill: none;
   stroke: var(--app-logo-eye);

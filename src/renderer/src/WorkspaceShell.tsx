@@ -33,7 +33,6 @@ import { createRoutineTimezonePrompt, desktopRoutineZoneTargets } from "./featur
 import { ScreenAskHost } from "./features/screen-ask/ScreenAskHost";
 import { DefaultServerRecovery } from "./features/servers/DefaultServerRecovery";
 import { EmptyWorkspace } from "./features/servers/EmptyWorkspace";
-import { createHostedUpsellOffline } from "./features/servers/hosted-server-upsell-controller";
 import { useRemoteChatContent } from "./features/servers/remote-chat-content";
 import { createRemoteSyncMarks } from "./features/servers/remote-sync-marks";
 import { renewServerPlan } from "./features/servers/server-actions";
@@ -256,7 +255,6 @@ export function WorkspaceShell(props: {
     "conversation-ready": () => remote() && activeConversation()?.loaded === true,
   });
   const hostUnavailable = () => remote() && activeServer()?.issue?.reference === "signal/host_unavailable";
-  const offlineUpsell = createHostedUpsellOffline(hostUnavailable);
   const connectionFailure = () => {
     if (activeServer()?.hostRestart?.state === "restarting") return null;
     const issue = activeServer()?.issue;
@@ -383,7 +381,6 @@ export function WorkspaceShell(props: {
       }
       onRetry={retry}
       onManage={() => settings.openAppSettings(null, "hosted-servers")}
-      upsell={offlineUpsell()}
     />
   );
 

@@ -35,8 +35,6 @@ interface JoinServerDialogProps {
 
 type DialogPhase = "idle" | "previewing" | "joining";
 
-const INVITE_URL_PLACEHOLDER = "https://openbot.run/join?…";
-
 export function JoinServerDialog(props: JoinServerDialogProps) {
   const { t, errorDetails } = useText();
   const [inviteUrl, setInviteUrl] = createSignal(untrack(() => props.inviteUrl));
@@ -255,7 +253,7 @@ export function JoinServerDialog(props: JoinServerDialogProps) {
                       type="text"
                       inputmode="url"
                       autocomplete="off"
-                      placeholder={INVITE_URL_PLACEHOLDER}
+                      placeholder={t("onboarding.setup.invitationPlaceholder")}
                       value={inviteUrl()}
                       onValueChange={(value) => {
                         clearInputMotion();

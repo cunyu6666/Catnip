@@ -1,10 +1,10 @@
 Pod::Spec.new do |s|
   s.name           = 'OpenBotBrowserKeys'
   s.version        = '1.0.0'
-  s.summary        = 'Hardware keyboard input for the OpenBot browser view'
+  s.summary        = 'Hardware keyboard input for the Catnip browser view'
   s.description    = 'Gives the keys of a hardware keyboard to JavaScript while the browser view shows no screen keyboard.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
+  s.author         = 'Catnip'
   s.homepage       = 'https://openbot.run'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'

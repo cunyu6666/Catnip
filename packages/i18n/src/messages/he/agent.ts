@@ -62,7 +62,7 @@ export const messages = {
   "agent.screenAsk.shortcut": "לחצו על המקשים כדי להגדיר קיצור מקשים שיפעל בכל יישום.",
   "agent.screenAsk.taken": "קיצור המקשים {shortcut} אינו זמין. נסו קיצור אחר.",
   "agent.screenAsk.permission":
-    "בהגדרות המערכת, אפשרו ל־OpenBot להקליט את המסך. לאחר מכן סגרו את OpenBot ופתחו אותו שוב.",
+    "בהגדרות המערכת, אפשרו ל־Catnip להקליט את המסך. לאחר מכן סגרו את Catnip ופתחו אותו שוב.",
   "agent.dock.label": "מעגן הסוכנים",
   "agent.dock.chatWith": "צ'אט עם {name}",
   "agent.dock.add": "הוספה למעגן",

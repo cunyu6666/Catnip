@@ -2,24 +2,11 @@ import { serverRequestLocale } from "../lib/request-locale-headers";
 import { siteUrlForPage } from "../lib/site-metadata";
 
 const PAGE_CACHE_NAME = "site-pages";
-const SHARED_PAGES = new Set([
-  "/",
-  "/app",
-  "/app-preview",
-  "/brand",
-  "/changelog",
-  "/compare",
-  "/contact",
-  "/download",
-  "/guides",
-  "/news",
-  "/providers",
-  "/teams",
-]);
-const SHARED_PAGE_FAMILIES = /^\/(compare|download|guides|news|plugins|providers)\/[^/]+$/u;
+const SHARED_PAGES = new Set(["/", "/app", "/app-preview", "/brand", "/changelog", "/contact", "/download", "/teams"]);
+const SHARED_PAGE_FAMILIES = /^\/(download|plugins)\/[^/]+$/u;
 const LOCALIZED_SHARED_PAGES = /^\/[a-z]{2}\/(contact|teams)$/u;
-const PAGE_QUERY_KEYS: Readonly<Record<string, readonly string[]>> = { "/": ["ref"], "/changelog": ["platform"] };
-const KEY_PREFIX = "/__openbot-page-cache";
+const PAGE_QUERY_KEYS: Readonly<Record<string, readonly string[]>> = { "/changelog": ["platform"] };
+const KEY_PREFIX = "/__catnip-page-cache";
 const STORED_CACHE_CONTROL = "public, max-age=3600";
 const ORIGINAL_CACHE_CONTROL = "X-OpenBot-Page-Cache-Control";
 const ORIGINAL_VARY = "X-OpenBot-Page-Cache-Vary";

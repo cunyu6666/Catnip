@@ -3,14 +3,14 @@ import type { messages as source } from "../en/computerUse";
 
 export const messages = {
   "computerUse.permission.screenRecording.title": "Ekran Kaydı",
-  "computerUse.permission.screenRecording.description": "OpenBot'a uygulama pencerelerini görme imkânı verir.",
+  "computerUse.permission.screenRecording.description": "Catnip'a uygulama pencerelerini görme imkânı verir.",
   "computerUse.permission.screenRecording.pane": "Ekran ve Sistem Ses Kaydı",
   "computerUse.permission.accessibility.title": "Erişilebilirlik",
-  "computerUse.permission.accessibility.description": "OpenBot'a tıklama ve yazma imkânı verir.",
+  "computerUse.permission.accessibility.description": "Catnip'a tıklama ve yazma imkânı verir.",
   "computerUse.permission.accessibility.pane": "Erişilebilirlik",
-  "computerUse.error.check": "OpenBot, Bilgisayar Kullanımı'nı kontrol edemedi.",
-  "computerUse.error.openSettings": "OpenBot, Sistem Ayarları'nı açamadı.",
-  "computerUse.error.startDriver": "Bilgisayar Kullanımı sürücüsü OpenBot tarafından başlatılamadı.",
+  "computerUse.error.check": "Catnip, Bilgisayar Kullanımı'nı kontrol edemedi.",
+  "computerUse.error.openSettings": "Catnip, Sistem Ayarları'nı açamadı.",
+  "computerUse.error.startDriver": "Bilgisayar Kullanımı sürücüsü Catnip tarafından başlatılamadı.",
   "computerUse.checkAgain": "Yeniden kontrol et",
   "computerUse.checking": "Bilgisayar Kullanımı kontrol ediliyor",
   "computerUse.unavailable.title": "Bilgisayar Kullanımı henüz kullanılamıyor",
@@ -18,16 +18,16 @@ export const messages = {
   "computerUse.permissions.description": "İzinleri macOS yönetir.",
   "computerUse.ready.title": "Bilgisayar Kullanımı kullanıma hazır",
   "computerUse.ready.description":
-    "OpenBot bu bilgisayardaki uygulamaları görebilir ve onlarla etkileşebilir. Bu sistem ek izin istemez.",
+    "Catnip bu bilgisayardaki uygulamaları görebilir ve onlarla etkileşebilir. Bu sistem ek izin istemez.",
   "computerUse.limited.title": "Bilgisayar Kullanımı bu masaüstünde sınırlı",
   "computerUse.openSettingsFailed.title": "Sistem Ayarları açılamıyor",
   "computerUse.restartRequired.title": "Yeniden başlatma gerekli",
   "computerUse.restartRequired.description":
-    "macOS hâlâ tıklamayı ve yazmayı engelliyor. Yeniden başlattıktan sonra yine olursa OpenBot'u Erişilebilirlik'ten kaldırıp yeniden ekleyin.",
-  "computerUse.restartRequired.action": "OpenBot'u yeniden başlat",
+    "macOS hâlâ tıklamayı ve yazmayı engelliyor. Yeniden başlattıktan sonra yine olursa Catnip'u Erişilebilirlik'ten kaldırıp yeniden ekleyin.",
+  "computerUse.restartRequired.action": "Catnip'u yeniden başlat",
   "computerUse.compact.title": "Bilgisayar Kullanımını etkinleştir",
   "computerUse.compact.description":
-    "OpenBot'un bu bilgisayardaki uygulamaları görmesine ve onlarla etkileşmesine izin verin.",
+    "Catnip'un bu bilgisayardaki uygulamaları görmesine ve onlarla etkileşmesine izin verin.",
   "computerUse.granted": "İzin verildi",
   "computerUse.opening": "Açılıyor…",
   "computerUse.manage": "Yönet",
@@ -44,5 +44,5 @@ export const messages = {
   "computerUse.help.showInFinder": "Finder'da göster",
   "computerUse.help.revealFailed": "Finder'da uygulama gösterilemedi.",
   "computerUse.help.dragFailed": "Uygulamayı sürükleme başarısız oldu.",
-  "computerUse.highlight.working": "OpenBot şu anda {title} üzerinde çalışıyor",
+  "computerUse.highlight.working": "Catnip şu anda {title} üzerinde çalışıyor",
 } as const satisfies PartialTranslation<typeof source>;

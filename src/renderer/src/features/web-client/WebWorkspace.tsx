@@ -173,6 +173,7 @@ import {
   getHostUpdateEarlyAccess,
   getHostUpdateStatus,
   getStorageUsage,
+  hostCatuiSettings,
   listHostBackgroundProcesses,
   listHostedSites,
   requestHostRestart,
@@ -245,8 +246,6 @@ import { type HiddenServer, ServerRail } from "@openbot/ui/features/servers/Serv
 import type { SettingsPagePlacement } from "@openbot/ui/features/settings/SettingsDialogShell";
 import { createSettingsHostedServersStore } from "@openbot/ui/features/settings/stores/hosted-servers-store";
 import { Sidebar } from "@openbot/ui/features/sidebar/Sidebar";
-import { SidebarCommunityCard } from "@openbot/ui/features/sidebar/SidebarCommunityCard";
-import { SidebarPromoDeck } from "@openbot/ui/features/sidebar/SidebarPromoDeck";
 import { sidebarAgentOrder } from "@openbot/ui/features/sidebar/sidebar-agent-order";
 import {
   computeSidebarAgentStates,
@@ -254,7 +253,6 @@ import {
   sidebarChannelWaits,
 } from "@openbot/ui/features/sidebar/sidebar-agent-states";
 import { PageRail, type PageRailPage } from "@openbot/ui/features/window/PageRail";
-import { WrappedPromoCard } from "@openbot/ui/features/wrapped/WrappedEntry";
 import { useText } from "@openbot/ui/text";
 import { Effect } from "effect";
 import {
@@ -279,7 +277,6 @@ import "katex/contrib/copy-tex";
 import "../../selection-copy";
 import type { CreationPreference } from "@openbot/ui/features/agents/agent-creation-model";
 import { actionToast } from "../../action-toast";
-import { desktopAnalytics } from "../../analytics";
 import { collectThreadMessageMatches, formatMessageTime, toAgentMessage } from "../../app-message-projection";
 import { ProviderSignInDialogs } from "../../components/ProviderSignInDialogs";
 import { LayoutProvider, useLayout } from "../../layout";
@@ -377,7 +374,6 @@ import { scheduleRoutinePorts } from "../schedule/schedule-routine-create";
 import { AddServerOverlay, type AddServerResume } from "../servers/AddServerOverlay";
 import { createCreditAgentsRail } from "../servers/credit-agents-rail";
 import { openCreditPrices } from "../servers/credit-prices";
-import { createHostedUpsellOffline, HostedServerUpsell } from "../servers/hosted-server-upsell-controller";
 import { mcpSignInRecord } from "../servers/mcp-servers";
 import { type HostMediaApprovalCreditsCalls, saveMediaApprovalCredits } from "../servers/media-approval-credits-store";
 import { OwnerTransferPrompt } from "../servers/OwnerTransferPrompt";
@@ -427,9 +423,7 @@ import type { HostProviderEnvironmentCalls } from "../settings/provider-environm
 import type { HostModelVisibilityCalls } from "../settings/provider-model-visibility";
 import type { HostPromptCacheTtlCalls } from "../settings/provider-prompt-cache";
 import type { HostPromptSuggestionsCalls } from "../settings/provider-prompt-suggestions";
-import { createCommunityCardVisibility } from "../sidebar/community-card";
 import { createSidebarAlertCards, SidebarAlertCards } from "../sidebar/SidebarAlertCards";
-import { ServerUpgradeOffer } from "../sidebar/server-upgrade-offer";
 import { isReaderAuthor } from "../team/reader-identity";
 import type { ServerVaultOptions } from "../vault/ServerVaultPanel";
 import { createNearWalletStore } from "../vault/stores/near-wallet-store";
@@ -465,7 +459,6 @@ import {
   createWebBillingCalls,
   createWebCreditsCalls,
   createWebLicenseCalls,
-  createWebReferralCalls,
   readCreditCatalog,
   type WebAppStart,
 } from "./web-billing";
@@ -510,7 +503,7 @@ const CONNECTING_STATUS: AgentStatus = {
   message: null,
   fullAccess: true,
 };
-const WEB_APP_INFO: AppInfo = { name: "OpenBot", version: "web", platform: "darwin", variant: "production" };
+const WEB_APP_INFO: AppInfo = { name: "Catnip", version: "web", platform: "darwin", variant: "production" };
 const PHONE_QUERY = "(max-width: 720px)";
 const QUEUE_EDIT_ACCOUNT_KEY = "openbot.web.queue-edit-account";
 const SEARCH_ROUTINE_REQUESTS = 4;
@@ -926,15 +919,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
   const [creditsOpen, setCreditsOpen] = createSignal<{ serverId: string | null } | null>(null);
   const [hostPage, setHostPage] = createSignal<{ view: HostPageView; trigger: HTMLElement | null } | null>(null);
   const [crmConnectorsRequest, setCrmConnectorsRequest] = createSignal<string>();
-  function canOfferServerPlans(): boolean {
-    return (
-      hostedServers.available() && hostedServers.loaded() && server()?.role === "owner" && server()?.hosted !== true
-    );
-  }
-  function openServerPlans(): void {
-    serverSettings.setOpen(false);
-    hostedServers.openAddServer("upsell");
-  }
   async function openHostPage(serverId: string, view: HostPageView, trigger: HTMLElement | null) {
     if (server()?.id !== serverId) {
       const host = workspace.state.hosts.find((item) => item.hostId === serverId);
@@ -1056,7 +1040,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
       hiddenAgentIds: hiddenAgentIds(),
     }),
   );
-  const communityCard = createCommunityCardVisibility();
   const [messageFocusRequest, setMessageFocusRequest] = createSignal<{
     agentId: string;
     messageId: string;
@@ -1767,7 +1750,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
   const billing = createBillingStore(() => billingCalls, billingOpen);
   const licenseCalls = createWebLicenseCalls(props.accountFetch);
   const license = createLicenseStore(() => licenseCalls, billingOpen, trackLicenseEvent);
-  const referralCalls = createWebReferralCalls(props.accountFetch);
   const creditsCalls = createWebCreditsCalls(props.accountFetch);
   const creditModels = useCreditModels();
   const credits = createCreditsStore(
@@ -3074,7 +3056,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
         if (states && mcpSignIns()?.serverId === serverId) setMcpSignIns({ serverId, states });
       });
   };
-  const offlineUpsell = createHostedUpsellOffline(() => workspace.state.hostOffline);
   const agentThreads = createMemo(() => {
     const hostId = workspace.state.host?.hostId;
     if (!hostId) return undefined;
@@ -3514,7 +3495,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
         onRetry={() => void workspace.run(workspace.reconnect)}
         onWaitedLong={cover ? setLoadingWaitedLong : undefined}
         onManage={() => setBillingOpen(true)}
-        upsell={offlineUpsell()}
       />
     );
   };
@@ -3600,7 +3580,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                 <>
                   <ServerMenu
                     rail
-                    serverName={workspace.state.host?.name ?? "OpenBot"}
+                    serverName={workspace.state.host?.name ?? "Catnip"}
                     servers={shownServers()}
                     hiddenServers={hiddenServers()}
                     view={layout.serverView()}
@@ -3998,7 +3978,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                             !pausedAgentIds().has(agent.id) && (workspace.state.reads[agent.id]?.unreadCount ?? 0) > 0,
                         ) || channels.hasUnread()
                       }
-                      serverName={workspace.state.host?.name ?? "OpenBot"}
+                      serverName={workspace.state.host?.name ?? "Catnip"}
                       serverUpdate={(() => {
                         const id = server()?.id;
                         const badge = id ? serverUpdateBadge(id) : null;
@@ -4109,40 +4089,12 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                       onOpenSearch={() => setSearchOpen(true)}
                       onOpenMarketplace={openMarketplace}
                       footer={
-                        <>
-                          <SidebarAlertCards
-                            cards={alertCards}
-                            serverName={server()?.name ?? ""}
-                            members={workspace.state.presence?.members ?? []}
-                            onOpenStorage={(serverId) => void openServerSettings(serverId, null, "storage")}
-                          />
-                          <Show when={!alertCards.shown() && wrapped.promoShown() ? wrapped.entry() : undefined}>
-                            {(entry) => (
-                              <SidebarPromoDeck
-                                cards={[
-                                  {
-                                    id: "wrapped",
-                                    label: t("wrapped.title"),
-                                    content: () => (
-                                      <WrappedPromoCard
-                                        year={entry().year}
-                                        onOpen={() => entry().onOpen()}
-                                        onDismiss={wrapped.dismissPromo}
-                                      />
-                                    ),
-                                  },
-                                ]}
-                              />
-                            )}
-                          </Show>
-                          <Show when={!alertCards.shown() && !wrapped.promoShown() && !communityCard.dismissed()}>
-                            <SidebarCommunityCard
-                              onJoinDiscord={() => void openWebDestination("discord")}
-                              onFollowX={() => void openWebDestination("x")}
-                              onDismiss={communityCard.dismiss}
-                            />
-                          </Show>
-                        </>
+                        <SidebarAlertCards
+                          cards={alertCards}
+                          serverName={server()?.name ?? ""}
+                          members={workspace.state.presence?.members ?? []}
+                          onOpenStorage={(serverId) => void openServerSettings(serverId, null, "storage")}
+                        />
                       }
                       emptyAction={
                         firstAgent()
@@ -4188,23 +4140,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                     servers={servers()}
                     planDeletesAt={hostedServers.planDeletesAt}
                     onRenew={hostedServers.renewPlan}
-                  />
-                  <HostedServerUpsell
-                    accountId={props.accountId}
-                    canOffer={
-                      hostedServers.available() &&
-                      hostedServers.loaded() &&
-                      !hostedServers.ownsHostedServer() &&
-                      server()?.role === "owner" &&
-                      server()?.hosted !== true
-                    }
-                    serverId={server()?.id ?? ""}
-                    host={{ name: server()?.name ?? "" }}
-                    busy={(agentId) => Boolean(workspace.state.conversations[agentId]?.page?.activeTurnId)}
-                    openPlans={() => hostedServers.openAddServer("upsell")}
-                    track={(action, entryPoint) =>
-                      desktopAnalytics.track("hosted_server_upsell", { action, entry_point: entryPoint })
-                    }
                   />
                   <AddServerOverlay
                     open={hostedServers.addServer() !== null}
@@ -4285,7 +4220,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                         appearance={props.appearance}
                         onChangeAppearance={props.onChangeAppearance}
                         onOpenBilling={() => setBillingOpen(true)}
-                        referral={referralCalls}
                         onSignOut={signOut}
                         notifications={notificationSettings}
                         notificationFocusRequest={notificationFocusRequest()}
@@ -4363,7 +4297,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                             ? {
                                 api: hostedSiteCalls,
                                 onOpenSite: (url) => void openWebLink(url),
-                                onSeePlans: canOfferServerPlans() ? openServerPlans : undefined,
                               }
                             : undefined
                         }
@@ -4394,6 +4327,13 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                         claudeUserSetup={{ calls: hostClaudeUserSetupCalls }}
                         promptSuggestions={{ calls: hostPromptSuggestionsCalls }}
                         compactionSizes={{ calls: hostContextCompactionSizesCalls }}
+                        catuiSettings={(command, serverId) =>
+                          runTeamEffect(
+                            hostCatuiSettings(hostRequest(serverId), command).pipe(
+                              Effect.mapError((error) => error.cause),
+                            ),
+                          )
+                        }
                         providerEnvironment={{ calls: hostProviderEnvironmentCalls }}
                         hostModelVisibility={{ calls: hostModelVisibilityCalls }}
                         hostDefaultProvider={{ calls: providerAdmin.hostDefaultProviderCalls }}
@@ -4475,13 +4415,6 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                       </>
                     }
                   />
-                  <ServerUpgradeOffer
-                    billing={billingCalls}
-                    card={alertCards.storageCard.card()}
-                    server={server()}
-                    blocked={serverSettings.state.open || billingOpen() || accountSettingsOpen()}
-                    onFreeUpSpace={(serverId) => void openServerSettings(serverId, null, "storage")}
-                  />
                   <ChannelCreateOverlay />
                   <GlobalSearchOverlay
                     open={searchOpen()}
@@ -4557,6 +4490,14 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                 {(settings) => (
                   <Loading>
                     <ServerOnboarding
+                      server={server()}
+                      catuiSettings={(command, serverId) =>
+                        runTeamEffect(
+                          hostCatuiSettings(hostRequest(serverId), command).pipe(
+                            Effect.mapError((error) => error.cause),
+                          ),
+                        )
+                      }
                       serverName={server()?.name ?? ""}
                       setup={hostSetupProviderProps(settings())}
                       onContinue={(provider, model) => {

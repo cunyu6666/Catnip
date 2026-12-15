@@ -55,6 +55,7 @@ import type { AgentClient } from "./agent-client";
 import { ANTIGRAVITY_TOKEN_FILE, importAntigravityToken, readAntigravityEmail } from "./antigravity-token-import";
 import { readAntigravityUsage } from "./antigravity-usage";
 import { CodexAppServerClient } from "./app-server-client";
+import { createCatuiClient } from "./catui-client";
 import { ClaudeAgentClient } from "./claude-client";
 import { claudeUserConfigDirectory } from "./claude-user-config";
 import {
@@ -763,6 +764,14 @@ function piProfileClient(
 }
 
 export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
+  {
+    id: "catui",
+    signIn: { kind: "external" },
+    resolveCli: () => Effect.fail(providerFailure(new Error("Catui uses the built-in SDK."))),
+    createClient: createCatuiClient,
+    authState: (account) => (account ? { kind: "catui", email: null } : { kind: "signed-out" }),
+    validateAccount: () => undefined,
+  },
   {
     id: "pi",
     signIn: { kind: "terminal", timeoutMs: CLI_LOGIN_TIMEOUT_MS },

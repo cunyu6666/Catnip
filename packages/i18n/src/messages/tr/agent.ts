@@ -63,7 +63,7 @@ export const messages = {
   "agent.screenAsk.shortcut": "Tüm uygulamalarda çalışan bir kısayol ayarlamak için tuşlara tıklayın.",
   "agent.screenAsk.taken": "{shortcut} kullanılamıyor. Başka bir kısayol deneyin.",
   "agent.screenAsk.permission":
-    "Sistem Ayarları’nda OpenBot’a ekran kaydı izni verin. Ardından OpenBot’u kapatıp yeniden açın.",
+    "Sistem Ayarları’nda Catnip’a ekran kaydı izni verin. Ardından Catnip’u kapatıp yeniden açın.",
   "agent.dock.label": "Ajan yuvası",
   "agent.dock.chatWith": "{name} ile sohbet et",
   "agent.dock.add": "Yuvaya ekle",

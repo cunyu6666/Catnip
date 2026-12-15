@@ -4,7 +4,9 @@ import { GUIDES_COLLECTION } from "./guides";
 import { NEWS_COLLECTION } from "./news";
 import { PROVIDERS_COLLECTION } from "./providers";
 
-export const CONTENT_COLLECTIONS: readonly ContentCollection[] = [
+export const CONTENT_COLLECTIONS: readonly ContentCollection[] = [];
+
+export const ARCHIVED_COLLECTIONS: readonly ContentCollection[] = [
   NEWS_COLLECTION,
   GUIDES_COLLECTION,
   COMPARE_COLLECTION,

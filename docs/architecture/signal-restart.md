@@ -141,8 +141,8 @@ An account service with no route answers 404. Signal then takes the safe path be
 
 With `AUTH_EVENT_PUSH` `on`, the account service sends a session end directly and writes no D1 row
 for a Signal home that stored it. A Signal with a state directory appends each event that asks to be
-stored (`OpenBot-Auth-Event-Store: 1`) to `<REMOTE_STATE_DIR>/auth-events/` before it applies it,
-and answers `OpenBot-Auth-Event-Stored: 1`. At a restore, it reads the journal from the snapshot
+stored (`Catnip-Auth-Event-Store: 1`) to `<REMOTE_STATE_DIR>/auth-events/` before it applies it,
+and answers `Catnip-Auth-Event-Stored: 1`. At a restore, it reads the journal from the snapshot
 time minus 120 s before the catch-up. A crash restart that cannot read the journal takes the safe
 path. See [Auth event push](auth-event-push.md).
 
@@ -235,14 +235,14 @@ on the entry: one event can name many hosts.
    and one for all addresses. The local path uses the same cached answer, so it asks again only to
    wake a sleeping host.
 3. When the home is another home, Signal sends the request body unchanged over HTTPS to it, with
-   only the provider signature headers and four forward headers: `OpenBot-Signal-Forward-Time`,
+   only the provider signature headers and four forward headers: `Catnip-Signal-Forward-Time`,
    `-Address` (the sender address, for the rate limits), `-Home` (the `SIGNAL_ID` of the target, or
    `@entry`) and `-Signature`. The signature is an HMAC-SHA256 over the time, the method, the path,
    the address, the target home and the SHA-256 of the body, with a
    key derived from `REMOTE_SESSION_SECRET` (`openbot-signal-ingress-forward-key-v1`). The deadline is
    10 s. Signal relays the status, `Content-Type` and the body (at most 64 KiB) of the answer.
 4. The target refuses a bad signature, or a time more than 60 s from its clock, with 401 and
-   `OpenBot-Signal-Forward: refused`. It accepts a correct forward as if the request came from the
+   `Catnip-Signal-Forward: refused`. It accepts a correct forward as if the request came from the
    sender address, and never forwards it again. When no socket on the target holds the route and the
    target is not the home that the forward names (for example, the entry moved and the DNS cache of
    the sender is old), the target also refuses it, so the provider gets 503 and tries again.

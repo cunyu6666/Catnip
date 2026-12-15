@@ -59,7 +59,7 @@ export const messages = {
   "agent.screenAsk.cover": "إخفاء التفاصيل",
   "agent.screenAsk.shortcut": "انقر على المفاتيح لتعيين اختصار يعمل في أي تطبيق.",
   "agent.screenAsk.taken": "الاختصار {shortcut} غير متاح. جرّب اختصارًا آخر.",
-  "agent.screenAsk.permission": "اسمح لـ OpenBot بتسجيل الشاشة في إعدادات النظام. ثم أغلق OpenBot وافتحه من جديد.",
+  "agent.screenAsk.permission": "اسمح لـ Catnip بتسجيل الشاشة في إعدادات النظام. ثم أغلق Catnip وافتحه من جديد.",
   "agent.dock.label": "شريط الوكلاء",
   "agent.dock.chatWith": "الدردشة مع {name}",
   "agent.dock.add": "إضافة إلى الشريط",

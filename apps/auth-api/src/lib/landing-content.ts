@@ -1,7 +1,5 @@
 import type { ProviderLogoVariant } from "@openbot/brand";
 import type { AvatarHue } from "@openbot/contracts/ipc";
-import { RIVAL_MARK_SHAPES, type RivalMarkName } from "../components/compare/rival-mark-shapes";
-import { COMPARE_COLLECTION } from "./compare";
 
 export type LandingFeatureId = "team" | "providers" | "local" | "multiplayer" | "workflows" | "persist";
 
@@ -131,56 +129,4 @@ export const LANDING_PERSIST_SENDERS = {
   after: { from: CLAUDE_CODE, time: "10:06" },
 } satisfies Record<string, LandingPersistSender>;
 
-export interface LandingComparisonLink {
-  slug: string;
-  title: string;
-  label: string;
-  mark: RivalMarkName;
-}
-
-function isRivalMarkName(slug: string): slug is RivalMarkName {
-  return Object.hasOwn(RIVAL_MARK_SHAPES, slug);
-}
-
-const LANDING_COMPARISON_ORDER: readonly RivalMarkName[] = [
-  "grok-bot",
-  "hermes-agent",
-  "muse",
-  "openclaw",
-  "claude-cowork",
-  "chatgpt-dots",
-  "manus",
-  "devin",
-  "paperclip",
-  "viktor",
-  "instinct",
-];
-
-function landingRank(slug: RivalMarkName): number {
-  const rank = LANDING_COMPARISON_ORDER.indexOf(slug);
-  return rank === -1 ? LANDING_COMPARISON_ORDER.length : rank;
-}
-
-export const LANDING_COMPARISON_LINKS: readonly LandingComparisonLink[] = COMPARE_COLLECTION.articles
-  .flatMap((article) =>
-    isRivalMarkName(article.slug)
-      ? [
-          {
-            slug: article.slug,
-            title: article.title,
-            label: article.title.split(":")[0] ?? article.title,
-            mark: article.slug,
-          },
-        ]
-      : [],
-  )
-  .toSorted((left, right) => landingRank(left.mark) - landingRank(right.mark));
-
 export type LandingTeamsOfferId = "servers" | "environments" | "integrations" | "support";
-
-export const LANDING_TEAMS_OFFER_IDS: readonly LandingTeamsOfferId[] = [
-  "servers",
-  "environments",
-  "integrations",
-  "support",
-];

@@ -165,7 +165,7 @@ export const messages = {
   "sidebar.delete.pending": "Eliminazione in corso…",
   "sidebar.delete.title": "Vuoi eliminare {name}?",
   "sidebar.delete.agentDescription":
-    "Questo rimuove dall’app l’agente e la sua conversazione OpenBot. Coda, memorie, routine e workspace dell’agente vengono eliminati. La cronologia salvata a parte dal provider CLI collegato non viene eliminata.",
+    "Questo rimuove dall’app l’agente e la sua conversazione Catnip. Coda, memorie, routine e workspace dell’agente vengono eliminati. La cronologia salvata a parte dal provider CLI collegato non viene eliminata.",
   "sidebar.delete.channelDescription":
     "Questo ferma il canale. La sua cronologia resta in Canali eliminati solo per l’anteprima. Da lì puoi ripristinarlo. Gli agenti membri vengono mantenuti.",
   "sidebar.delete.sectionDescription":
@@ -179,13 +179,6 @@ export const messages = {
   "sidebar.announce.movedPinned": "Chat fissata spostata alla posizione {position} di {total}.",
   "sidebar.announce.personFallback": "persona",
   "sidebar.announce.chatFallback": "chat",
-  "sidebar.mobileApp.pocketTitle": "I tuoi agenti, in tasca",
-  "sidebar.mobileApp.iphone": "iPhone",
-  "sidebar.mobileApp.android": "Android",
-  "sidebar.mobileApp.dismiss": "Chiudi l’annuncio dell’app mobile",
-  "sidebar.chromeExtension.title": "I tuoi agenti, in Chrome",
-  "sidebar.chromeExtension.add": "Aggiungi a Chrome",
-  "sidebar.chromeExtension.dismiss": "Chiudi l’annuncio dell’estensione di Chrome",
   "sidebar.storage.lowTitle": "Spazio quasi esaurito",
   "sidebar.storage.fullTitle": "Spazio esaurito",
   "sidebar.storage.body": "{used} di {total} in uso su {server}.",
@@ -208,9 +201,4 @@ export const messages = {
   "sidebar.machine.alertTo": "L'avviso va a {name}",
   "sidebar.machine.details": "Vedi dettagli",
   "sidebar.machine.dismiss": "Nascondi fino al prossimo avviso",
-  "sidebar.community.title": "Accomodati.",
-  "sidebar.community.body": "C'è un posto per te nel futuro dell'IA. Unisciti alla community su Discord e X.",
-  "sidebar.community.joinDiscord": "Entra su Discord",
-  "sidebar.community.followX": "Segui OpenBot su X",
-  "sidebar.community.dismiss": "Chiudi l'invito alla community",
 } as const satisfies PartialTranslation<typeof source>;

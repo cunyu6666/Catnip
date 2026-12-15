@@ -65,7 +65,7 @@ export const messages = {
   "agent.screenAsk.shortcut": "Cliquez sur les touches pour définir un raccourci utilisable dans toutes les apps.",
   "agent.screenAsk.taken": "{shortcut} est indisponible. Essayez un autre raccourci.",
   "agent.screenAsk.permission":
-    "Dans Réglages Système, autorisez OpenBot à enregistrer l’écran. Quittez OpenBot, puis rouvrez-le.",
+    "Dans Réglages Système, autorisez Catnip à enregistrer l’écran. Quittez Catnip, puis rouvrez-le.",
   "agent.dock.label": "Dock des agents",
   "agent.dock.chatWith": "Discuter avec {name}",
   "agent.dock.add": "Ajouter au dock",

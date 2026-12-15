@@ -187,7 +187,7 @@ async function runMissingDownloadScenario(
 ): Promise<MissingDownloadResult> {
   const events: string[] = [];
   const directory = await mkdtemp(join(tmpdir(), "openbot-missing-update-"));
-  const downloadedFile = join(directory, `OpenBot-${RELEASE}-arm64-mac.zip`);
+  const downloadedFile = join(directory, `Catnip-${RELEASE}-arm64-mac.zip`);
   const updater = new ProbeUpdater(events, downloadedFile);
   const phases: string[] = [];
   const service = new UpdateService(updater, {

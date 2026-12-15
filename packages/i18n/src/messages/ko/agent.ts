@@ -62,7 +62,7 @@ export const messages = {
   "agent.screenAsk.shortcut": "키를 클릭하여 모든 앱에서 사용할 단축키를 설정하세요.",
   "agent.screenAsk.taken": "{shortcut}을(를) 사용할 수 없습니다. 다른 단축키를 사용해 보세요.",
   "agent.screenAsk.permission":
-    "시스템 설정에서 OpenBot의 화면 기록을 허용하세요. 그런 다음 OpenBot을 종료하고 다시 여세요.",
+    "시스템 설정에서 Catnip의 화면 기록을 허용하세요. 그런 다음 Catnip을 종료하고 다시 여세요.",
   "agent.dock.label": "에이전트 독",
   "agent.dock.chatWith": "{name}와 채팅",
   "agent.dock.add": "독에 추가",

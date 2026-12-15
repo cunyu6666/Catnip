@@ -7,7 +7,7 @@ import { createOpenBotLogger, toLogValue } from "@openbot/logging";
 import { Effect } from "effect";
 import { app, type BrowserWindow, dialog, shell } from "electron";
 import { runCauseEffect } from "../backend/effect-boundary";
-import { DOWNLOAD_URL, RELEASES_URL } from "./download-url";
+import { RELEASES_URL } from "./download-url";
 import { UPDATE_HANDOVER_FILE } from "./update-install-guard";
 import { readUpdatePreference, UPDATE_PREFERENCE_FILE } from "./update-preference-store";
 import {
@@ -23,7 +23,7 @@ import { listSiblingOpenBotInstances } from "./update-sibling-instances";
 const logger = createOpenBotLogger("update");
 const STALLED_INSTALL_DIALOG_MS = 10 * 60_000;
 const GUIDE_URL =
-  "https://github.com/nightly-labs/openbot/blob/main/docs/TROUBLESHOOTING.md#openbot-says-a-newer-version-saved-your-data";
+  "https://github.com/cunyu6666/Catnip/blob/main/docs/TROUBLESHOOTING.md#openbot-says-a-newer-version-saved-your-data";
 
 interface NewerDatabaseRecoveryOptions {
   window: BrowserWindow | null;
@@ -46,9 +46,7 @@ export async function recoverFromNewerDatabase(options: NewerDatabaseRecoveryOpt
     await Effect.runPromise(updater.stop());
   }
   if (loopVersion) {
-    logger.warn(
-      `An older OpenBot started over newer data, and OpenBot ${loopVersion} did not start. Not installing it.`,
-    );
+    logger.warn(`An older Catnip started over newer data, and Catnip ${loopVersion} did not start. Not installing it.`);
     await showLatestDidNotStart(options.translate, loopVersion);
   } else {
     await showUpdateRequired(options.translate);
@@ -118,7 +116,7 @@ async function installLatest(
   updater.start(false);
   const downloaded = nextPhase(updater, ["ready", "up-to-date", "unsupported", "error"]);
   const checked = await Effect.runPromise(updater.checkForUpdates());
-  logger.info(`An older OpenBot started over newer data. Update check: ${checked.phase}.`);
+  logger.info(`An older Catnip started over newer data. Update check: ${checked.phase}.`);
   if (checked.phase !== "available" && checked.phase !== "downloading" && checked.phase !== "ready") {
     downloaded.cancel();
     return;
@@ -182,7 +180,7 @@ async function showUpdateRequired(translate: AppTranslate): Promise<void> {
     defaultId: 0,
     cancelId: 2,
   });
-  if (response === 0) await shell.openExternal(DOWNLOAD_URL);
+  if (response === 0) await shell.openExternal(RELEASES_URL);
   if (response === 1) await shell.openExternal(GUIDE_URL);
 }
 

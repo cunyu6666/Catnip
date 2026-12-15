@@ -2,18 +2,14 @@ import { normalizeEmailAddress } from "@openbot/contracts/validation";
 import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
-import { CONTACT_EMAIL, CONTACT_LIMITS, CONTACT_ROUTE, CONTACT_TOPICS } from "../../lib/contact";
+import { CONTACT_LIMITS, CONTACT_ROUTE, CONTACT_TOPICS } from "../../lib/contact";
 import { EXTERNAL_LINK_REL, OPENBOT_LINKS } from "../../lib/landing-links";
 import { LandingFooter } from "../landing/LandingFooter";
 import { LandingIcon } from "../landing/LandingIcon";
 import { SiteHeader } from "../landing/SiteHeader";
 import type { ContactPageText } from "./contact-page-text";
 
-const CONTACT_CHANNELS = [
-  { id: "discord", label: "Discord", href: OPENBOT_LINKS.discord },
-  { id: "github", label: "GitHub", href: `${OPENBOT_LINKS.repository}/issues/new/choose` },
-  { id: "x", label: "X", href: OPENBOT_LINKS.x },
-] as const;
+const CONTACT_CHANNELS = [{ id: "github", label: "GitHub", href: OPENBOT_LINKS.repository }] as const;
 
 type ContactStatus = "idle" | "sending" | "sent" | "failed" | "limited";
 
@@ -173,9 +169,7 @@ function SubmitRow(props: { status: ContactStatus; text: ContactPageText }) {
         }
       >
         <p class="contact-privacy contact-failed" role="alert">
-          {failure().before}
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-          {failure().after}
+          {failure()}
         </p>
       </Show>
     </div>
@@ -239,11 +233,6 @@ export function ContactPage(props: { lang: string; text: ContactPageText }) {
                       />
                     )}
                   </For>
-                  <ContactChannel
-                    label={props.text.fields.email}
-                    detail={CONTACT_EMAIL}
-                    href={`mailto:${CONTACT_EMAIL}`}
-                  />
                 </ul>
               </header>
               <div class="contact-card">

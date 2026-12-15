@@ -57,7 +57,7 @@ export const messages = {
   "agent.screenAsk.cover": "ปิดบังรายละเอียด",
   "agent.screenAsk.shortcut": "คลิกปุ่มเพื่อกำหนดปุ่มลัดที่ใช้ได้ในทุกแอป",
   "agent.screenAsk.taken": "ใช้ {shortcut} ไม่ได้ ลองใช้ปุ่มลัดอื่น",
-  "agent.screenAsk.permission": "อนุญาตให้ OpenBot บันทึกหน้าจอในการตั้งค่าระบบ จากนั้นปิด OpenBot แล้วเปิดใหม่",
+  "agent.screenAsk.permission": "อนุญาตให้ Catnip บันทึกหน้าจอในการตั้งค่าระบบ จากนั้นปิด Catnip แล้วเปิดใหม่",
   "agent.dock.label": "แท่นเอเจนต์",
   "agent.dock.chatWith": "แชทกับ {name}",
   "agent.dock.add": "เพิ่มลงในแท่น",

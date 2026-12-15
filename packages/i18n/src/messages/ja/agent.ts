@@ -62,7 +62,7 @@ export const messages = {
   "agent.screenAsk.shortcut": "キーをクリックして、どのアプリでも使えるショートカットを設定します。",
   "agent.screenAsk.taken": "{shortcut} は使えません。別のショートカットを試してください。",
   "agent.screenAsk.permission":
-    "システム設定で OpenBot に画面収録を許可してください。その後、OpenBot を終了して再度開いてください。",
+    "システム設定で Catnip に画面収録を許可してください。その後、Catnip を終了して再度開いてください。",
   "agent.dock.label": "エージェントドック",
   "agent.dock.chatWith": "{name} とチャット",
   "agent.dock.add": "ドックに追加",

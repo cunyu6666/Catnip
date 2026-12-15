@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "Os eventos não estão disponíveis neste computador anfitrião.",
-  "error.backend.databaseIntegrity": "O banco de dados do OpenBot falhou na verificação de integridade.",
+  "error.backend.databaseIntegrity": "O banco de dados do Catnip falhou na verificação de integridade.",
   "error.backend.creditsHoldAdminOnly":
     "Somente um proprietário ou administrador deste servidor pode permitir que os agentes usem créditos.",
   "error.backend.creditsHoldShort": "Ainda não há créditos suficientes.",
@@ -22,8 +22,8 @@ export const messages = {
   "error.backend.browserViewLimit": "Há visualizações de navegador demais abertas neste computador anfitrião.",
   "error.backend.browserViewEnded": "A visualização ao vivo desta página foi encerrada.",
   "error.backend.browserViewFailed": "Houve uma falha na visualização ao vivo desta página.",
-  "error.backend.windowTemporarilyUnavailable": "A janela do OpenBot não pode ser acessada no momento.",
-  "error.backend.windowUnavailable": "A janela do OpenBot não pode ser acessada.",
+  "error.backend.windowTemporarilyUnavailable": "A janela do Catnip não pode ser acessada no momento.",
+  "error.backend.windowUnavailable": "A janela do Catnip não pode ser acessada.",
   "error.backend.sunshineApiHttp": "A API do Sunshine retornou HTTP {status}.",
   "error.backend.sunshinePortsUnavailable":
     "Não foi possível reservar uma família de portas livres do Sunshine para a Área de Trabalho Remota.",
@@ -41,7 +41,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "O Moonlight rejeitou o pareamento do Sunshine.",
   "error.backend.moonlightNoPin": "O Moonlight não devolveu um PIN de pareamento.",
   "error.backend.moonlightPairingIncomplete": "O pareamento com o Moonlight não foi finalizado.",
-  "error.backend.moonlightWebNotEmbedded": "O Moonlight Web não é uma versão incorporada do OpenBot.",
+  "error.backend.moonlightWebNotEmbedded": "O Moonlight Web não é uma versão incorporada do Catnip.",
   "error.backend.moonlightEmptyResponse": "O Moonlight devolveu uma resposta em branco.",
   "error.backend.remoteDesktopTimeout": "A solicitação da área de trabalho remota excedeu o tempo limite.",
   "error.backend.moonlightApiHttp": "A API do Moonlight retornou HTTP {status}.",
@@ -62,12 +62,12 @@ export const messages = {
   "error.backend.browserUserControlUnsupported":
     "Este computador anfitrião remoto não oferece suporte para assumir o controle de uma aba do navegador.",
   "error.backend.browserSignInUnsupported": "Este host remoto não pode receber um início de sessão deste computador.",
-  "error.backend.browserSignInOpenFailed": "O OpenBot não conseguiu abrir a janela de login.",
+  "error.backend.browserSignInOpenFailed": "O Catnip não conseguiu abrir a janela de login.",
   "error.backend.browserSignInLoadFailed":
-    "O OpenBot não conseguiu carregar a página na janela de login. Verifique a conexão com a internet e abra a janela de login novamente.",
-  "error.backend.browserSignInReadFailed": "O OpenBot não conseguiu ler o login da janela.",
+    "O Catnip não conseguiu carregar a página na janela de login. Verifique a conexão com a internet e abra a janela de login novamente.",
+  "error.backend.browserSignInReadFailed": "O Catnip não conseguiu ler o login da janela.",
   "error.backend.browserSignInSitePrompt":
-    "Este site pede o próprio nome de usuário e senha. O OpenBot não pode enviar esse tipo de login a partir deste computador.",
+    "Este site pede o próprio nome de usuário e senha. O Catnip não pode enviar esse tipo de login a partir deste computador.",
   "error.backend.browserStopUnsupported":
     "Este computador anfitrião remoto não consegue parar o carregamento de uma página.",
   "error.backend.browserLocationFailed": "Não foi possível definir a localização da página.",
@@ -84,23 +84,23 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "O Sunshine não ficou disponível. {reason}",
   "error.backend.channelLeadModelUnavailable": "O modelo do líder do canal não está acessível.",
   "error.backend.contextCompactionIneffective":
-    "A compactação não reduz este chat: após duas compactações, ele ainda usa {percent}% da janela de contexto do modelo, por isso o OpenBot para de compactá-lo. Ferramentas e instruções usam a maior parte da janela. Desative os servidores MCP ou o uso do computador de que este agente não precisa, ou escolha um modelo com uma janela maior. Depois, inicie um novo chat.",
+    "A compactação não reduz este chat: após duas compactações, ele ainda usa {percent}% da janela de contexto do modelo, por isso o Catnip para de compactá-lo. Ferramentas e instruções usam a maior parte da janela. Desative os servidores MCP ou o uso do computador de que este agente não precisa, ou escolha um modelo com uma janela maior. Depois, inicie um novo chat.",
   "error.backend.contextCompactionStopped":
-    'Duas compactações seguidas deste chat falharam, então o OpenBot para de compactá-lo automaticamente. Cada tentativa envia o chat inteiro ao modelo e consome o limite do seu plano. Selecione "Compactar agora" para tentar de novo ou inicie um novo chat.',
+    'Duas compactações seguidas deste chat falharam, então o Catnip para de compactá-lo automaticamente. Cada tentativa envia o chat inteiro ao modelo e consome o limite do seu plano. Selecione "Compactar agora" para tentar de novo ou inicie um novo chat.',
   "error.backend.contextCompactionRetrying":
-    "O provedor não conseguiu compactar este chat e está tentando de novo. As novas mensagens deste chat esperam até a compactação terminar. Se ela não terminar logo, o OpenBot a interrompe e envia suas mensagens.",
+    "O provedor não conseguiu compactar este chat e está tentando de novo. As novas mensagens deste chat esperam até a compactação terminar. Se ela não terminar logo, o Catnip a interrompe e envia suas mensagens.",
   "error.backend.contextCompactionFailed":
     "A compactação deste chat falhou. O chat não mudou. As mensagens em espera vão agora para o agente.",
   "error.backend.contextCompactionTimedOut":
-    "A compactação deste chat demorou demais, então o OpenBot a interrompeu. O chat não mudou. As mensagens em espera vão agora para o agente.",
+    "A compactação deste chat demorou demais, então o Catnip a interrompeu. O chat não mudou. As mensagens em espera vão agora para o agente.",
   "error.backend.providerModelAtCapacity":
     "O modelo está no limite da capacidade. O provedor vai tentar de novo em alguns minutos. Para continuar agora, pare o turno e escolha outro modelo.",
   "error.backend.providerRetrying":
     "O provedor falhou nesta solicitação {attempts} vezes e tenta novamente. Se o agente não continuar, pare o turno.",
   "error.backend.providerRetryingLargeContext":
-    "O provedor falhou nesta solicitação {attempts} vezes e tenta novamente. Este chat usa {percent}% da janela de contexto do modelo. Se o agente não continuar, pare o turno: o OpenBot compacta o chat antes da próxima mensagem.",
+    "O provedor falhou nesta solicitação {attempts} vezes e tenta novamente. Este chat usa {percent}% da janela de contexto do modelo. Se o agente não continuar, pare o turno: o Catnip compacta o chat antes da próxima mensagem.",
   "error.backend.sharedDataUnavailable": "Os dados compartilhados não estão acessíveis.",
-  "error.backend.shuttingDown": "O OpenBot está sendo encerrado.",
+  "error.backend.shuttingDown": "O Catnip está sendo encerrado.",
   "error.backend.channelUnconfirmedStart":
     "O canal tem um início de atribuição não confirmado. Verifique o resultado antes de excluí-lo.",
   "error.backend.channelNotFound": "Não encontramos o canal.",
@@ -186,7 +186,7 @@ export const messages = {
     "A execução parou com um erro, mas nenhum motivo foi informado. Abra a execução para ver o que o agente fez.",
   "error.backend.turnNotStarted": "O provedor não iniciou este turno.",
   "error.backend.turnStartUnconfirmed":
-    "{provider} não confirmou a tempo que iniciou esta mensagem. O OpenBot não a envia de novo, para que o trabalho não seja executado duas vezes. O OpenBot espera até 5 minutos para o agente começar.",
+    "{provider} não confirmou a tempo que iniciou esta mensagem. O Catnip não a envia de novo, para que o trabalho não seja executado duas vezes. O Catnip espera até 5 minutos para o agente começar.",
   "error.backend.turnStartAbandoned": "O agente não iniciou esta mensagem em 5 minutos. Envie a mensagem de novo.",
   "error.backend.routineResultConnectionOff":
     "Esta conexão de mensagens está desativada ou foi removida. Escolha outro lugar.",
@@ -226,7 +226,7 @@ export const messages = {
   "error.backend.fileGone": "O arquivo não existe ou já foi apagado.",
   "error.backend.managedAttachmentChanged": "O anexo gerenciado está ausente ou mudou: {name}",
   "error.backend.mailboxStateCorrupt":
-    "O estado da caixa de mensagens está corrompido ou é de uma versão mais nova do OpenBot; ele não será sobrescrito.",
+    "O estado da caixa de mensagens está corrompido ou é de uma versão mais nova do Catnip; ele não será sobrescrito.",
   "error.backend.recipientDeleting": "O destinatário está sendo excluído. Tente de novo quando a exclusão terminar.",
   "error.backend.recipientHidden": "Este agente está oculto. Restaure-o para enviar mensagens.",
   "error.backend.agentIdUnknown":
@@ -242,7 +242,7 @@ export const messages = {
   "error.backend.videoGenerationInterrupted": "A geração do vídeo foi interrompida.",
   "error.backend.grokVideoNoQuota": "Sua conta do Grok não pode criar vídeos. Gere o vídeo com créditos.",
   "error.backend.attachmentNotRegularFile": "Só é possível anexar arquivos comuns: {name}",
-  "error.backend.attachmentCopyFailed": "O OpenBot não pôde copiar {name}.",
+  "error.backend.attachmentCopyFailed": "O Catnip não pôde copiar {name}.",
   "error.backend.routineNameRequired": "O nome da rotina é obrigatório.",
   "error.backend.routineNameTooLong": "O nome da rotina passou do tamanho máximo.",
   "error.backend.routineInstructionRequired": "A instrução da rotina é obrigatória.",
@@ -266,7 +266,7 @@ export const messages = {
   "error.backend.routineRunStarting":
     "Esta execução da rotina ainda está começando. Tente de novo depois que o turno começar.",
   "error.backend.routineRunNoSession":
-    "O OpenBot não consegue interromper a execução ativa da rotina porque a sessão do provedor dela está indisponível.",
+    "O Catnip não consegue interromper a execução ativa da rotina porque a sessão do provedor dela está indisponível.",
   "error.backend.interruptSelf": "Um agente não pode se interromper.",
   "error.backend.interruptOtherWork":
     "Este agente trabalha em uma tarefa que sua mensagem não iniciou. Somente o usuário ou quem enviou essa tarefa pode pará-la.",
@@ -275,7 +275,7 @@ export const messages = {
   "error.backend.interruptStarting":
     "Este agente ainda está iniciando um turno. Tente de novo depois que o turno começar.",
   "error.backend.interruptNoSession":
-    "O OpenBot não consegue interromper este agente porque a sessão do provedor dele está indisponível.",
+    "O Catnip não consegue interromper este agente porque a sessão do provedor dele está indisponível.",
   "error.backend.memoryTextRequired": "O texto da memória é obrigatório.",
   "error.backend.memoryTextTooLong": "O texto da memória passou do tamanho máximo.",
   "error.backend.mcpServerGone": "Este servidor MCP já não existe.",
@@ -307,9 +307,9 @@ export const messages = {
   "error.backend.messagePinNotFound": "Esta mensagem não está no chat.",
   "error.backend.messagePinLimit": "Este chat tem 50 mensagens fixadas. Desafixe uma antes de fixar outra.",
   "error.backend.routineFlowHandoffFailed": "A rotina não conseguiu passar o trabalho para este agente.",
-  "error.backend.mcpServerLimit": "O OpenBot aceita até {limit} servidores MCP.",
+  "error.backend.mcpServerLimit": "O Catnip aceita até {limit} servidores MCP.",
   "error.backend.mcpServerNameTaken": "Um servidor MCP chamado {name} já existe.",
-  "error.backend.mcpServerInvalid": "O OpenBot não pode salvar esta configuração de servidor MCP.",
+  "error.backend.mcpServerInvalid": "O Catnip não pode salvar esta configuração de servidor MCP.",
   "error.backend.mcpHeaderNameInvalid":
     "Os nomes de cabeçalho não podem ter espaços nem símbolos como : ( ) /. Use um nome como Authorization e coloque a chave ou o token em Valor.",
   "error.backend.mcpServerNoAnswer": "O servidor ficou {seconds} segundos sem responder.",
@@ -319,20 +319,20 @@ export const messages = {
   "error.backend.mcpSignInAccountRefused":
     "O servidor recusou a conta com que você entrou. Verifique se essa conta pode usar o serviço. Para usar outra conta, saia e entre de novo.",
   "error.backend.mcpSignInClientRefused":
-    "O servidor de login não aceitou o OpenBot ao concluir o login. Entre de novo: o OpenBot se registra outra vez no servidor.",
+    "O servidor de login não aceitou o Catnip ao concluir o login. Entre de novo: o Catnip se registra outra vez no servidor.",
   "error.backend.googleSignInNeedsAccount":
-    "Primeiro, entre na sua conta OpenBot. O OpenBot precisa dela para concluir um login no Google.",
+    "Primeiro, entre na sua conta Catnip. O Catnip precisa dela para concluir um login no Google.",
   "error.backend.googleSignInUnavailable":
-    "O OpenBot não conseguiu concluir o login no Google. Tente de novo mais tarde.",
+    "O Catnip não conseguiu concluir o login no Google. Tente de novo mais tarde.",
   "error.backend.googleMcpDailyLimit":
-    "{service} atingiu o limite de hoje do OpenBot para esta conta Google. Volta a funcionar amanhã.",
+    "{service} atingiu o limite de hoje do Catnip para esta conta Google. Volta a funcionar amanhã.",
   "error.backend.googleMcpLimited": "O Google limitou o uso de {service} por enquanto. Tente de novo mais tarde.",
   "error.backend.googleAppsLimitReached":
     "{service} parou: este servidor usou o limite mensal de créditos para os apps do Google. Um proprietário ou administrador pode alterar o limite em Configurações do servidor > Apps do Google.",
   "error.backend.googleAppsNoCredits":
     "{service} parou: este servidor não tem créditos suficientes para mais chamadas aos apps do Google. Um proprietário ou administrador pode comprar créditos em Configurações do servidor > Apps do Google.",
   "error.backend.googleAppsCreditsUnavailable":
-    "O OpenBot não consegue obter créditos para as chamadas ao {service} agora. Tente de novo mais tarde.",
+    "O Catnip não consegue obter créditos para as chamadas ao {service} agora. Tente de novo mais tarde.",
   "error.backend.googleAppsMonthlyLimit":
     "Este servidor não tem mais chamadas pagas aos apps do Google este mês. Adicione créditos e tente de novo.",
   "error.backend.mcpSignInAppRefused":
@@ -343,11 +343,11 @@ export const messages = {
   "error.backend.mcpProviderLimit":
     "Este agente só pode usar um número limitado de servidores MCP. Para usar este servidor, desative um servidor MCP de que o agente não precisa.",
   "error.backend.mcpRegistrationRefused":
-    "O servidor de login ainda não aceita o OpenBot como app. A causa não é a sua conta. Use outra forma de conectar, como um servidor MCP local.",
+    "O servidor de login ainda não aceita o Catnip como app. A causa não é a sua conta. Use outra forma de conectar, como um servidor MCP local.",
   "error.backend.mcpRegistrationUnavailable":
-    "O servidor de login não consegue registrar o OpenBot como aplicativo. Sua conta não é a causa. Para conectar, salve este servidor na Loja, Apps, e depois adicione um app de login a ele.",
+    "O servidor de login não consegue registrar o Catnip como aplicativo. Sua conta não é a causa. Para conectar, salve este servidor na Loja, Apps, e depois adicione um app de login a ele.",
   "error.backend.mcpSignInAppNeeded":
-    "O servidor de login não consegue registrar o OpenBot como aplicativo. Sua conta não é a causa. Para conectar, abra este servidor na Loja, Apps, clique em Testar conexão e depois adicione um app de login.",
+    "O servidor de login não consegue registrar o Catnip como aplicativo. Sua conta não é a causa. Para conectar, abra este servidor na Loja, Apps, clique em Testar conexão e depois adicione um app de login.",
   "error.backend.mcpSignInAbandonedGeneric": "O login foi abandonado.",
   "error.backend.mcpSignInForgotten": "O login MCP foi esquecido enquanto estava em andamento.",
   "error.backend.mcpSignInAbandoned": "O login MCP foi abandonado.",
@@ -355,9 +355,9 @@ export const messages = {
   "error.backend.mcpSignInNotWebPage": "O endereço de login não é uma página da web.",
   "error.backend.mcpSignInRequired":
     "Este servidor pede que você se autentique. Escolha Entrar para continuar no navegador.",
-  "error.backend.mcpSignInOnHost": "Este servidor pede login. Entre nele pelo OpenBot no computador anfitrião.",
+  "error.backend.mcpSignInOnHost": "Este servidor pede login. Entre nele pelo Catnip no computador anfitrião.",
   "error.backend.mcpSignInNeedsHttps":
-    "Este servidor pede login, e o OpenBot só faz login por https. Altere a URL para {url}.",
+    "Este servidor pede login, e o Catnip só faz login por https. Altere a URL para {url}.",
   "error.backend.mcpSignInOtherAddress":
     "Este servidor só faz login em {url}. Altere a URL para este endereço e depois entre de novo.",
   "error.backend.mcpSignInCancelled": "O login foi cancelado.",
@@ -365,9 +365,9 @@ export const messages = {
   "error.backend.mcpSignInRefused": "A página de login recusou o acesso. Entre novamente.",
   "error.backend.mcpSignInResponseTimedOut": "A resposta do login não chegou a tempo.",
   "error.backend.mcpSignInMetadataUnreadable":
-    "O OpenBot não pôde ler as informações de login deste servidor. Verifique o endereço do servidor e tente de novo.",
+    "O Catnip não pôde ler as informações de login deste servidor. Verifique o endereço do servidor e tente de novo.",
   "error.backend.mcpSignInAnswerUnreadable":
-    "O servidor de login enviou uma resposta que o OpenBot não consegue ler. Se o serviço fornecer uma chave de API ou um token, adicione-o nas configurações deste servidor e teste a conexão novamente.",
+    "O servidor de login enviou uma resposta que o Catnip não consegue ler. Se o serviço fornecer uma chave de API ou um token, adicione-o nas configurações deste servidor e teste a conexão novamente.",
   "error.backend.mcpServerExited":
     "O servidor parou antes de responder. Execute o comando em um terminal para ver o erro.",
   "error.backend.mcpServerExitedWithOutput": "O servidor parou antes de responder. Ele escreveu: {detail}",
@@ -375,11 +375,11 @@ export const messages = {
     "O servidor não iniciou, porque o download falhou. Verifique a conexão com a internet e tente novamente.",
   "error.backend.mcpServerFailedToStart": "O servidor não iniciou: {reason}",
   "error.backend.mcpServerProgramMissing":
-    "O OpenBot não conseguiu iniciar o servidor MCP {name}, porque o programa dele não está instalado no computador que executa o OpenBot. Instale o app que fornece {name} nesse computador, ou desative {name} na Loja, Apps.",
+    "O Catnip não conseguiu iniciar o servidor MCP {name}, porque o programa dele não está instalado no computador que executa o Catnip. Instale o app que fornece {name} nesse computador, ou desative {name} na Loja, Apps.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} não pode usar o servidor MCP {name}, porque a ferramenta {tool} tem um formato de entrada que {provider} não suporta. Os agentes de {provider} funcionam sem {name}. Agentes com outros provedores ainda podem usá-lo.",
   "error.backend.mcpServerToolCheckPending":
-    "Os agentes de {provider} não usam o servidor MCP {name} neste chat, porque {name} não enviou a lista de ferramentas a tempo. Um chat posterior pode usar {name} quando o OpenBot tiver verificado as ferramentas.",
+    "Os agentes de {provider} não usam o servidor MCP {name} neste chat, porque {name} não enviou a lista de ferramentas a tempo. Um chat posterior pode usar {name} quando o Catnip tiver verificado as ferramentas.",
   "error.backend.mcpServerStartAbandoned":
     "{provider} parou de esperar antes de o servidor iniciar, por isso os agentes dele não recebem as ferramentas deste servidor.",
   "error.backend.mcpServerStoppedDuringCall": "O servidor MCP parou antes de responder a esta chamada.",
@@ -392,7 +392,7 @@ export const messages = {
   "error.backend.mcpServerFailedForProvider":
     "{provider} não conseguiu iniciar o servidor MCP {name}. Abra {name} na Loja, Apps, e escolha Testar conexão para ver a causa.",
   "error.backend.mcpServerFailedInProvider":
-    "{provider} não conseguiu iniciar o servidor MCP {name}. As ferramentas dele não estão disponíveis para o {provider}. O {provider} inicia o servidor por conta própria, então o teste de conexão no OpenBot pode funcionar. Inicie um novo chat para tentar de novo.",
+    "{provider} não conseguiu iniciar o servidor MCP {name}. As ferramentas dele não estão disponíveis para o {provider}. O {provider} inicia o servidor por conta própria, então o teste de conexão no Catnip pode funcionar. Inicie um novo chat para tentar de novo.",
   "error.backend.mcpServerTimedOutInProvider":
     "{provider} não conseguiu iniciar o servidor MCP {name}, porque o servidor não respondeu a tempo. Inicie um novo chat para tentar de novo.",
   "error.backend.mcpServerUnavailableInProvider":
@@ -402,24 +402,24 @@ export const messages = {
   "error.backend.githubToolsNotStarted":
     "{provider} não conseguiu obter as ferramentas do GitHub, porque o GitHub não respondeu. Abra o GitHub na Loja, Apps, e conecte-o de novo se ele pedir. Depois inicie um novo chat para tentar de novo.",
   "error.backend.computerUseNotStarted":
-    "{provider} não conseguiu iniciar o uso do computador, então os agentes não podem usar outros apps agora. Inicie um novo chat para tentar de novo. Se falhar de novo, reinicie o OpenBot e verifique a configuração em Configurações, Uso do computador.",
+    "{provider} não conseguiu iniciar o uso do computador, então os agentes não podem usar outros apps agora. Inicie um novo chat para tentar de novo. Se falhar de novo, reinicie o Catnip e verifique a configuração em Configurações, Uso do computador.",
   "error.backend.mcpAppReconnect":
     "{name} no ChatGPT pede que você entre de novo. Reconecte {name} no ChatGPT e peça de novo ao agente.",
   "error.backend.mcpAppAutoReview":
-    "Este app do ChatGPT não funciona quando o agente tem Perguntar antes ou Acesso completo. O app precisa da revisão automática de aprovações do Codex, que o OpenBot ainda não suporta. Você pode tentar Espaço de trabalho em Acesso, nas configurações do agente, e pedir de novo ao agente.",
+    "Este app do ChatGPT não funciona quando o agente tem Perguntar antes ou Acesso completo. O app precisa da revisão automática de aprovações do Codex, que o Catnip ainda não suporta. Você pode tentar Espaço de trabalho em Acesso, nas configurações do agente, e pedir de novo ao agente.",
   "error.backend.mcpServerSignInPage":
-    "O servidor MCP {name} pediu que você entre em uma página da web. O OpenBot não abre essa página para um servidor, então recusou o pedido. Abra {name} na Loja, Apps, entre e peça de novo ao agente.",
+    "O servidor MCP {name} pediu que você entre em uma página da web. O Catnip não abre essa página para um servidor, então recusou o pedido. Abra {name} na Loja, Apps, entre e peça de novo ao agente.",
   "error.backend.mcpServerRequestDeclined":
-    "O servidor MCP {name} pediu algo que o OpenBot não consegue mostrar, então o OpenBot recusou o pedido.",
+    "O servidor MCP {name} pediu algo que o Catnip não consegue mostrar, então o Catnip recusou o pedido.",
   "error.backend.mcpRequestDeclined":
-    "Um servidor MCP pediu algo que o OpenBot não consegue mostrar, então o OpenBot recusou o pedido.",
+    "Um servidor MCP pediu algo que o Catnip não consegue mostrar, então o Catnip recusou o pedido.",
   "error.backend.mcpOAuthProxyUnavailable":
-    "O OpenBot não conseguiu iniciar a conexão local de login para este servidor. Reinicie o OpenBot e tente novamente.",
+    "O Catnip não conseguiu iniciar a conexão local de login para este servidor. Reinicie o Catnip e tente novamente.",
   "error.backend.mcpOAuthSignInNeeded":
-    "O login neste servidor MCP terminou. O usuário precisa entrar novamente no OpenBot.",
-  "error.backend.mcpServerUnreachable": "O OpenBot não conseguiu acessar o servidor. Verifique a URL e sua rede.",
+    "O login neste servidor MCP terminou. O usuário precisa entrar novamente no Catnip.",
+  "error.backend.mcpServerUnreachable": "O Catnip não conseguiu acessar o servidor. Verifique a URL e sua rede.",
   "error.backend.mcpServerCertificateUntrusted":
-    "O OpenBot não confia no certificado de segurança deste servidor. Verifique se o computador que executa o OpenBot confia nele. Se você confiou nele depois de abrir o OpenBot, feche o OpenBot nesse computador e abra-o novamente.",
+    "O Catnip não confia no certificado de segurança deste servidor. Verifique se o computador que executa o Catnip confia nele. Se você confiou nele depois de abrir o Catnip, feche o Catnip nesse computador e abra-o novamente.",
   "error.backend.mcpLocalServerOff":
     "Nenhum servidor responde em {address} neste computador. Inicie o servidor ou ative-o no app que o executa e tente novamente.",
   "error.backend.mcpServerBlocked":
@@ -428,7 +428,7 @@ export const messages = {
     "Algo respondeu neste endereço, mas não como um servidor MCP por Streamable HTTP. Verifique a URL e atualize o app que executa o servidor.",
   "error.backend.mcpServerKeyNotAccepted": "O servidor não aceitou a chave de API. Confira a chave e tente de novo.",
   "error.backend.mcpRemoteBridge":
-    "{reason} Este comando executa a ponte mcp-remote. Escolha Streamable HTTP com a URL {url} e o OpenBot faz o login para você.",
+    "{reason} Este comando executa a ponte mcp-remote. Escolha Streamable HTTP com a URL {url} e o Catnip faz o login para você.",
   "error.backend.oauthNotHttps": "O endpoint OAuth {origin} não é https, então as credenciais não foram enviadas.",
   "error.backend.oauthTooManyRedirects": "O endpoint OAuth fez redirecionamentos demais.",
   "error.backend.oauthRedirectOrigin":
@@ -459,7 +459,7 @@ export const messages = {
     "A atualização automática precisa de um comando e de um intervalo de 10 segundos a 1 dia.",
   "error.backend.dashboardPageLimit": "O Painel pode ter apenas {limit} páginas.",
   "error.backend.dashboardPageGone": "A página não existe ou já foi removida.",
-  "error.backend.dashboardPagePublishUnavailable": "Entre no OpenBot para publicar uma página.",
+  "error.backend.dashboardPagePublishUnavailable": "Entre no Catnip para publicar uma página.",
   "error.backend.dashboardPageContent":
     "O título ou o texto da página está vazio ou é longo demais, ou suas fontes ou sua rotina não são válidas.",
   "error.backend.workflowFolderLimit": "Um servidor pode ter até {limit} pastas de fluxos de trabalho.",
@@ -495,14 +495,14 @@ export const messages = {
   "error.backend.promptAnswerMismatch": "Uma resposta do prompt não corresponde a uma pergunta ativa.",
   "error.backend.approvalInactive": "Esta aprovação deixou de estar ativa.",
   "error.backend.feedbackNeedsPhone":
-    "Só o app do OpenBot para celular pode enviar este relato, porque ele adiciona a versão e o registro de suporte do celular. Abra este chat no celular. Se você vir esta mensagem lá, atualize o app do celular.",
+    "Só o app do Catnip para celular pode enviar este relato, porque ele adiciona a versão e o registro de suporte do celular. Abra este chat no celular. Se você vir esta mensagem lá, atualize o app do celular.",
   "error.backend.takeoverInactive": "Esta assunção de controle do navegador não está mais ativa.",
   "error.backend.authSubmitting": "Já há um envio de autenticação em curso.",
-  "error.backend.apiKeyListFailed": "O OpenBot não conseguiu ler as chaves de API salvas.",
-  "error.backend.apiKeySaveFailed": "O OpenBot não conseguiu salvar a chave de API. Tente novamente.",
+  "error.backend.apiKeyListFailed": "O Catnip não conseguiu ler as chaves de API salvas.",
+  "error.backend.apiKeySaveFailed": "O Catnip não conseguiu salvar a chave de API. Tente novamente.",
   "error.backend.apiKeySaving": "A chave de API já está sendo salva.",
   "error.backend.apiKeyAnswerUnreadable":
-    "O OpenBot não conseguiu ler a chave de API. Digite uma chave de até 8.000 caracteres e escolha quem pode usá-la.",
+    "O Catnip não conseguiu ler a chave de API. Digite uma chave de até 8.000 caracteres e escolha quem pode usá-la.",
   "error.backend.authRequestInactive": "Esta solicitação de autenticação segura deixou de estar ativa.",
   "error.backend.secureAuthUnavailable": "Não há autenticação segura disponível.",
   "error.backend.browserUrlRequired": "É preciso informar uma URL do navegador.",
@@ -524,17 +524,17 @@ export const messages = {
   "error.backend.browserProxyUnreachable": "O proxy {name} não responde, por isso a página não abriu.",
   "error.backend.browserProxySignInRefused": "O proxy {name} recusou o início de sessão, por isso a página não abriu.",
   "error.backend.browserSystemProxyFailed":
-    "O proxy nas configurações do computador que executa o OpenBot não responde ou recusou a conexão, por isso a página não abriu. Verifique as configurações de proxy desse computador.",
+    "O proxy nas configurações do computador que executa o Catnip não responde ou recusou a conexão, por isso a página não abriu. Verifique as configurações de proxy desse computador.",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "O site ou o proxy nas configurações do computador que executa o OpenBot fechou a conexão sem resposta, por isso a página não abriu. Se nenhum site abrir, verifique as configurações de proxy desse computador.",
+    "O site ou o proxy nas configurações do computador que executa o Catnip fechou a conexão sem resposta, por isso a página não abriu. Se nenhum site abrir, verifique as configurações de proxy desse computador.",
   "error.backend.browserProfileProxyOrSiteClosed":
     "O site ou o proxy deste perfil do navegador fechou a conexão sem resposta, por isso a página não abriu. Se nenhum site abrir, verifique o proxy do perfil.",
   "error.backend.browserProxyComputerUnreachable":
     "O computador que este perfil usa não responde, por isso a página não abriu.",
   "error.backend.browserProxyMemberComputerOffline":
-    "O computador de {name} está offline, por isso a página não abriu. Abra o OpenBot nesse computador. Um proprietário ou administrador também pode mudar o proxy deste perfil do navegador para “Automático”.",
+    "O computador de {name} está offline, por isso a página não abriu. Abra o Catnip nesse computador. Um proprietário ou administrador também pode mudar o proxy deste perfil do navegador para “Automático”.",
   "error.backend.browserProxyComputerOffline":
-    "O computador que este perfil usa está offline, por isso a página não abriu. Abra o OpenBot nesse computador. Um proprietário ou administrador também pode mudar o proxy deste perfil do navegador para “Automático”.",
+    "O computador que este perfil usa está offline, por isso a página não abriu. Abra o Catnip nesse computador. Um proprietário ou administrador também pode mudar o proxy deste perfil do navegador para “Automático”.",
   "error.backend.browserProxyComputerSiteNotFound":
     "O computador que este perfil usa não encontra este site, por isso a página não abriu. Verifique o endereço. Se nenhum site abrir, verifique a ligação à internet desse computador.",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -571,13 +571,13 @@ export const messages = {
     "O servidor respondeu {status}. Verifique a URL. O link pode estar errado, expirado ou excluído.",
   "error.backend.mcpServerTemporaryFailure": "{host} está com um problema agora. Tente novamente em alguns minutos.",
   "error.backend.mcpServerBlocksNetwork":
-    "{host} bloqueia conexões da rede do computador que executa o OpenBot. Entrar novamente não resolve. Tente novamente mais tarde ou use outra rede.",
+    "{host} bloqueia conexões da rede do computador que executa o Catnip. Entrar novamente não resolve. Tente novamente mais tarde ou use outra rede.",
   "error.backend.mcpServerBearerKey":
     "Este servidor usa uma chave de API, não um login. Em Cabeçalhos, defina a chave como Authorization e o valor como Bearer, um espaço e sua chave de API.",
   "error.backend.mcpSignInAppUrl": "O app de login precisa de uma URL de servidor válida.",
   "error.backend.mcpSignInAppClientId": "Digite o ID do cliente do app de login.",
   "error.backend.mcpSignInAppIssuerChanged":
-    "O servidor de login deste servidor MCP mudou, então o OpenBot não enviou o app de login a ele. Se a mudança estiver correta, remova o app de login e adicione-o de novo.",
+    "O servidor de login deste servidor MCP mudou, então o Catnip não enviou o app de login a ele. Se a mudança estiver correta, remova o app de login e adicione-o de novo.",
   "error.backend.mcpSignInAppNoServer":
     "Salve este servidor MCP como servidor de URL antes de adicionar um app de login.",
   "error.backend.mcpSignInAppUnavailable": "Este computador não consegue guardar um app de login.",
@@ -613,17 +613,17 @@ export const messages = {
     "Este agente tem {count} tarefas abertas. Feche uma tarefa e depois inicie ou abra outra.",
   "error.backend.taskRemoteUnsupported": "As tarefas só estão disponíveis para agentes neste computador.",
   "error.backend.taskMessageFailed":
-    "O OpenBot não conseguiu enviar a mensagem para a tarefa. Tente novamente mais tarde.",
-  "error.backend.taskStartFailed": "O OpenBot não conseguiu iniciar a tarefa. Faça o trabalho neste turno.",
-  "error.backend.uiBlockActionRunning": "O OpenBot ainda está fazendo isso. Aguarde até terminar.",
+    "O Catnip não conseguiu enviar a mensagem para a tarefa. Tente novamente mais tarde.",
+  "error.backend.taskStartFailed": "O Catnip não conseguiu iniciar a tarefa. Faça o trabalho neste turno.",
+  "error.backend.uiBlockActionRunning": "O Catnip ainda está fazendo isso. Aguarde até terminar.",
   "error.backend.gmailDraftChanged":
-    "O rascunho mudou depois que o OpenBot o mostrou, então não foi enviado. Peça ao agente para mostrá-lo de novo.",
+    "O rascunho mudou depois que o Catnip o mostrou, então não foi enviado. Peça ao agente para mostrá-lo de novo.",
   "error.backend.gmailSendFailed": "O Gmail não enviou o rascunho: {reason}",
   "error.backend.memorySourceSignedOut":
     "O {name} não está conectado para este agente. Peça ao usuário para entrar de novo nas suas configurações.",
   "error.backend.webhookDomainInvalid": "Digite um nome de domínio, por exemplo hooks.example.com.",
   "error.backend.webhookDomainUnreachable":
-    "O OpenBot não conseguiu acessar https://{domain}. Verifique o registro DNS e o certificado TLS e tente novamente.",
+    "O Catnip não conseguiu acessar https://{domain}. Verifique o registro DNS e o certificado TLS e tente novamente.",
   "error.backend.webhookDomainNotForwarded":
     "{domain} não envia as solicitações de webhook sem alterações para hooks.openbot.run. Verifique o proxy e tente novamente.",
   "error.backend.dashboardPageChanged": "A página do painel mudou. Confira e tente novamente.",

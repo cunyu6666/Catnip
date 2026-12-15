@@ -17,10 +17,10 @@ export const messages = {
   "notification.channelMessage": "Новое сообщение.",
   "notification.usageLimit.title": "Лимит аккаунта {provider} исчерпан",
   "notification.usageLimit.body": {
-    one: "{count} агент ждёт. OpenBot повторит попытку позже.",
-    few: "{count} агента ждут. OpenBot повторит попытку позже.",
-    many: "{count} агентов ждут. OpenBot повторит попытку позже.",
-    other: "{count} агента ждут. OpenBot повторит попытку позже.",
+    one: "{count} агент ждёт. Catnip повторит попытку позже.",
+    few: "{count} агента ждут. Catnip повторит попытку позже.",
+    many: "{count} агентов ждут. Catnip повторит попытку позже.",
+    other: "{count} агента ждут. Catnip повторит попытку позже.",
   },
   "notification.usageLimit.bodyResets": {
     one: "{count} агент ждёт. Лимит обновится: {reset}.",
@@ -33,7 +33,7 @@ export const messages = {
   "notification.machineAlert.cpu": "{server}: CPU загружен на {percent}",
   "notification.machineAlert.body": "Превышен порог оповещения {level}. См. «Настройки сервера» → «Хранилище».",
   "notification.test": "Уведомления работают исправно.",
-  "notification.welcome": "Здесь OpenBot сообщит, когда вы понадобитесь агенту.",
+  "notification.welcome": "Здесь Catnip сообщит, когда вы понадобитесь агенту.",
   "notification.toast.region": "Уведомления",
   "notification.toast.close": "Скрыть уведомление",
 } as const satisfies PartialTranslation<typeof source>;

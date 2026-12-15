@@ -4,8 +4,8 @@ import Intents
 import os
 import UserNotifications
 
-/// Opens a notification that an OpenBot host sealed, before iOS shows it. The host sends the agent
-/// name and the text through the OpenBot relay and Apple, sealed with keys that only this phone and
+/// Opens a notification that an Catnip host sealed, before iOS shows it. The host sends the agent
+/// name and the text through the Catnip relay and Apple, sealed with keys that only this phone and
 /// the host know, so the relay and Apple see the app name only. The app writes the keys of each
 /// server into the App Group (`push-notification-keys.ts`).
 ///

@@ -176,6 +176,12 @@ export function reportsMissingClaudeSession(cause: unknown): boolean {
   return /\bNo conversation found with session ID\b/.test(cause instanceof Error ? cause.message : String(cause));
 }
 
+export class MissingCatuiSessionError extends Error {
+  constructor() {
+    super(sourceText("error.provider.acpSessionStale", { provider: "Catui" }));
+  }
+}
+
 export class MissingPiSessionError extends Error {
   constructor() {
     super(sourceText("error.provider.piSessionMissing"));

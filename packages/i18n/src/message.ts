@@ -68,6 +68,7 @@ export function createTranslate<Source extends MessageCatalog>(input: {
   translation?: PartialTranslation<Source> | undefined;
   locale: string;
   sourceLocale: string;
+  wireFormat?: boolean;
 }): Translate<Source> {
   return function translate<Key extends keyof Source & string>(key: Key, ...args: ParamsArgument<Source[Key]>): string {
     const params = args[0];
@@ -77,6 +78,13 @@ export function createTranslate<Source extends MessageCatalog>(input: {
     if (message === undefined) return key;
     const locale = translated === undefined ? input.sourceLocale : input.locale;
     const text = typeof message === "string" ? message : selectForm(message, countOf(values), locale);
-    return values ? interpolate(text, values) : text;
+    const display =
+      !input.wireFormat && text.includes("OpenBot") && (key.startsWith("error.") || key.startsWith("status."))
+        ? text
+            .replace(/(?<!Shared with |@)OpenBot(?! GitHub App)/gu, "Catnip")
+            .replaceAll("an Catnip", "a Catnip")
+            .replaceAll("openbot.run/download", "github.com/cunyu6666/Catnip/releases")
+        : text;
+    return values ? interpolate(display, values) : display;
   };
 }

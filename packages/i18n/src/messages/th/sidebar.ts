@@ -144,7 +144,7 @@ export const messages = {
   "sidebar.delete.pending": "กำลังลบ…",
   "sidebar.delete.title": "ลบ {name} ไหม",
   "sidebar.delete.agentDescription":
-    "การดำเนินการนี้จะนำเอเจนต์และบทสนทนา OpenBot ของเอเจนต์ออกจากแอป คิว ความจำ งานประจำ และเวิร์กสเปซของเอเจนต์จะถูกลบ ประวัติที่ผู้ให้บริการ CLI ที่เชื่อมต่อเก็บแยกไว้จะไม่ถูกลบ",
+    "การดำเนินการนี้จะนำเอเจนต์และบทสนทนา Catnip ของเอเจนต์ออกจากแอป คิว ความจำ งานประจำ และเวิร์กสเปซของเอเจนต์จะถูกลบ ประวัติที่ผู้ให้บริการ CLI ที่เชื่อมต่อเก็บแยกไว้จะไม่ถูกลบ",
   "sidebar.delete.channelDescription":
     "การดำเนินการนี้จะหยุดช่อง ประวัติของช่องจะอยู่ใน “ช่องที่ลบแล้ว” เพื่อดูตัวอย่างเท่านั้น คุณกู้คืนได้จากที่นั่น เอเจนต์สมาชิกจะยังคงอยู่",
   "sidebar.delete.sectionDescription": "แชทและโฟลเดอร์ในโฟลเดอร์นี้จะย้ายขึ้นหนึ่งระดับ ไม่มีเอเจนต์หรือช่องใดถูกลบ",
@@ -157,13 +157,6 @@ export const messages = {
   "sidebar.announce.movedPinned": "ย้ายแชทที่ปักหมุดไปที่ตำแหน่ง {position} จาก {total} แล้ว",
   "sidebar.announce.personFallback": "บุคคล",
   "sidebar.announce.chatFallback": "แชท",
-  "sidebar.mobileApp.pocketTitle": "เอเจนต์ของคุณ ในกระเป๋าของคุณ",
-  "sidebar.mobileApp.iphone": "iPhone",
-  "sidebar.mobileApp.android": "Android",
-  "sidebar.mobileApp.dismiss": "ปิดประกาศแอปมือถือ",
-  "sidebar.chromeExtension.title": "เอเจนต์ของคุณ ใน Chrome",
-  "sidebar.chromeExtension.add": "เพิ่มลงใน Chrome",
-  "sidebar.chromeExtension.dismiss": "ปิดประกาศส่วนขยาย Chrome",
   "sidebar.storage.lowTitle": "พื้นที่จัดเก็บใกล้เต็ม",
   "sidebar.storage.fullTitle": "พื้นที่จัดเก็บเต็ม",
   "sidebar.storage.body": "ใช้ไป {used} จาก {total} บน {server}",
@@ -184,9 +177,4 @@ export const messages = {
   "sidebar.machine.alertTo": "การแจ้งเตือนส่งถึง {name}",
   "sidebar.machine.details": "ดูรายละเอียด",
   "sidebar.machine.dismiss": "ซ่อนจนกว่าจะมีการแจ้งเตือนครั้งถัดไป",
-  "sidebar.community.title": "มานั่งด้วยกันสิ",
-  "sidebar.community.body": "อนาคตของ AI มีที่สำหรับคุณ เข้าร่วมชุมชนบน Discord และ X",
-  "sidebar.community.joinDiscord": "เข้าร่วม Discord",
-  "sidebar.community.followX": "ติดตาม OpenBot บน X",
-  "sidebar.community.dismiss": "ปิดคำเชิญเข้าร่วมชุมชน",
 } as const satisfies PartialTranslation<typeof source>;

@@ -23,8 +23,9 @@ const localAppData = process.env.LOCALAPPDATA;
 if (!localAppData) throw new Error("LOCALAPPDATA is not set.");
 
 const homeFolder = join(homedir(), "OpenBot");
-const defaultFolder = join(localAppData, "Programs", "OpenBot");
-const nestedFolder = join(defaultFolder, "OpenBot");
+const legacyDefaultFolder = join(localAppData, "Programs", "OpenBot");
+const legacyNestedFolder = join(legacyDefaultFolder, "OpenBot");
+const defaultFolder = join(localAppData, "Programs", "Catnip");
 const uninstallKey = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall";
 const runKey = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 const loginItemName = "app.openbot.desktop";
@@ -38,7 +39,11 @@ const workspaceFiles = [
   join("Shared", "report.txt"),
   join("Downloads", "picture.txt"),
 ];
-const appFiles = ["OpenBot.exe", "Uninstall OpenBot.exe", "resources", "locales", "ffmpeg.dll", "resources.pak"];
+const legacyExecutable = "OpenBot.exe";
+const legacyUninstaller = "Uninstall OpenBot.exe";
+const appFiles = ["Catnip.exe", "Uninstall Catnip.exe", "resources", "locales", "ffmpeg.dll", "resources.pak"];
+const legacyAppFiles = [legacyExecutable, legacyUninstaller, "resources", "locales", "ffmpeg.dll", "resources.pak"];
+const allAppFiles = [...new Set([...appFiles, ...legacyAppFiles])];
 
 interface Registration {
   displayName: string | null;
@@ -111,7 +116,7 @@ function registration(): Registration {
     $entry = $null
     if (Test-Path ${uninstallKey}) {
       $entry = Get-ChildItem ${uninstallKey} | Get-ItemProperty |
-        Where-Object { $_.DisplayName -like 'OpenBot*' } | Select-Object -First 1
+        Where-Object { $_.DisplayName -like 'OpenBot*' -or $_.DisplayName -like 'Catnip*' } | Select-Object -First 1
     }
     $location = $null
     if ($entry) { $location = (Get-ItemProperty -LiteralPath "HKCU:\\Software\\$($entry.PSChildName)" -ErrorAction SilentlyContinue).InstallLocation }
@@ -144,14 +149,15 @@ async function removeEverything(): Promise<void> {
   removeRegistration();
   powershell(`Remove-ItemProperty -LiteralPath '${runKey}' -Name '${loginItemName}' -ErrorAction SilentlyContinue
     exit 0`);
-  for (const folder of [homeFolder, defaultFolder]) await rm(folder, { recursive: true, force: true });
+  for (const folder of [homeFolder, legacyDefaultFolder, defaultFolder])
+    await rm(folder, { recursive: true, force: true });
 }
 
 function removeRegistration(): void {
   const keys = powershell(`
     if (Test-Path ${uninstallKey}) {
       Get-ChildItem ${uninstallKey} | Get-ItemProperty |
-        Where-Object { $_.DisplayName -like 'OpenBot*' } | ForEach-Object { $_.PSChildName }
+        Where-Object { $_.DisplayName -like 'OpenBot*' -or $_.DisplayName -like 'Catnip*' } | ForEach-Object { $_.PSChildName }
     }`);
   for (const key of keys.split(/\r?\n/u).filter(Boolean)) {
     powershell(`Remove-Item -LiteralPath "${uninstallKey}\\${key}" -Recurse -Force -ErrorAction SilentlyContinue
@@ -187,14 +193,14 @@ async function workspacesIntact(longPathFile: string | null): Promise<string[]> 
   return missing;
 }
 
-function presentAppFiles(folder: string): string[] {
-  return appFiles.filter((file) => existsSync(join(folder, file)));
+function presentAppFiles(folder: string, files: readonly string[] = appFiles): string[] {
+  return files.filter((file) => existsSync(join(folder, file)));
 }
 
 async function runEarlierUninstallerAsUpdate(): Promise<number> {
   const copyFolder = await mkdtemp(join(tmpdir(), "openbot-old-uninstaller-"));
   const copy = join(copyFolder, "old-uninstaller.exe");
-  await copyFile(join(homeFolder, "Uninstall OpenBot.exe"), copy);
+  await copyFile(join(homeFolder, legacyUninstaller), copy);
   try {
     return await runInstaller(copy, `/S /KEEP_APP_DATA /currentuser --updated _?=${homeFolder}`);
   } finally {
@@ -205,25 +211,28 @@ async function runEarlierUninstallerAsUpdate(): Promise<number> {
 async function installEarlierInHomeFolder(): Promise<void> {
   await removeEverything();
   check((await runInstaller(earlierInstaller, `/S /D=${homeFolder}`)) === 0, "The earlier installer failed.");
-  check(existsSync(join(homeFolder, "OpenBot.exe")), "The earlier installer did not install in the home folder.");
+  check(existsSync(join(homeFolder, legacyExecutable)), "The earlier installer did not install in the home folder.");
 }
 
 async function normalUpdate(): Promise<void> {
   await removeEverything();
   check((await runInstaller(earlierInstaller, "/S")) === 0, "The earlier installer failed.");
-  check(existsSync(join(defaultFolder, "OpenBot.exe")), "The earlier installer did not use the default folder.");
+  check(
+    existsSync(join(legacyDefaultFolder, legacyExecutable)),
+    "The earlier installer did not use the default folder.",
+  );
   await makeWorkspaces({ longPath: false });
   const exitCode = await runInstaller(newInstaller, "--updated /S");
   const result = {
     exitCode,
     registration: registration(),
-    appFilesInDefaultFolder: presentAppFiles(defaultFolder),
+    appFilesInDefaultFolder: presentAppFiles(legacyDefaultFolder),
     missingWorkspaceFiles: await workspacesIntact(null),
   };
   cases.normalUpdate = result;
   check(exitCode === 0, `The normal update exited with ${exitCode}.`);
-  check(result.registration.installLocation === defaultFolder, "The normal update moved the installation.");
-  check(result.appFilesInDefaultFolder.includes("OpenBot.exe"), "The normal update did not install OpenBot.exe.");
+  check(result.registration.installLocation === legacyDefaultFolder, "The normal update moved the installation.");
+  check(result.appFilesInDefaultFolder.includes("Catnip.exe"), "The normal update did not install Catnip.exe.");
   check(result.missingWorkspaceFiles.length === 0, "The normal update changed the workspaces.");
 }
 
@@ -236,7 +245,7 @@ async function earlierUninstallerStops(): Promise<void> {
     longPathLength: longPathFile?.length,
     temporaryFolder: tmpdir(),
     missingWorkspaceFiles: await workspacesIntact(longPathFile),
-    appFilesInHomeFolder: presentAppFiles(homeFolder),
+    appFilesInHomeFolder: presentAppFiles(homeFolder, allAppFiles),
   };
   cases.earlierUninstallerStops = result;
   check(exitCode === 2, `The earlier uninstaller exited with ${exitCode}, not 2.`);
@@ -256,57 +265,63 @@ async function earlierUninstallerDeletesWorkspaces(): Promise<void> {
 async function newInstallerMovesTheInstallation(visible = false): Promise<void> {
   await installEarlierInHomeFolder();
   const longPathFile = await makeWorkspaces({ longPath: true });
-  setLoginItem(join(homeFolder, "OpenBot.exe"));
+  setLoginItem(join(homeFolder, legacyExecutable));
   const exitCode = await runInstaller(newInstaller, visible ? "--updated" : "--updated /S");
   const result = {
     exitCode,
     registration: registration(),
     loginItem: loginItem(),
     appFilesInDefaultFolder: presentAppFiles(defaultFolder),
-    appFilesInHomeFolder: presentAppFiles(homeFolder),
+    appFilesInHomeFolder: presentAppFiles(homeFolder, allAppFiles),
     missingWorkspaceFiles: await workspacesIntact(longPathFile),
   };
   cases[visible ? "visibleUpdateMovesTheInstallation" : "newInstallerMovesTheInstallation"] = result;
   check(exitCode === 0, `The new installer exited with ${exitCode}.`);
   check(result.missingWorkspaceFiles.length === 0, `Workspace files are missing: ${result.missingWorkspaceFiles}`);
-  check(result.appFilesInDefaultFolder.includes("OpenBot.exe"), "The new installer did not use the default folder.");
+  check(result.appFilesInDefaultFolder.includes("Catnip.exe"), "The new installer did not use the default folder.");
   check(result.appFilesInHomeFolder.length === 0, `App files stay in the home folder: ${result.appFilesInHomeFolder}`);
   check(result.registration.installLocation === defaultFolder, "The registry does not name the default folder.");
   check(
     result.registration.uninstallString?.includes(defaultFolder) === true,
     "The uninstall entry does not name the default folder.",
   );
-  check(result.loginItem === `"${join(defaultFolder, "OpenBot.exe")}"`, "The login item does not name the new copy.");
+  check(result.loginItem === `"${join(defaultFolder, "Catnip.exe")}"`, "The login item does not name the new copy.");
 }
 
 async function newInstallerRemovesTheCopyAbove(): Promise<void> {
   await removeEverything();
   check((await runInstaller(earlierInstaller, "/S")) === 0, "The earlier installer failed.");
   removeRegistration();
-  check((await runInstaller(earlierInstaller, `/S /D=${nestedFolder}`)) === 0, "The earlier installer failed again.");
-  check(existsSync(join(defaultFolder, "OpenBot.exe")), "The earlier copy is not in the folder above.");
-  check(existsSync(join(nestedFolder, "OpenBot.exe")), "The earlier installer did not use the subfolder.");
-  await rm(join(defaultFolder, "ffmpeg.dll"));
-  const otherFile = join(defaultFolder, "notes.txt");
+  check(
+    (await runInstaller(earlierInstaller, `/S /D=${legacyNestedFolder}`)) === 0,
+    "The earlier installer failed again.",
+  );
+  check(existsSync(join(legacyDefaultFolder, legacyExecutable)), "The earlier copy is not in the folder above.");
+  check(existsSync(join(legacyNestedFolder, legacyExecutable)), "The earlier installer did not use the subfolder.");
+  await rm(join(legacyDefaultFolder, "ffmpeg.dll"));
+  const otherFile = join(legacyDefaultFolder, "notes.txt");
   await writeFile(otherFile, "not an app file\n");
-  setLoginItem(join(defaultFolder, "OpenBot.exe"));
+  setLoginItem(join(legacyDefaultFolder, legacyExecutable));
   const exitCode = await runInstaller(newInstaller, "--updated /S");
   const result = {
     exitCode,
     registration: registration(),
     loginItem: loginItem(),
-    appFilesInDefaultFolder: presentAppFiles(defaultFolder),
-    appFilesInNestedFolder: presentAppFiles(nestedFolder),
+    appFilesInDefaultFolder: presentAppFiles(legacyDefaultFolder, allAppFiles),
+    appFilesInNestedFolder: presentAppFiles(legacyNestedFolder),
     otherFileKept: existsSync(otherFile),
     missingWorkspaceFiles: [],
   };
   cases.newInstallerRemovesTheCopyAbove = result;
   check(exitCode === 0, `The new installer exited with ${exitCode}.`);
-  check(result.registration.installLocation === nestedFolder, "The registry does not name the subfolder.");
-  check(result.appFilesInNestedFolder.includes("OpenBot.exe"), "The new installer did not update the subfolder.");
+  check(result.registration.installLocation === legacyNestedFolder, "The registry does not name the subfolder.");
+  check(result.appFilesInNestedFolder.includes("Catnip.exe"), "The new installer did not update the subfolder.");
   check(result.appFilesInDefaultFolder.length === 0, `App files stay above: ${result.appFilesInDefaultFolder}`);
   check(result.otherFileKept, "The new installer deleted a file that is not an app file.");
-  check(result.loginItem === `"${join(nestedFolder, "OpenBot.exe")}"`, "The login item does not name the new copy.");
+  check(
+    result.loginItem === `"${join(legacyNestedFolder, "Catnip.exe")}"`,
+    "The login item does not name the new copy.",
+  );
 }
 
 async function visibleUpdate(): Promise<void> {
@@ -317,13 +332,13 @@ async function visibleUpdate(): Promise<void> {
   const result = {
     exitCode,
     registration: registration(),
-    appFilesInDefaultFolder: presentAppFiles(defaultFolder),
+    appFilesInDefaultFolder: presentAppFiles(legacyDefaultFolder),
     missingWorkspaceFiles: await workspacesIntact(null),
   };
   cases.visibleUpdate = result;
   check(exitCode === 0, `The visible update exited with ${exitCode}.`);
-  check(result.registration.installLocation === defaultFolder, "The visible update moved the installation.");
-  check(result.appFilesInDefaultFolder.includes("OpenBot.exe"), "The visible update did not install OpenBot.exe.");
+  check(result.registration.installLocation === legacyDefaultFolder, "The visible update moved the installation.");
+  check(result.appFilesInDefaultFolder.includes("Catnip.exe"), "The visible update did not install Catnip.exe.");
   check(result.missingWorkspaceFiles.length === 0, "The visible update changed the workspaces.");
 }
 

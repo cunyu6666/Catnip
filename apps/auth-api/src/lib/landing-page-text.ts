@@ -5,7 +5,6 @@ import { ADA, CLAUDE_CODE, type LandingFeatureId, type LandingTeamsOfferId, LINU
 import type { LandingQuestion } from "./landing-faq";
 import { OPENBOT_LINKS } from "./landing-links";
 import type { MobilePlatform } from "./mobile-apps";
-import { referralPageText } from "./referral-page-text";
 import { slot, slotted } from "./text-slots";
 
 export interface HeroProviderPart {
@@ -306,14 +305,13 @@ export function landingPageText(t: AppTranslate) {
       } satisfies Record<DownloadPlatform, string>,
       phone,
       chrome: {
-        description: t("sitePage.landing.download.chromeDescription"),
-        action: t("sitePage.landing.download.chromeAction"),
+        description: t("sitePage.site.github"),
+        action: t("sitePage.site.sourceCode"),
       },
       pages: t("sitePage.landing.download.pages"),
       apk: t("sitePage.landing.download.apk"),
       intelMac: t("sitePage.marketplace.downloadFor", { platform: "Intel Mac" }),
     },
-    referral: referralPageText(t),
   };
 }
 

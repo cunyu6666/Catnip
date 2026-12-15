@@ -32,7 +32,7 @@ const storyGeneralSettings: GeneralSettingsValue = {
   quitGuard: "working",
 };
 
-const storyAppInfo = { name: "OpenBot", version: "0.2.1", platform: "darwin", variant: "dev" } as const;
+const storyAppInfo = { name: "Catnip", version: "0.2.1", platform: "darwin", variant: "dev" } as const;
 const storyAccount: CentralAuthUser = {
   id: "user-1",
   email: "person@example.com",
@@ -250,7 +250,6 @@ function SettingsModalStory(props: {
               onSetRemoteNetworkRoute={(route) => mock.api.setRemoteNetworkRoute({ route })}
               onUpdateAction={runUpdateAction}
               billingApi={billingApi}
-              referralApi={mock.api.referral}
               hostedServersApi={props.hostedServers ? hostedServersApi : undefined}
               onAddHostedServer={props.hostedServers ? fn() : undefined}
               agentDock={props.agentDock ? storyAgentDock : undefined}
@@ -427,10 +426,6 @@ export const AgentDock: Story = {
 
 export const Billing: Story = {
   render: () => <SettingsModalStory initialOpen initialTab="billing" />,
-};
-
-export const InviteFriends: Story = {
-  render: () => <SettingsModalStory initialOpen initialTab="referral" />,
 };
 
 export const HostedServers: Story = {

@@ -7,11 +7,11 @@ export const messages = {
   "status.messaging.busy": "В очереди слишком много запросов. Повторите попытку позже.",
   "status.messaging.requestRefused":
     "Сообщение от {name} не дошло до агента: в очереди было слишком много запросов. Отправьте его снова, когда агент освободится.",
-  "status.messaging.failed": "OpenBot не смог выполнить этот запрос. Подробности есть на хосте OpenBot.",
+  "status.messaging.failed": "Catnip не смог выполнить этот запрос. Подробности есть на хосте Catnip.",
   "status.messaging.stalled":
-    "Агент долго не продвигался, поэтому OpenBot завершил этот запрос. Отправьте сообщение ещё раз.",
-  "status.messaging.noAnswer": "OpenBot закончил без письменного ответа.",
-  "status.messaging.noAgent": "Пока нет агента, который мог бы здесь ответить. Добавьте Оркестратора Slack в OpenBot.",
+    "Агент долго не продвигался, поэтому Catnip завершил этот запрос. Отправьте сообщение ещё раз.",
+  "status.messaging.noAnswer": "Catnip закончил без письменного ответа.",
+  "status.messaging.noAgent": "Пока нет агента, который мог бы здесь ответить. Добавьте Оркестратора Slack в Catnip.",
   "status.messaging.delegated": "Над этим работает один из агентов. Ответ придёт сюда.",
   "status.messaging.delegatedBehindOtherWork":
     "Один из агентов возьмётся за это, когда закончит текущую работу. Ответ придёт сюда.",
@@ -20,7 +20,7 @@ export const messages = {
     "Агент {agent} возьмётся за это, когда закончит текущую работу. Ответ придёт сюда.",
   "status.messaging.stopped": "Работа остановлена.",
   "status.messaging.stop": "Стоп",
-  "status.messaging.approvalTitle": "OpenBot просит подтверждения, чтобы продолжить.",
+  "status.messaging.approvalTitle": "Catnip просит подтверждения, чтобы продолжить.",
   "status.messaging.approvalTitleTeammate": "Агент {agent} просит подтверждения, чтобы продолжить.",
   "status.messaging.approvalCommand": "Запустить команду",
   "status.messaging.approvalFileChange": "Править файлы",
@@ -29,40 +29,40 @@ export const messages = {
   "status.messaging.deny": "Запретить",
   "status.messaging.approvedBy": "Разрешил(а): {user}.",
   "status.messaging.deniedBy": "Отклонил(а): {user}.",
-  "status.messaging.answeredOnHost": "Ответ дан на хосте OpenBot.",
+  "status.messaging.answeredOnHost": "Ответ дан на хосте Catnip.",
   "status.messaging.requestInactive": "Этот запрос уже неактуален.",
-  "status.messaging.onlyRequester": "Это может сделать только {user}. Ответить может и хост OpenBot.",
-  "status.messaging.hostOnly": "Ответить на этот запрос может только хост OpenBot.",
+  "status.messaging.onlyRequester": "Это может сделать только {user}. Ответить может и хост Catnip.",
+  "status.messaging.hostOnly": "Ответить на этот запрос может только хост Catnip.",
   "status.messaging.filesSkipped": "Часть файлов не отправлена: {names}.",
   "status.messaging.orchestratorName": "Slack-оркестратор",
   "status.messaging.orchestratorTitle": "Отвечает в Slack и спрашивает команду",
   "status.messaging.discordNoAgent":
-    "Пока нет агента, который мог бы здесь ответить. Добавьте оркестратор Discord в OpenBot.",
+    "Пока нет агента, который мог бы здесь ответить. Добавьте оркестратор Discord в Catnip.",
   "status.messaging.discordOrchestratorName": "Discord-оркестратор",
   "status.messaging.discordOrchestratorTitle": "Отвечает в Discord и спрашивает команду",
   "status.messaging.integrationsSection": "Интеграции",
-  "status.messaging.signInReceived": "OpenBot получил подтверждение установки Slack. Эту вкладку можно закрыть.",
-  "status.messaging.signInUnknown": "OpenBot не начинал эту установку Slack. Начните её снова в OpenBot.",
+  "status.messaging.signInReceived": "Catnip получил подтверждение установки Slack. Эту вкладку можно закрыть.",
+  "status.messaging.signInUnknown": "Catnip не начинал эту установку Slack. Начните её снова в Catnip.",
   "status.messaging.telegramNoAgent":
-    "Пока нет агента, который мог бы здесь ответить. В OpenBot откройте Маркетплейс > Приложения > Telegram и нажмите «Добавить агента».",
+    "Пока нет агента, который мог бы здесь ответить. В Catnip откройте Маркетплейс > Приложения > Telegram и нажмите «Добавить агента».",
   "status.messaging.telegramLinked":
-    "OpenBot подключён к этому чату. Упомяните {bot} или ответьте на сообщение OpenBot, чтобы обратиться к агентам.",
+    "Catnip подключён к этому чату. Упомяните {bot} или ответьте на сообщение Catnip, чтобы обратиться к агентам.",
   "status.messaging.telegramNotLinked":
-    "OpenBot не подключён к этому чату. Чтобы подключить его, откройте приложение OpenBot, перейдите в Каталог → Приложения → Telegram и выберите «Добавить в группу» или «Открыть личный чат».",
+    "Catnip не подключён к этому чату. Чтобы подключить его, откройте приложение Catnip, перейдите в Каталог → Приложения → Telegram и выберите «Добавить в группу» или «Открыть личный чат».",
   "status.messaging.telegramLinkTaken":
-    "К этому чату подключён другой аккаунт OpenBot. Чтобы подключить его к вашему OpenBot, сначала отключите его в другом аккаунте: Каталог → Приложения → Telegram → «Отключить».",
+    "К этому чату подключён другой аккаунт Catnip. Чтобы подключить его к вашему Catnip, сначала отключите его в другом аккаунте: Каталог → Приложения → Telegram → «Отключить».",
   "status.messaging.telegramLinkLimit":
-    "На этом сервере OpenBot уже максимальное число чатов Telegram. Чтобы подключить этот чат, отключите другой чат в OpenBot: Каталог → Приложения → Telegram.",
+    "На этом сервере Catnip уже максимальное число чатов Telegram. Чтобы подключить этот чат, отключите другой чат в Catnip: Каталог → Приложения → Telegram.",
   "status.messaging.telegramLinkExpired":
-    "Срок действия этой ссылки истёк, или она уже использована. В OpenBot перейдите в Каталог → Приложения → Telegram и снова выберите «Открыть личный чат» или «Добавить в группу».",
+    "Срок действия этой ссылки истёк, или она уже использована. В Catnip перейдите в Каталог → Приложения → Telegram и снова выберите «Открыть личный чат» или «Добавить в группу».",
   "status.messaging.telegramLinkFailed":
-    "OpenBot не удалось подключить этот чат. Подождите несколько минут. Затем в OpenBot перейдите в Каталог → Приложения → Telegram и снова выберите «Добавить в группу» или «Открыть личный чат».",
+    "Catnip не удалось подключить этот чат. Подождите несколько минут. Затем в Catnip перейдите в Каталог → Приложения → Telegram и снова выберите «Добавить в группу» или «Открыть личный чат».",
   "status.messaging.telegramLinkRefusedGroup":
-    "OpenBot не удалось подключить эту группу. Возможные причины: срок действия ссылки истёк, на сервере OpenBot уже максимальное число чатов, или к этой группе подключён другой аккаунт OpenBot. В OpenBot перейдите в Каталог → Приложения → Telegram и снова выберите «Добавить в группу».",
+    "Catnip не удалось подключить эту группу. Возможные причины: срок действия ссылки истёк, на сервере Catnip уже максимальное число чатов, или к этой группе подключён другой аккаунт Catnip. В Catnip перейдите в Каталог → Приложения → Telegram и снова выберите «Добавить в группу».",
   "status.messaging.telegramOrchestratorName": "Оркестратор Telegram",
   "status.messaging.telegramOrchestratorTitle": "Отвечает в Telegram и обращается к команде",
   "status.messaging.whatsappNoAgent":
-    "Пока нет агента, который мог бы здесь ответить. Добавьте Оркестратора WhatsApp в OpenBot.",
+    "Пока нет агента, который мог бы здесь ответить. Добавьте Оркестратора WhatsApp в Catnip.",
   "status.messaging.whatsappApprovalMenu": "Ответьте 1, чтобы одобрить, или 2, чтобы отклонить.",
   "status.messaging.whatsappStopMenu": "Ответьте «stop», чтобы остановить.",
   "status.messaging.whatsappPairingCode":
@@ -70,13 +70,13 @@ export const messages = {
   "status.messaging.whatsappPairingApproved": "Теперь вы можете отправлять запросы на этот номер.",
   "status.messaging.whatsappOwnChat": "Сообщение себе",
   "status.messaging.whatsappWelcomeOwn":
-    "👋 *OpenBot подключён*\n\nПишите сюда, чтобы обратиться к своим агентам. WhatsApp Orchestrator отвечает сам или передаёт работу нужному агенту.\n\nОтправьте *stop*, чтобы остановить запрос.",
+    "👋 *Catnip подключён*\n\nПишите сюда, чтобы обратиться к своим агентам. WhatsApp Orchestrator отвечает сам или передаёт работу нужному агенту.\n\nОтправьте *stop*, чтобы остановить запрос.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *OpenBot подключён*\n\nЛюди, которым вы разрешите в OpenBot, теперь могут писать на этот номер. Новый человек получит код: одобрите его в OpenBot в разделе «Запросы».\n\nОтправьте *stop*, чтобы остановить запрос.",
+    "👋 *Catnip подключён*\n\nЛюди, которым вы разрешите в Catnip, теперь могут писать на этот номер. Новый человек получит код: одобрите его в Catnip в разделе «Запросы».\n\nОтправьте *stop*, чтобы остановить запрос.",
   "status.messaging.whatsappOtherOpenBot":
-    "К этому номеру WhatsApp привязан ещё один OpenBot, поэтому вы можете получать два ответа. Чтобы это исправить, откройте «Связанные устройства» в WhatsApp на телефоне и выйдите из OpenBot, которым вы не пользуетесь.",
+    "К этому номеру WhatsApp привязан ещё один Catnip, поэтому вы можете получать два ответа. Чтобы это исправить, откройте «Связанные устройства» в WhatsApp на телефоне и выйдите из Catnip, которым вы не пользуетесь.",
   "status.messaging.whatsappPaused":
-    "OpenBot перестал отвечать здесь на 10 минут: за короткое время пришло слишком много сообщений. Если к этому номеру привязан ещё один OpenBot, откройте «Связанные устройства» в WhatsApp на телефоне и выйдите из OpenBot, которым вы не пользуетесь.",
+    "Catnip перестал отвечать здесь на 10 минут: за короткое время пришло слишком много сообщений. Если к этому номеру привязан ещё один Catnip, откройте «Связанные устройства» в WhatsApp на телефоне и выйдите из Catnip, которым вы не пользуетесь.",
   "status.messaging.whatsappNotDelivered": "WhatsApp не принял этот ответ, поэтому человек его не получил.",
   "status.messaging.whatsappPartlyDelivered":
     "WhatsApp принял этот ответ не полностью, поэтому человек получил только его часть.",

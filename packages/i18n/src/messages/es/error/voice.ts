@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/error/voice";
 export const messages = {
   "error.voice.downloadFailed": "No se pudo descargar el modelo de voz. Inténtalo de nuevo.",
   "error.voice.downloadUnreachable":
-    "OpenBot no pudo conectarse a huggingface.co para descargar el modelo de voz. Comprueba la conexión a internet y la configuración del proxy, y vuelve a intentarlo.",
+    "Catnip no pudo conectarse a huggingface.co para descargar el modelo de voz. Comprueba la conexión a internet y la configuración del proxy, y vuelve a intentarlo.",
   "error.voice.downloadDiskSpace":
     "No hay suficiente espacio libre en disco para el modelo de voz. Libera espacio y vuelve a intentarlo.",
   "error.voice.downloadDamaged": "La descarga del modelo de voz está dañada. Inténtalo de nuevo.",
@@ -16,8 +16,8 @@ export const messages = {
   "error.voice.modelUnavailable": "El modelo de voz no está disponible.",
   "error.voice.transcriptionTimedOut": "Se agotó el tiempo de la transcripción de voz.",
   "error.voice.prepareRequired":
-    "La transcripción de voz local no está disponible. Ejecuta `bun run voice:prepare` y reinicia OpenBot.",
-  "error.voice.transcriptionFailed": "OpenBot no pudo transcribir esta grabación.",
+    "La transcripción de voz local no está disponible. Ejecuta `bun run voice:prepare` y reinicia Catnip.",
+  "error.voice.transcriptionFailed": "Catnip no pudo transcribir esta grabación.",
   "error.voice.videoModelMissing":
     "No hay ningún modelo de reconocimiento de voz para grabaciones configurado en Ajustes → Voz.",
   "error.voice.videoModelMissingServer":
@@ -34,9 +34,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "La voz local no está disponible en esta plataforma.",
   "error.voice.speech.modelRequired": "Descarga el modelo de voz en Ajustes → Voz.",
   "error.voice.speech.timedOut": "Se agotó el tiempo al leer la respuesta en voz alta.",
-  "error.voice.speech.failed": "OpenBot no pudo leer la respuesta en voz alta.",
+  "error.voice.speech.failed": "Catnip no pudo leer la respuesta en voz alta.",
   "error.voice.speech.providerRefused": "{provider} se negó a crear el audio: {reason}",
-  "error.voice.recordingNotKept": "OpenBot no pudo guardar la grabación de voz.",
+  "error.voice.recordingNotKept": "Catnip no pudo guardar la grabación de voz.",
   "error.voice.live.timedOut": "La voz en directo de Codex no se inició a tiempo. Inténtalo de nuevo.",
   "error.voice.live.failed": "La voz en directo se detuvo: {reason}",
   "error.voice.live.disconnected": "La voz en directo se desconectó.",
@@ -45,7 +45,7 @@ export const messages = {
   "error.voice.live.startFailed":
     "La voz en directo no pudo iniciarse. Inténtalo de nuevo más tarde o desactiva la voz en directo en Ajustes para hablar por voz. Motivo: {reason}",
   "error.voice.live.hostFailed":
-    "El servidor no pudo iniciar la voz en directo. Si usa una versión antigua de OpenBot, pide a su propietario que actualice OpenBot en ese ordenador y vuelve a intentarlo. O desactiva la voz en directo en Ajustes para hablar por voz.",
+    "El servidor no pudo iniciar la voz en directo. Si usa una versión antigua de Catnip, pide a su propietario que actualice Catnip en ese ordenador y vuelve a intentarlo. O desactiva la voz en directo en Ajustes para hablar por voz.",
   "error.voice.live.signIn": "Inicia sesión en Codex con tu cuenta de ChatGPT para usar la voz en directo.",
   "error.voice.live.chooseAccount":
     "Esta cuenta de ChatGPT no puede usar la voz en directo. En Ajustes → Voz, elige una cuenta cuyo plan incluya voz.",
@@ -61,7 +61,7 @@ export const messages = {
     "Google no aceptó la clave de API de Gemini de este servidor. Su propietario o un administrador la cambia en Ajustes del servidor → Predeterminados de agentes.",
   "error.voice.geminiLive.unavailable": "Esta clave de API de Gemini no puede usar Gemini 4 Live.",
   "error.voice.geminiLive.failed": "La voz en directo de Gemini no pudo iniciarse: {reason}",
-  "error.voice.geminiLive.badAnswer": "Google envió una respuesta que OpenBot no puede leer. Inténtalo de nuevo.",
+  "error.voice.geminiLive.badAnswer": "Google envió una respuesta que Catnip no puede leer. Inténtalo de nuevo.",
   "error.voice.geminiLive.connectionLost":
     "La voz en directo de Gemini perdió la conexión. Activa el micrófono para iniciarla de nuevo.",
   "error.voice.server.modelUnsupported":

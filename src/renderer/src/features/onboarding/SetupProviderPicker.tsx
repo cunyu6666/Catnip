@@ -77,7 +77,7 @@ export interface SetupProviderChoice {
   customModel: () => AgentModelId | null;
 }
 
-const INCLUDED_DESCRIPTION = "Included with OpenBot";
+const INCLUDED_DESCRIPTION = "Included with Catnip";
 
 const SETUP_PROVIDERS: Array<{ id: AgentProviderId; name: string; description: string | null }> =
   AGENT_PROVIDER_DESCRIPTORS.filter((descriptor) => descriptor.id !== "acp").map((descriptor) => ({
@@ -109,16 +109,6 @@ function planDescription(provider: (typeof SETUP_PROVIDERS)[number]) {
 
 function providerReady(option: ProviderPickerOption): boolean {
   return option.state === "available" || freeModelsReady(option);
-}
-
-export function savedCustomModel(
-  provider: AgentProviderId | null,
-  model: AgentModelId | null,
-  customProviders: readonly CustomProviderSummary[] | undefined,
-): AgentModelId | null {
-  if (!isCustomProviderHarness(provider) || !model) return null;
-  const endpoint = customProviderOfModel(model, customProviders ?? []);
-  return endpoint && harnessOf(endpoint) === provider ? model : null;
 }
 
 function harnessOf(endpoint: CustomProviderSummary): CustomProviderHarness {

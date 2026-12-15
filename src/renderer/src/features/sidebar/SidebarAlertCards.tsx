@@ -31,7 +31,6 @@ export function createSidebarAlertCards(
   return {
     storageCard,
     machineCard,
-    shown: () => footerCard() !== null,
     machine: () => {
       const shown = footerCard();
       return shown?.kind === "machine" ? shown.card : null;

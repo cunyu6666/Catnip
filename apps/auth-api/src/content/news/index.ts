@@ -4,7 +4,6 @@ import { EveryAgentGetsAWorkspace } from "./every-agent-gets-a-workspace";
 import { IntroducingOpenBot } from "./introducing-openbot";
 import { NearIntentsPayments } from "./near-intents-payments";
 import { OneAgentManyProviders } from "./one-agent-many-providers";
-import { OpenBotReferralProgram } from "./openbot-referral-program";
 import { RoutinesGiveAnAgentASchedule } from "./routines-give-an-agent-a-schedule";
 import { RunTheTeamServerYourself } from "./run-the-team-server-yourself";
 import { WhatGetsRedactedBeforeItLeaves } from "./what-gets-redacted-before-it-leaves";
@@ -20,5 +19,4 @@ export const NEWS_ARTICLE_BODIES: Readonly<Record<string, ArticleBody>> = {
   "every-agent-gets-a-workspace": EveryAgentGetsAWorkspace,
   "run-the-team-server-yourself": RunTheTeamServerYourself,
   "what-gets-redacted-before-it-leaves": WhatGetsRedactedBeforeItLeaves,
-  "openbot-referral-program": OpenBotReferralProgram,
 };

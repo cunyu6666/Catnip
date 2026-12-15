@@ -24,4 +24,4 @@ export const MOBILE_LATEST_VERSIONS: MobileLatestVersions = {
   android: "1.4.15",
 };
 
-export const ANDROID_APK_FIRST_VERSION: string | null = "1.4.11";
+export const ANDROID_APK_FIRST_VERSION: string | null = null;

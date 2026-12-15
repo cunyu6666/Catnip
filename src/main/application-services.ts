@@ -101,6 +101,7 @@ import { AgentThreadStore } from "../backend/agent-threads/agent-thread-store";
 import { type BrowserAgentChat, BrowserHost } from "../backend/browser-host";
 import { BrowserProfileStore } from "../backend/browser-profiles/browser-profile-store";
 import { BrowserProxyStore } from "../backend/browser-profiles/browser-proxy-store";
+import { setCatuiConnection, testCatuiConnection } from "../backend/catui-connection";
 import { agentLaunchPath } from "../backend/cli";
 import { createConversationSearch } from "../backend/conversation-search";
 import { type CrmHandle, createCrm } from "../backend/crm/crm";
@@ -221,6 +222,8 @@ import {
   cacheExpiryCompactionControl,
   createCacheExpiryCompactionPreferenceStore,
 } from "./cache-expiry-compaction-preference-store";
+import { configureCatuiProcess } from "./catui-process";
+import { CatuiSettingsStore } from "./catui-settings-store";
 import {
   authApiRateLimit,
   type CentralAuthManager,
@@ -293,7 +296,7 @@ import {
   readDevelopmentHostEmail,
   startDevelopmentRemoteRole,
 } from "./development-remote-bootstrap";
-import { DOWNLOAD_URL } from "./download-url";
+import { RELEASES_URL } from "./download-url";
 import { performDynamicIslandCriticalAction } from "./dynamic-island-actions";
 import { DynamicIslandFailed, DynamicIslandWindowController, toDynamicIslandFailed } from "./dynamic-island-window";
 import type { EmailError, EmailService } from "./email/email-operations";
@@ -893,6 +896,7 @@ export interface ApplicationServices {
   googleAppsUsage: GoogleAppsUsageControl;
   creditAsks: CreditAsksControl;
   contextCompactionSizes: ContextCompactionSizesControl;
+  catuiSettings: CatuiSettingsStore;
   providerEnvironment: ProviderEnvironmentControl;
   modelVisibility: ModelVisibility;
   remoteSessionReuse: RemoteSessionReusePreferenceStore;
@@ -997,7 +1001,7 @@ interface MessagingServicesContext {
 function resolveSessionProxy(url: string): Effect.Effect<string> {
   return Effect.tryPromise(() => session.defaultSession.resolveProxy(url)).pipe(
     Effect.tapError(() =>
-      Effect.sync(() => logger.warn("OpenBot could not read the proxy settings. It connects directly.")),
+      Effect.sync(() => logger.warn("Catnip could not read the proxy settings. It connects directly.")),
     ),
     Effect.orElseSucceed(() => "DIRECT"),
   );
@@ -1021,7 +1025,7 @@ async function createMessagingServices({
   );
   const messagingCredentialLoadError = await Effect.runPromise(messagingCredentials.load());
   if (messagingCredentialLoadError)
-    logger.warn(`OpenBot could not read all of the messaging token file (${messagingCredentialLoadError.name}).`);
+    logger.warn(`Catnip could not read all of the messaging token file (${messagingCredentialLoadError.name}).`);
   const signalIngress = new SignalIngress({
     hostId: readHostId,
     signedIn: () => {
@@ -2077,7 +2081,7 @@ export async function createApplicationServices({
     teardown.push(TEARDOWN_ORDER.processLauncher, "the process launcher", () => processLauncher.dispose());
   }
   const providerRuntimes = new ProviderRuntimeManager({
-    isProviderOn: (provider) => !providerUse.off().includes(provider),
+    isProviderOn: (provider) => provider === "catui",
     root: providerRuntimesRoot,
     downloadRoot: providerDownloads,
     hermesInstaller,
@@ -2111,6 +2115,22 @@ export async function createApplicationServices({
     ),
   );
   const secretCipher = safeStorageCipher("error.app.secretStorageUnavailable");
+  const catuiSettings = new CatuiSettingsStore(
+    join(app.getPath("userData"), "catui-connection-v1.bin"),
+    secretCipher,
+    setCatuiConnection,
+    testCatuiConnection,
+  );
+  await Effect.runPromise(
+    catuiSettings.load().pipe(
+      Effect.catch(() =>
+        Effect.sync(() => {
+          setCatuiConnection(null);
+          logger.warn(sourceText("error.provider.catuiStorage"));
+        }),
+      ),
+    ),
+  );
   const customProviders = new CustomProviderStore({
     path: join(app.getPath("userData"), CUSTOM_PROVIDERS_FILE),
     cipher: secretCipher,
@@ -2149,7 +2169,7 @@ export async function createApplicationServices({
   performance.mark("openbot:services.provider-detection");
   const credentialLoadError = await Effect.runPromise(providerCredentials.load());
   if (credentialLoadError) {
-    logger.warn(`OpenBot could not read the provider key file (${credentialLoadError.name}). It was left unchanged.`);
+    logger.warn(`Catnip could not read the provider key file (${credentialLoadError.name}). It was left unchanged.`);
   }
   const providerEnvironmentSetting = providerEnvironmentControl(providerEnvironment, providerCredentials, (provider) =>
     service.providerSpawnSettingsChanged(provider).pipe(
@@ -2165,7 +2185,7 @@ export async function createApplicationServices({
   const mcpOAuthStore = new McpOAuthStore(join(app.getPath("userData"), MCP_OAUTH_FILE), secretCipher);
   const mcpOAuthLoadError = await Effect.runPromise(mcpOAuthStore.load());
   if (mcpOAuthLoadError) {
-    logger.warn(`OpenBot could not read the MCP sign-in file (${mcpOAuthLoadError.name}). It was left unchanged.`);
+    logger.warn(`Catnip could not read the MCP sign-in file (${mcpOAuthLoadError.name}). It was left unchanged.`);
   }
   const mcpOAuthProxySettings = new McpOAuthProxySettingsFile(
     join(app.getPath("userData"), MCP_OAUTH_PROXY_FILE),
@@ -2174,7 +2194,7 @@ export async function createApplicationServices({
   const mcpOAuthProxyLoadError = await Effect.runPromise(mcpOAuthProxySettings.load());
   if (mcpOAuthProxyLoadError) {
     logger.warn(
-      `OpenBot could not read the MCP sign-in proxy file (${mcpOAuthProxyLoadError.name}). A new port is used.`,
+      `Catnip could not read the MCP sign-in proxy file (${mcpOAuthProxyLoadError.name}). A new port is used.`,
     );
   }
   let mcpOAuthAuthority: McpOAuth | null = null;
@@ -2210,7 +2230,7 @@ export async function createApplicationServices({
     },
   }).catch((error: unknown) => {
     logger.warn(
-      "OpenBot could not listen for MCP sign-ins on this machine, so the openbot:// link is used instead. Servers that refuse it cannot be signed in to:",
+      "Catnip could not listen for MCP sign-ins on this machine, so the openbot:// link is used instead. Servers that refuse it cannot be signed in to:",
       toLogValue(error),
     );
     return null;
@@ -2616,6 +2636,7 @@ export async function createApplicationServices({
     cipher: secretCipher,
   });
   await runCauseEffect(geminiLiveKeys.load());
+  configureCatuiProcess();
   const service: AgentService = new AgentService({
     store,
     mailbox,
@@ -2712,7 +2733,6 @@ export async function createApplicationServices({
     computerUseForegroundInput,
     computerUseMissingPermissions: () => cuaDriver.missingPermissions(),
     requestTimeoutMs: 30_000,
-    offProviders: providerUse.off(),
     providerAccounts,
     saveProviderUse: (provider, on) =>
       providerUse.set(provider, on).pipe(
@@ -2730,7 +2750,7 @@ export async function createApplicationServices({
               ),
             )
         : Effect.void,
-    preferredProvider: setupState.preferredProvider ?? "codex",
+    preferredProvider: "catui",
     bundledExecutables: providerRuntimes.bundledExecutables(),
     prepareAgentWorkspace: (agent) =>
       Effect.gen(function* () {
@@ -2748,7 +2768,6 @@ export async function createApplicationServices({
     libraryFolders: libraryFoldersService.forAgents(),
     dashboard: dashboardService.forAgents(),
     dashboardPages: dashboardPagesService.forAgents(),
-    preferredModel: setupState.preferredModel,
     developmentDefaults: appVariant === "dev",
     credentials: {
       apiKey: (provider) => providerCredentials.get(provider),
@@ -2786,7 +2805,7 @@ export async function createApplicationServices({
       { prefix: "", name: PASSWORD_MANAGER_BRANDS.onepassword, vault: onePasswordConnector },
       { prefix: "bitwarden:", name: PASSWORD_MANAGER_BRANDS.bitwarden, vault: bitwardenConnector },
       ...passwordManagers.routes(),
-      { prefix: "openbot:", name: "the OpenBot Vault", vault: vault.logins },
+      { prefix: "openbot:", name: "the Catnip Vault", vault: vault.logins },
     ]),
     vaultItems: vault.items,
     linkWallet: linkAccount,
@@ -3187,7 +3206,7 @@ export async function createApplicationServices({
     const mail = yield* email.readArrival(arrival).pipe(
       Effect.catch((failure) =>
         Effect.sync(() => {
-          logger.warn("OpenBot could not read a new email for the workflows.", { code: failure.code });
+          logger.warn("Catnip could not read a new email for the workflows.", { code: failure.code });
           return null;
         }),
       ),
@@ -4201,6 +4220,7 @@ export async function createApplicationServices({
       creditAsks,
       claudeCompactWindow: claudeCompactWindowSetting,
       contextCompactionSizes: contextCompactionSizesSetting,
+      catuiSettings,
       providerEnvironment: providerEnvironmentSetting,
       providerDetection: { detection: providerDetection, settings: providerDetectionSettings },
       modelVisibility,
@@ -5126,7 +5146,7 @@ export async function createApplicationServices({
     (hostedInstaller || (supportsInstalledUpdates(process.platform) && updateMetadataAvailable)) &&
     isValidSemver(currentVersion);
   if (app.isPackaged && updateMetadataAvailable && !isValidSemver(currentVersion)) {
-    logger.warn(`OpenBot updates are disabled because the application version is not valid SemVer: ${currentVersion}`);
+    logger.warn(`Catnip updates are disabled because the application version is not valid SemVer: ${currentVersion}`);
   }
   let updateAdapter: UpdateAdapter = createDisabledUpdateAdapter();
   let updaterEnabled = updatesEnabled;
@@ -5174,7 +5194,7 @@ export async function createApplicationServices({
                   if (siblings.length === 0) return;
                   const list = siblings.map(({ pid, uid }) => `pid ${pid} (uid ${uid})`).join(", ");
                   logger.warn(
-                    `OpenBot update install refused: other OpenBot processes run from this application: ${list}`,
+                    `Catnip update install refused: other Catnip processes run from this application: ${list}`,
                   );
                 }),
               ),
@@ -5199,7 +5219,7 @@ export async function createApplicationServices({
           installRecordPath,
           notInstalledUpdate,
           openDownloadPage: () =>
-            externalLinks.open(DOWNLOAD_URL).pipe(Effect.mapError((cause) => new UpdateOperationFailure({ cause }))),
+            externalLinks.open(RELEASES_URL).pipe(Effect.mapError((cause) => new UpdateOperationFailure({ cause }))),
         }
       : {}),
     appImagePath,
@@ -5409,7 +5429,7 @@ export async function createApplicationServices({
     const setupPagePort = serverModeEnvironment?.setupPagePort ?? null;
     let setupPage: ServerSetupPage | null = null;
     if (setupPagePort !== null && installationMode !== "container") {
-      logger.warn("OPENBOT_SETUP_PAGE_PORT works only in the OpenBot container. The setup page did not start.");
+      logger.warn("OPENBOT_SETUP_PAGE_PORT works only in the Catnip container. The setup page did not start.");
     } else if (setupPagePort !== null) {
       const page = new ServerSetupPage({
         port: setupPagePort,
@@ -5524,6 +5544,7 @@ export async function createApplicationServices({
     googleAppsUsage: googleAppsAllowance,
     creditAsks,
     contextCompactionSizes: contextCompactionSizesSetting,
+    catuiSettings,
     providerEnvironment: providerEnvironmentSetting,
     modelVisibility,
     remoteSessionReuse,

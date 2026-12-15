@@ -164,7 +164,7 @@ export const messages = {
   "sidebar.delete.pending": "מוחק…",
   "sidebar.delete.title": "למחוק את {name}?",
   "sidebar.delete.agentDescription":
-    "הפעולה מסירה מהאפליקציה את הסוכן ואת שיחת OpenBot שלו. התור, הזיכרונות, השגרות וסביבת העבודה שלו נמחקים. היסטוריה שנשמרת בנפרד אצל ספק ה-CLI המחובר אינה נמחקת.",
+    "הפעולה מסירה מהאפליקציה את הסוכן ואת שיחת Catnip שלו. התור, הזיכרונות, השגרות וסביבת העבודה שלו נמחקים. היסטוריה שנשמרת בנפרד אצל ספק ה-CLI המחובר אינה נמחקת.",
   "sidebar.delete.channelDescription":
     "הפעולה עוצרת את הערוץ. ההיסטוריה שלו נשארת בערוצים שנמחקו לצפייה בלבד. אפשר לשחזר אותו משם. הסוכנים החברים בו נשמרים.",
   "sidebar.delete.sectionDescription": "הצ'אטים והתיקיות שבתיקייה הזו עולים רמה אחת. אף סוכן או ערוץ לא נמחקים.",
@@ -177,13 +177,6 @@ export const messages = {
   "sidebar.announce.movedPinned": "הצ'אט המוצמד הועבר למיקום {position} מתוך {total}.",
   "sidebar.announce.personFallback": "אדם",
   "sidebar.announce.chatFallback": "צ'אט",
-  "sidebar.mobileApp.pocketTitle": "הסוכנים שלך, בכיס",
-  "sidebar.mobileApp.iphone": "iPhone",
-  "sidebar.mobileApp.android": "Android",
-  "sidebar.mobileApp.dismiss": "סגירת ההודעה על אפליקציית הנייד",
-  "sidebar.chromeExtension.title": "הסוכנים שלך, ב-Chrome",
-  "sidebar.chromeExtension.add": "הוספה ל-Chrome",
-  "sidebar.chromeExtension.dismiss": "סגירת ההודעה על התוסף ל-Chrome",
   "sidebar.storage.lowTitle": "האחסון כמעט מלא",
   "sidebar.storage.fullTitle": "האחסון מלא",
   "sidebar.storage.body": "{used} מתוך {total} בשימוש ב-{server}.",
@@ -204,9 +197,4 @@ export const messages = {
   "sidebar.machine.alertTo": "ההתראה נשלחת אל {name}",
   "sidebar.machine.details": "הצגת פרטים",
   "sidebar.machine.dismiss": "הסתרה עד ההתראה הבאה",
-  "sidebar.community.title": "מתיישבים לידנו.",
-  "sidebar.community.body": "יש לך מקום בעתיד של הבינה המלאכותית. מצטרפים לקהילה ב-Discord וב-X.",
-  "sidebar.community.joinDiscord": "הצטרפות ל-Discord",
-  "sidebar.community.followX": "מעקב אחרי OpenBot ב-X",
-  "sidebar.community.dismiss": "סגירת ההזמנה לקהילה",
 } as const satisfies PartialTranslation<typeof source>;

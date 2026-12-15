@@ -201,7 +201,6 @@ export const INSTINCT_COMPARISON: Comparison = {
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
     { label: "Instinct", url: "https://instinct.com/" },
     { label: "Instinct terms of service", url: "https://instinct.com/terms" },
     { label: "Instinct privacy policy", url: "https://instinct.com/privacy-policy" },
@@ -210,8 +209,8 @@ export const INSTINCT_COMPARISON: Comparison = {
       label: "TechCrunch: Instinct's AI assistant raises privacy and security concerns",
       url: "https://techcrunch.com/2026/08/24/instincts-powerful-ai-assistant-is-raising-privacy-and-security-concerns/",
     },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "Catnip privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Catnip source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

@@ -84,6 +84,7 @@ import {
   type BusyMessageModePreference,
   browserProxyAddressText,
   type CacheExpiryCompactionSetting,
+  type CatuiSettings,
   type CentralAuthState,
   CHANNEL_FOLDER_LIMIT,
   type ChannelFolderChange,
@@ -489,7 +490,7 @@ function mockWorkspaceDirectory(path: string): WorkspaceDirectory {
   return {
     name: folder.split("/").at(-1) ?? folder,
     path: folder,
-    root: "/Users/demo/OpenBot/Agents/research",
+    root: "/Users/demo/Catnip/Agents/research",
     parentPath: folder === "." ? null : folder.split("/").slice(0, -1).join("/") || ".",
     entries: [
       { name: "sources", path: child("sources"), kind: "directory", size: 0, modifiedAt },
@@ -544,7 +545,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     {
       id: "48210:1",
       pid: 48210,
-      command: "node /mock/OpenBot/Agents/research/site/node_modules/.bin/vite --port 5173",
+      command: "node /mock/Catnip/Agents/research/site/node_modules/.bin/vite --port 5173",
       startedAt: Date.now() - 2 * 60 * 60_000,
       ports: [5173],
       agentId: "research",
@@ -593,6 +594,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
       tokens: provider === "claude" ? DEFAULT_CLAUDE_COMPACT_WINDOW.tokens : DEFAULT_CONTEXT_COMPACTION_SIZE,
     })),
   };
+  const catuiSettings = new Map<string, CatuiSettings>();
   const providerVariables = new Map<
     ProviderEnvironmentProvider,
     { name: string; value: string; sensitive: boolean }[]
@@ -930,7 +932,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     const agent = requireMockAgent(agentId);
     return {
       workspace: agent.workspacePath,
-      shared: "/mock/OpenBot/Shared",
+      shared: "/mock/Catnip/Shared",
       folders: (agent.additionalFolders ?? []).map((path) => ({ path, found: !path.endsWith("(missing)") })),
       excluded: agent.excludedFolders ?? [],
     };
@@ -1361,7 +1363,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
       computerUse: input.computerUse ?? true,
       ...(input.allowAutomation ? { allowAutomation: true } : {}),
       threadId: input.threadId ?? `thread-${id}`,
-      workspacePath: input.workspacePath ?? `/mock/OpenBot/Agents/${id}`,
+      workspacePath: input.workspacePath ?? `/mock/Catnip/Agents/${id}`,
       preview: input.preview ?? "No messages yet",
       updatedAt: input.updatedAt ?? null,
       avatarSeed: input.avatarSeed ?? id,
@@ -1645,7 +1647,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     terminal: {
       open: async ({ agentId }) => ({
         agentId,
-        cwd: "~/OpenBot/Agents/preview",
+        cwd: "~/Catnip/Agents/preview",
         data: "$ ",
         seq: terminalSeq,
         running: true,
@@ -1903,7 +1905,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
         limit: 3,
         used: hostedSites.filter((site) => site.status === "active").length,
       }),
-      chooseDirectory: async () => "/mock/OpenBot/Sites/launch-notes",
+      chooseDirectory: async () => "/mock/Catnip/Sites/launch-notes",
       publish: async (input) => {
         const hostname = `${input.title.toLowerCase().replaceAll(/[^a-z0-9]+/gu, "-")}.openbot.site`;
         const site: HostedSiteSummary = {
@@ -4060,6 +4062,19 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
           ),
         };
         return clone(contextCompactionSizes);
+      },
+      catuiSettings: async (command, serverId) => {
+        const empty = { baseUrl: "", model: "", hasApiKey: false, revision: 0 };
+        const current = catuiSettings.get(serverId) ?? empty;
+        if (command.kind === "read") return current;
+        if (command.revision !== current.revision) throw new Error(sourceText("error.provider.catuiConflict"));
+        if (command.kind === "test") return current;
+        const next =
+          command.kind === "clear"
+            ? { ...empty, revision: current.revision + 1 }
+            : { baseUrl: command.baseUrl, model: command.model, hasApiKey: true, revision: current.revision + 1 };
+        catuiSettings.set(serverId, next);
+        return next;
       },
       getProviderEnvironment: async (provider): Promise<ProviderEnvironment> => ({
         provider,

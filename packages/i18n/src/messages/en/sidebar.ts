@@ -143,7 +143,7 @@ export const messages = defineMessages("sidebar", {
   "sidebar.delete.pending": "Deleting…",
   "sidebar.delete.title": "Delete {name}?",
   "sidebar.delete.agentDescription":
-    "This removes the agent and its OpenBot conversation from the app. Its queue, memories, routines, and workspace are deleted. History stored separately by the connected CLI provider is not deleted.",
+    "This removes the agent and its Catnip conversation from the app. Its queue, memories, routines, and workspace are deleted. History stored separately by the connected CLI provider is not deleted.",
   "sidebar.delete.channelDescription":
     "This stops the channel. Its history stays in Deleted channels for preview only. You can restore it from there. Member agents are kept.",
   "sidebar.delete.sectionDescription":
@@ -157,13 +157,6 @@ export const messages = defineMessages("sidebar", {
   "sidebar.announce.movedPinned": "Moved pinned chat to position {position} of {total}.",
   "sidebar.announce.personFallback": "person",
   "sidebar.announce.chatFallback": "chat",
-  "sidebar.mobileApp.pocketTitle": "Your agents, in your pocket",
-  "sidebar.mobileApp.iphone": "iPhone",
-  "sidebar.mobileApp.android": "Android",
-  "sidebar.mobileApp.dismiss": "Dismiss the mobile app announcement",
-  "sidebar.chromeExtension.title": "Your agents, in Chrome",
-  "sidebar.chromeExtension.add": "Add to Chrome",
-  "sidebar.chromeExtension.dismiss": "Dismiss the Chrome extension announcement",
   "sidebar.storage.lowTitle": "Storage almost full",
   "sidebar.storage.fullTitle": "Storage full",
   "sidebar.storage.body": "{used} of {total} used on {server}.",
@@ -184,9 +177,4 @@ export const messages = defineMessages("sidebar", {
   "sidebar.machine.alertTo": "The alert goes to {name}",
   "sidebar.machine.details": "View details",
   "sidebar.machine.dismiss": "Hide until the next alert",
-  "sidebar.community.title": "Pull up a chair.",
-  "sidebar.community.body": "There’s a place for you in the AI future. Join the community on Discord and X.",
-  "sidebar.community.joinDiscord": "Join the Discord",
-  "sidebar.community.followX": "Follow OpenBot on X",
-  "sidebar.community.dismiss": "Dismiss the community invitation",
 });

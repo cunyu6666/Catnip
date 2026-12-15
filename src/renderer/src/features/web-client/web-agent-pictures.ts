@@ -6,7 +6,7 @@ import { currentText } from "@openbot/ui/text";
 const HOST_PICTURE_SCHEME = "openbot-avatar:";
 const PICTURE_CACHE = "openbot-agent-pictures-v1";
 const PICTURE_PATH = "/openbot-agent-pictures/";
-const SOURCE_HEADER = "X-OpenBot-Picture-Source";
+const SOURCE_HEADER = "X-Catnip-Picture-Source";
 
 let signOuts = 0;
 const serverDeletes = new Map<string, number>();

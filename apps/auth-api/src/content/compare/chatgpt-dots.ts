@@ -211,7 +211,6 @@ export const CHATGPT_DOTS_COMPARISON: Comparison = {
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
     { label: "Introducing dots", url: "https://openai.com/index/introducing-dots/" },
     {
       label: "Safety, security and privacy in dots",
@@ -229,8 +228,8 @@ export const CHATGPT_DOTS_COMPARISON: Comparison = {
     { label: "ChatGPT supported countries", url: `${OPENAI_HELP}/7947663-chatgpt-supported-countries` },
     { label: "DevDay 2026 recap", url: "https://openai.com/index/devday-2026-recap/" },
     { label: "Codex auto-review", url: "https://learn.chatgpt.com/docs/sandboxing/auto-review" },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "Catnip privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Catnip source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

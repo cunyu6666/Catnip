@@ -6,6 +6,7 @@ import { useServers } from "../servers/servers-context";
 import { useWindowPage } from "../window/window-page-context";
 import { hostSetupProviderProps } from "./host-setup-provider-props";
 import { useSetup } from "./onboarding-context";
+import { onboardingPort } from "./onboarding-port";
 import { ServerOnboarding } from "./ServerOnboarding";
 import { useHostProviderSettings } from "./setup-provider-props";
 
@@ -32,6 +33,8 @@ export function WorkspaceServerOnboarding() {
     <Show when={settings()}>
       {(host) => (
         <ServerOnboarding
+          server={activeServer()}
+          catuiSettings={(command, serverId) => onboardingPort().hostAdmin.catuiSettings(command, serverId)}
           serverName={activeServer()?.name ?? ""}
           setup={hostSetupProviderProps(host())}
           onContinue={(provider, model) => setServerSetupChoice({ preferredProvider: provider, preferredModel: model })}

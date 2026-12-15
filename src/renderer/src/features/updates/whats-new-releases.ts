@@ -1,3 +1,4 @@
+import { isCatnipDesktopRelease } from "@openbot/contracts/release-version";
 import type { TranslatedLocale } from "@openbot/i18n";
 import type { WhatsNewRelease } from "@openbot/ui/features/updates/whats-new";
 import { z } from "zod";
@@ -51,7 +52,7 @@ const whatsNewReleasesSchema = z.array(releaseSchema);
 async function loadNotes(url: string, signal: AbortSignal): Promise<WhatsNewRelease[]> {
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error("Release notes are unavailable.");
-  return whatsNewReleasesSchema.parse(await response.json());
+  return whatsNewReleasesSchema.parse(await response.json()).filter(isCatnipDesktopRelease);
 }
 
 export async function loadWhatsNewReleases(signal: AbortSignal, locale: TranslatedLocale): Promise<WhatsNewRelease[]> {

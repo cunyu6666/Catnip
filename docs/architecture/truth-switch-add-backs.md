@@ -47,7 +47,7 @@ ticket + flush, "after" is all cuts. The source is where the statements come fro
 | `checkFirst` | 0.4: the session directory owner read on a replica (`sessionTokenOwner`, `session-directory.ts`). Copy: `UPDATE auth_sessions SET last_used_at` from the AccountLive activity copy (`#copyActivity`, `account-live-object.ts`) | `owner` (directory read on a colo hit), `activity` (copies) | 653 | 545 | 6,526 | 4,848 | Colo hit rate: the local run has 0 hits, because each check user is new |
 | `extensionList` | Before: 0.6, a primary read on an object miss of the extension sign-in list. After: 0, the miss reads a replica from the D1 bookmark of the last sign-in write (`#missDatabase`, `extension-sign-in.ts`), as the list with the mode off does | `list` | 79 | 0 | 788 | 0 | Each request is a miss (upper bound) |
 | `sessionStart` | 0.4: `auth_sessions` `token_hash IN json_each` replica read (`#authSessionOwners`, `remote-control-plane.ts`) | `start` | 204 | 0 | 2,040 | 0 | The owner is in the directory of the location |
-| `register` | Before: 6 member notice statements (`#serversChanged`: 1 `INSERT remote_auth_events`, 3 delivery and 2 retry `UPDATE`s). After: 0.85 HostState resync reads. The `members` cut gets the active members from HostState (`readTruthMembers`), not with the primary read of `remote_memberships` (the `usersSql` of `#activeMembersChanged`, 1 a register before this cut) | `notices`, `members` | 472 | 59 | 4,715 | 585 | Signal stores the notice (`OpenBot-Auth-Event-Stored: 1`); 3 members per host |
+| `register` | Before: 6 member notice statements (`#serversChanged`: 1 `INSERT remote_auth_events`, 3 delivery and 2 retry `UPDATE`s). After: 0.85 HostState resync reads. The `members` cut gets the active members from HostState (`readTruthMembers`), not with the primary read of `remote_memberships` (the `usersSql` of `#activeMembersChanged`, 1 a register before this cut) | `notices`, `members` | 472 | 59 | 4,715 | 585 | Signal stores the notice (`Catnip-Auth-Event-Stored: 1`); 3 members per host |
 | `alarmFlush` | 1 `COPY_SESSIONS` statement for each HostState copy (`flushHostTruthOutbox`, `host-truth-outbox.ts`) | `batch` | 512 | 97 | 5,116 | 117 | 3,650 active hosts; rows per window under 100 |
 | **Total** | | | **1,920** | **701** | **19,200** | **5,550** | |
 
@@ -188,7 +188,7 @@ statement text. Queries from Durable Objects, alarms and outbox flushes have the
   check in the baseline (1).
 - Locally the Signal webhook host is `scale-step.invalid`, so each outbox delivery fails. The retry
   `UPDATE` replaces the delivery `UPDATE` at the same count. The scale stack answers a notice that
-  asks to be stored (`OpenBot-Auth-Event-Store`) with `OpenBot-Auth-Event-Stored: 1`, as a new
+  asks to be stored (`Catnip-Auth-Event-Store`) with `Catnip-Auth-Event-Stored: 1`, as a new
   Signal does. Thus the `notices` cut writes no row.
 - With `batch` or `activity`, the copies go through `HostCopySink`. The local run measures the
   statements of one window. The rate is `4 × 60r / (1 + 2r)` statements a minute, with `r` the copies
@@ -223,7 +223,7 @@ report also keeps the Worker error logs of each profile.
 - The extension list row assumes that each request misses the object copy.
 - The member notices of `HOST_LIST_COPY_MODE=on` grow with the members per host. The local seed has
   3 members per host.
-- The `notices` cut saves the rows only when Signal answers `OpenBot-Auth-Event-Stored: 1`. An older
+- The `notices` cut saves the rows only when Signal answers `Catnip-Auth-Event-Stored: 1`. An older
   Signal, or `AUTH_EVENT_PUSH` off, keeps the row for each host home. `AUTH_EVENT_PUSH` is on in
   production from 2026-12-06 and off in preview (see [auth event push](auth-event-push.md)), so
   the cut saves nothing in preview.

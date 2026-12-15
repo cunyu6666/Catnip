@@ -22,13 +22,13 @@ export const messages = {
   "status.provider.modelRetryRateLimited":
     "Поставщик модели ограничивает число запросов. {provider} пробует снова: попытка {attempt}.",
   "status.provider.endpointRetryNotFound":
-    "OpenBot не может найти {host} — адрес «{provider}». Новая попытка: {attempt}.",
+    "Catnip не может найти {host} — адрес «{provider}». Новая попытка: {attempt}.",
   "status.provider.endpointRetryRefused":
-    "«{provider}» по адресу {host} не принимает подключение. OpenBot пробует снова: попытка {attempt}.",
+    "«{provider}» по адресу {host} не принимает подключение. Catnip пробует снова: попытка {attempt}.",
   "status.provider.endpointRetryCertificate":
-    "Сертификат безопасности «{provider}» по адресу {host} не считается доверенным. OpenBot пробует снова: попытка {attempt}.",
+    "Сертификат безопасности «{provider}» по адресу {host} не считается доверенным. Catnip пробует снова: попытка {attempt}.",
   "status.provider.endpointRetryUnreachable":
-    "OpenBot не может подключиться к «{provider}» по адресу {host}. Новая попытка: {attempt}.",
+    "Catnip не может подключиться к «{provider}» по адресу {host}. Новая попытка: {attempt}.",
   "status.provider.modelRetryRecovered": "Поставщик модели снова отвечает.",
   "status.provider.modelAttemptRetried": "Модель остановилась, не закончив ответ. {provider} попробовал снова.",
   "status.provider.retryRecovered": "{provider} снова получает ответы от своего сервера.",
@@ -45,7 +45,7 @@ export const messages = {
   "status.provider.claudeFastModeUnavailable":
     "Claude ответил на стандартной скорости. Claude Code не смог использовать быстрый режим в этом ходе.",
   "status.provider.claudeOwnApiKey":
-    "Claude Code настроен на использование ключа API Anthropic. Anthropic списывает каждый запрос с кредита API этого ключа, а не с вашего плана Claude. Чтобы использовать план, удалите ключ из настроек Claude Code или из переменных среды, затем перезапустите OpenBot.",
+    "Claude Code настроен на использование ключа API Anthropic. Anthropic списывает каждый запрос с кредита API этого ключа, а не с вашего плана Claude. Чтобы использовать план, удалите ключ из настроек Claude Code или из переменных среды, затем перезапустите Catnip.",
   "status.provider.accountRemovesAfterTurn":
-    "OpenBot удалит этот аккаунт, когда закончатся текущие ходы. Затем его агенты будут использовать другие аккаунты.",
+    "Catnip удалит этот аккаунт, когда закончатся текущие ходы. Затем его агенты будут использовать другие аккаунты.",
 } as const satisfies PartialTranslation<typeof source>;

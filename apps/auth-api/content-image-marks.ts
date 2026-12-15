@@ -18,7 +18,7 @@ export function drawMark(
 }
 
 export function appLogoEyes(): number[][] {
-  return [APP_LOGO_EYE_POINTS.left, APP_LOGO_EYE_POINTS.right].map((points) => points.split(/\s+/u).map(Number));
+  return Object.values(APP_LOGO_EYE_POINTS).map((points) => points.split(/\s+/u).map(Number));
 }
 
 function drawOpenBotMark(context: CanvasRenderingContext2D, x: number, y: number, size: number): void {

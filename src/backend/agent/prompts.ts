@@ -494,7 +494,7 @@ export function dynamicPromptResult(
 }
 
 const DETACHED_PROMPT_NOTE =
-  "The user has not answered yet. The question stays open in the chat until the user answers it, writes a new message, or OpenBot restarts, and an answer arrives as the user's next message, which quotes the question. If it closes with no answer, OpenBot tells you. Do not ask it again while it is open. End your turn unless other work does not need the answer.";
+  "The user has not answered yet. The question stays open in the chat until the user answers it, writes a new message, or Catnip restarts, and an answer arrives as the user's next message, which quotes the question. If it closes with no answer, Catnip tells you. Do not ask it again while it is open. End your turn unless other work does not need the answer.";
 
 const CLOSED_QUESTION_TITLE_LIMIT = 200;
 
@@ -882,7 +882,7 @@ function healthResultValue(request: UiBlockHealthRequest, text: string): HealthT
     return {
       status: "saved",
       entries: request.entries.map((entry, index) => ({ type: entry.type, status: written.results[index] })),
-      next: "denied: the user did not allow OpenBot to save this type in Apple Health. Tell the user which entries were not saved.",
+      next: "denied: the user did not allow Catnip to save this type in Apple Health. Tell the user which entries were not saved.",
     };
   }
   const read = decodeHealthReadAnswer(text);
@@ -969,7 +969,7 @@ export function vaultRequestFormSpec(args: VaultRequestArguments): UiBlockSpec |
   });
   return (
     normalizeUiBlockSpec({ type: "form", title: args.title, fields, submit: sourceText("status.agent.vaultSave") }) ??
-    "OpenBot could not show this form. Use a shorter title or shorter values and retry."
+    "Catnip could not show this form. Use a shorter title or shorter values and retry."
   );
 }
 
@@ -984,16 +984,16 @@ export function vaultPromptResult(
 }
 
 const TAKEOVER_SIGN_IN_MISSING_NEXT =
-  "No sign-in came from the user's own device. Take a fresh snapshot. If the page still asks for a sign-in, tell the user in one short sentence that this site accepts only a sign-in from the OpenBot desktop app on their computer, then call request_takeover with reason sign-in-blocked once more so that they can answer the card there. If this result comes again, do not ask again: tell the user and end your turn.";
+  "No sign-in came from the user's own device. Take a fresh snapshot. If the page still asks for a sign-in, tell the user in one short sentence that this site accepts only a sign-in from the Catnip desktop app on their computer, then call request_takeover with reason sign-in-blocked once more so that they can answer the card there. If this result comes again, do not ask again: tell the user and end your turn.";
 
 const TAKEOVER_SIGN_IN_UNCHECKED_NEXT =
-  "OpenBot cannot tell if the site accepted this sign-in. Take a fresh snapshot. If the page still asks for a sign-in, tell the user in one short sentence that the site did not accept the sign-in, and wait for the user. Otherwise continue the task.";
+  "Catnip cannot tell if the site accepted this sign-in. Take a fresh snapshot. If the page still asks for a sign-in, tell the user in one short sentence that the site did not accept the sign-in, and wait for the user. Otherwise continue the task.";
 
 const TAKEOVER_USER_CANCELLED_NEXT =
   "The user selected Cancel. Do not call submit_secret or request_takeover again for this step, and do not try to get the same result another way. Say in your reply that the user cancelled it, and wait for the user before you try again.";
 
 const TAKEOVER_PAGE_RELOADED =
-  "The page did not answer because a script on it kept running, so OpenBot reloaded it before the user took over. Values that were on the page before the reload are gone.";
+  "The page did not answer because a script on it kept running, so Catnip reloaded it before the user took over. Values that were on the page before the reload are gone.";
 
 function browserTakeoverNotes(
   vault: string | undefined,
@@ -1010,7 +1010,7 @@ function browserTakeoverNotes(
     ...(secureInputFailed === undefined
       ? {}
       : {
-          secureInput: `OpenBot could not finish entering the value.${secureInputFailed ? ` ${secureInputFailed}` : ""} The page went to the user.`,
+          secureInput: `Catnip could not finish entering the value.${secureInputFailed ? ` ${secureInputFailed}` : ""} The page went to the user.`,
         }),
   };
 }
@@ -1115,7 +1115,7 @@ export function browserUserControlResult(): DynamicToolResult {
 }
 
 export function browserTakeoverError(
-  message = "OpenBot could not create a browser takeover request.",
+  message = "Catnip could not create a browser takeover request.",
 ): DynamicToolResult {
   return {
     success: false,

@@ -210,7 +210,6 @@ export const MANUS_COMPARISON: Comparison = {
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
     { label: "Manus", url: "https://manus.im" },
     { label: "Introducing Manus 2.0", url: "https://manus.im/blog/introducing-manus-2-0" },
     { label: "Manus pricing", url: "https://manus.im/pricing" },
@@ -267,8 +266,8 @@ export const MANUS_COMPARISON: Comparison = {
       label: "Manus daily credit limits",
       url: "https://help.manus.im/en/articles/11985189-what-should-i-do-if-my-daily-refresh-credits-have-not-refreshed",
     },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "Catnip privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Catnip source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

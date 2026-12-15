@@ -526,8 +526,8 @@ ignores them, and `on` does not select them:
 - **`notices`.** With `HOST_LIST_COPY_MODE` `on`, a host register, rename or hide tells each active
   member that the server list changed (`#serversChanged` in `remote-control-plane.ts`). The cut reads
   the members with `first-primary`, tells AccountLive with the D1 bookmark, and pushes the notice to
-  Signal with `OpenBot-Auth-Event-Store`. A D1 row in `remote_auth_events` is written only for a
-  Signal home that does not answer `OpenBot-Auth-Event-Stored: 1`, and a retry row only for a user
+  Signal with `Catnip-Auth-Event-Store`. A D1 row in `remote_auth_events` is written only for a
+  Signal home that does not answer `Catnip-Auth-Event-Stored: 1`, and a retry row only for a user
   that AccountLive did not reach. The notice is not critical: it only makes a client read its server
   list sooner, and the D1 row stays for each home that did not store it. A member removal keeps its
   own event row, so this cut does not change removal. The cut also needs `AUTH_EVENT_PUSH` `on`. When push is off,
@@ -630,7 +630,7 @@ ignores them, and `on` does not select them:
     (`SIGNAL_ROUTE_CACHE_TTL_S`) and `ingressHome` accept now: one ticket can use the old home, and
     the Worker can write `ingress_signal_home` one more time.
   - When the ticket asks only for webhook and Telegram routes, the route batch runs in the session at
-    the client bookmark when the host sends `X-OpenBot-D1-Bookmark`. That session shows all the writes
+    the client bookmark when the host sends `X-Catnip-D1-Bookmark`. That session shows all the writes
     that the host saw before. Thus, a route
     that the host registered is in the ticket. The desktop host sends the bookmark that it got from
     its last account request. When the host sends no bookmark, the route batch stays on the primary.

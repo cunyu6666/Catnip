@@ -472,8 +472,8 @@ A D1 bookmark is a position in one database. A bookmark of the main D1 means not
 
 | Database | Header | Contract |
 | --- | --- | --- |
-| Main D1 (`DB`) | `X-OpenBot-D1-Bookmark` | `ACCOUNT_BOOKMARK_HEADER` |
-| `openbot-hosts` (`HOST_DB`) | `X-OpenBot-Host-D1-Bookmark` | `ACCOUNT_HOST_BOOKMARK_HEADER` |
+| Main D1 (`DB`) | `X-Catnip-D1-Bookmark` | `ACCOUNT_BOOKMARK_HEADER` |
+| `openbot-hosts` (`HOST_DB`) | `X-Catnip-Host-D1-Bookmark` | `ACCOUNT_HOST_BOOKMARK_HEADER` |
 
 Both are in `packages/contracts/src/account-bookmark.ts`. The host header uses the same format and
 the same check (`isAccountBookmark`). The main header did not change: its name, format and meaning

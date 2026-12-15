@@ -1,6 +1,6 @@
-# Contributing to OpenBot
+# Contributing to Catnip
 
-Thanks for helping improve OpenBot. Pull requests with clear verification are the easiest to
+Thanks for helping improve Catnip. Pull requests with clear verification are the easiest to
 review.
 
 ## What you can send
@@ -25,7 +25,7 @@ These need an issue with the `approved` label before you write code:
 - Large refactors, new dependencies, and changes to migrations, IPC contracts, the Team API,
   security boundaries, or CI.
 
-To propose one, open a [feature request](https://github.com/nightly-labs/openbot/issues/new?template=feature_request.yml)
+To propose one, open a [feature request](https://github.com/cunyu6666/Catnip/issues/new?template=feature_request.yml)
 and wait. A maintainer adds `approved` when the change fits OpenBot. Then link the issue in your
 pull request with `Closes #<number>`.
 
@@ -54,8 +54,8 @@ A maintainer who reopens a closed pull request starts a new 7-day period.
 ## Development setup
 
 ```bash
-git clone https://github.com/nightly-labs/openbot.git
-cd openbot
+git clone https://github.com/cunyu6666/Catnip.git
+cd Catnip
 bun install --frozen-lockfile
 bun run check
 bun run dev

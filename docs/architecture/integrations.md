@@ -1,10 +1,10 @@
 # Integrations and sign-in
 
-This guide tells you how a sign-in reaches OpenBot, how a joined server signs in through the
+This guide tells you how a sign-in reaches Catnip, how a joined server signs in through the
 computer of its user, and how to add a provider, an application or a connector. Each section has a
 working example with real file paths.
 
-- [How a sign-in reaches OpenBot](#how-a-sign-in-reaches-openbot)
+- [How a sign-in reaches Catnip](#how-a-sign-in-reaches-catnip)
 - [Remote sign-in: the callback relay](#remote-sign-in-the-callback-relay)
 - [Add a provider](#add-a-provider)
 - [Add an application](#add-an-application)
@@ -13,19 +13,19 @@ working example with real file paths.
 - [Test a sign-in through a joined server](#test-a-sign-in-through-a-joined-server)
 - [What cannot be relayed](#what-cannot-be-relayed)
 
-## How a sign-in reaches OpenBot
+## How a sign-in reaches Catnip
 
-The computer that runs OpenBot keeps every grant. On a joined server, this is the host, not the
+The computer that runs Catnip keeps every grant. On a joined server, this is the host, not the
 computer of the user who signs in. A sign-in uses one of these kinds:
 
 | Kind | Example | On this computer | On a joined server |
 | --- | --- | --- | --- |
 | Loopback callback | URL MCP servers (`McpOAuth`), Codex browser sign-in, a page that an agent's CLI prints | The page sends the browser to `http://127.0.0.1:<port>/...`. The MCP listener uses port 28417 and takes the paths `/mcp-auth` and `/callback` ([`mcp-oauth-redirect-server.ts`](../../src/main/mcp-oauth-redirect-server.ts)). A sign-in on this computer registers `/callback` first: New Relic accepts a loopback page only on a common path such as `/callback` (#13216). A client that never finished a sign-in at `/mcp-auth` registers again. A sign-in that another computer opens (relay or live view) keeps `/mcp-auth`, because clients older than 0.70.0 take only that path. A server that refuses one path at registration gets the other. | The [callback relay](#remote-sign-in-the-callback-relay) (`sign-in-relay-v1`). MCP on an older host: the host's live view (`mcp-sign-in-v1`). |
-| Device code | Codex (`codex-device`), Grok, Cline, Kimi, Muse, the GitHub connector | The user types a short code on the provider's page. Nothing comes back to OpenBot. | The host starts it and the client shows the code (`providers-v1` to `providers-v5`; Kimi `providers-v8` only). Muse: the relay opens its device page with no callback. GitHub: `connectors-v1`. |
-| Pasted code | Claude on Linux (`cli` / `paste`), Cursor (`cli` / `link`) | The page shows a code, and the user pastes it into OpenBot. | The host starts it and the client takes the code (`providers-v3` to `providers-v5`). |
+| Device code | Codex (`codex-device`), Grok, Cline, Kimi, Muse, the GitHub connector | The user types a short code on the provider's page. Nothing comes back to Catnip. | The host starts it and the client shows the code (`providers-v1` to `providers-v5`; Kimi `providers-v8` only). Muse: the relay opens its device page with no callback. GitHub: `connectors-v1`. |
+| Pasted code | Claude on Linux (`cli` / `paste`), Cursor (`cli` / `link`) | The page shows a code, and the user pastes it into Catnip. | The host starts it and the client takes the code (`providers-v3` to `providers-v5`). |
 | CLI-owned browser login | Claude (`auth login`), Codex, Gemini (`acp-authenticate`) | The provider's CLI opens the browser and takes its own callback. | The relay (`provider/start`): the host captures the page, and the client sends the callback query to the CLI's listener on the host. Grok, Cursor and Cline: a code kind. Mistral: the host takes the page from Vibe (`acp-delegated`) and the client shows it as a link (`providers-v8` with `mistral-code-sign-in-v1`). |
 | Deep link | Slack, Discord (`openbot://slack-workspace`, `openbot://discord-guild`), MCP fallback (`openbot://mcp-auth`) | A hosted page ends in an `openbot://` link, which reaches only the computer that opened it. | Slack and Discord: `connectors-v1`. The client sends the sealed grant on to the host that started the install. The browser client gets the grant from a return page of its own origin (`web-messaging-install.ts`). |
-| Terminal | Pi | OpenBot opens the CLI in a terminal on the host ([`provider-terminal-login.ts`](../../src/backend/provider-terminal-login.ts)). | Sign in on the host. |
+| Terminal | Pi | Catnip opens the CLI in a terminal on the host ([`provider-terminal-login.ts`](../../src/backend/provider-terminal-login.ts)). | Sign in on the host. |
 | Key or local session | API keys, 1Password, Bitwarden, Proton Pass | The user types a key or gives a CLI session. Proton Pass also signs in on Proton's web page. | Keys go to the host over the encrypted channel. Vault approval stays on the host. A Bitwarden session key works only on the computer that made it; a joined server gets an API key and the master password. Proton Pass: `password-managers-v1`; the client opens the host's sign-in page. |
 
 The sign-in kinds of providers are in `ProviderSignIn` and `ProviderCodeSignIn` in
@@ -50,7 +50,7 @@ A dropped token is not handed to an agent: `accessToken` answers `null`. The IPC
 `McpSignInState.needsSignIn` tells the panel to show the sign-in badge and the Sign in button with
 no test. The frozen `mcp-sign-in-v1` wire keeps only `mcpServerId` and `signedIn`.
 
-Sign-out and removal delete the local tokens first. Then OpenBot sends one best-effort RFC 7009
+Sign-out and removal delete the local tokens first. Then Catnip sends one best-effort RFC 7009
 request per token, refresh token first, to the `revocation_endpoint` of the authorization server.
 The request goes through `secureOAuthFetch`, with the client authentication of the registration and
 a 5-second limit. A failure is logged with the origin and the status only, and is not shown.
@@ -148,7 +148,7 @@ probe are not changed.
 | --- | --- |
 | Address | `http://127.0.0.1:<port>/mcp/<route>/<agent>`. The route is a digest of the row id and its URL, so a changed URL is a new route. The agent segment is a digest of the agent id (`mcpOAuthProxyAgentKey`). `/mcp/<route>` with no agent segment stays valid: Codex sessions from before the segment hold it. |
 | Bearer | An HMAC of the route and the agent segment with the proxy secret. A bearer opens one route for one agent only. It is compared with `timingSafeEqual` and registered for redaction. |
-| Identity | The `clientInfo` of each `initialize` becomes `{ name: "openbot", title: "<agent name> (OpenBot)", version, websiteUrl }`; the name is read at each `initialize`, so a rename shows in the next session. With no known agent the title is `OpenBot`. `User-Agent` is `OpenBot/<version>` unless the row sets one. A body that is not JSON, is a batch, or is larger than 64 KiB goes through unchanged. |
+| Identity | The `clientInfo` of each `initialize` becomes `{ name: "openbot", title: "<agent name> (Catnip)", version, websiteUrl }`; the name is read at each `initialize`, so a rename shows in the next session. With no known agent the title is `Catnip`. `User-Agent` is `Catnip/<version>` unless the row sets one. A body that is not JSON, is a batch, or is larger than 64 KiB goes through unchanged. |
 | Refused with 403 | A `Host` that is not `127.0.0.1:<port>` or `localhost:<port>`, an unknown path, a wrong bearer. |
 | Upstream | The row's URL and its headers, with the current token. The provider's `Authorization` and cookies are not sent. Only same-origin 307 and 308 redirects are followed, at most 3. |
 | Server answers 401 | One `McpOAuth.refreshAccessToken`, then one retry with the new token. |
@@ -174,7 +174,7 @@ MCP server.
 The user is connected to a joined server, for example a cloud server. The host starts the sign-in,
 but the sign-in page opens in the browser of the user's own computer. The user's browser keeps their
 passwords, passkeys and sessions. After the user signs in, the page sends the browser back to a
-loopback address. The user's OpenBot takes that callback and sends it to the host. The host finishes
+loopback address. The user's Catnip takes that callback and sends it to the host. The host finishes
 the sign-in and keeps the grant.
 
 The optional Team API capability `sign-in-relay-v1` carries the relay. The frozen contract is
@@ -185,11 +185,11 @@ three start routes, and `provider-account-relay-v1` and `-v2` add one more each.
 | --- | --- | --- |
 | `mcp/start` | A URL MCP server, from the Marketplace | It gives the code to `McpOAuth` (owned flow). |
 | `provider/start` | The CLI of a provider in `SIGN_IN_RELAY_PROVIDERS`: Codex, Claude, Gemini (`antigravity`) and Muse | It replays the query to the CLI's own loopback listener on the host. A Muse device page has no callback: the client only opens it. |
-| `provider/v2/start` | The CLI of a provider in `PROVIDER_SIGN_IN_RELAY_V2_PROVIDERS`: Devin. The separate capability `provider-sign-in-relay-v2` adds this route ([`provider-sign-in-relay-v2.ts`](../../packages/contracts/src/team-protocol/provider-sign-in-relay-v2.ts)). Only a Linux host advertises it, with v1: on macOS the CLI runs `/usr/bin/open` by its absolute path, and on Windows OpenBot has no `open` command that the CLI uses, so OpenBot cannot take the page there. `provider-sign-in-relays.ts` gives a client the route that takes a provider | As for `provider/start`. |
+| `provider/v2/start` | The CLI of a provider in `PROVIDER_SIGN_IN_RELAY_V2_PROVIDERS`: Devin. The separate capability `provider-sign-in-relay-v2` adds this route ([`provider-sign-in-relay-v2.ts`](../../packages/contracts/src/team-protocol/provider-sign-in-relay-v2.ts)). Only a Linux host advertises it, with v1: on macOS the CLI runs `/usr/bin/open` by its absolute path, and on Windows Catnip has no `open` command that the CLI uses, so Catnip cannot take the page there. `provider-sign-in-relays.ts` gives a client the route that takes a provider | As for `provider/start`. |
 | `link/start` | A sign-in page that an agent of the host printed in its conversation | It replays the query to the loopback address of that page. |
 | `provider-account/start` | An account after the first of Codex or Claude (`PROVIDER_ACCOUNT_RELAY_PROVIDERS`), new or signed out. The separate capability `provider-account-relay-v1` adds this route ([`provider-account-relay-v1.ts`](../../packages/contracts/src/team-protocol/provider-account-relay-v1.ts)) | It replays the query to the loopback listener of the account's CLI on the host, as for `provider/start`. |
 | `provider-account/v2/start` | An account after the first of Codex, Claude or Gemini (`PROVIDER_ACCOUNT_RELAY_V2_PROVIDERS`), new or signed out. The separate capability `provider-account-relay-v2` adds this route ([`provider-account-relay-v2.ts`](../../packages/contracts/src/team-protocol/provider-account-relay-v2.ts)). A host advertises it with v1, and a client uses the newest one that the host advertises | As for `provider-account/start`. |
-| `mcp/start-deep-link` | As `mcp/start`. The separate capability `sign-in-relay-deep-link-v1` adds this route ([`sign-in-relay-deep-link-v1.ts`](../../packages/contracts/src/team-protocol/sign-in-relay-deep-link-v1.ts)). A desktop client sends it only while its operating system opens `openbot://` in OpenBot. After two sign-ins of the same address got no grant back on `127.0.0.1` and on `localhost`, the host registers `openbot://mcp-auth`: TradingView's firewall blocks a page that returns to a loopback name (#9209) | The client takes the callback from `openbot://mcp-auth` by `state` and sends it with `complete`; the host gives the code to `McpOAuth`. |
+| `mcp/start-deep-link` | As `mcp/start`. The separate capability `sign-in-relay-deep-link-v1` adds this route ([`sign-in-relay-deep-link-v1.ts`](../../packages/contracts/src/team-protocol/sign-in-relay-deep-link-v1.ts)). A desktop client sends it only while its operating system opens `openbot://` in Catnip. After two sign-ins of the same address got no grant back on `127.0.0.1` and on `localhost`, the host registers `openbot://mcp-auth`: TradingView's firewall blocks a page that returns to a loopback name (#9209) | The client takes the callback from `openbot://mcp-auth` by `state` and sends it with `complete`; the host gives the code to `McpOAuth`. |
 
 ### Sequence
 
@@ -325,7 +325,7 @@ other places.
 3. **Backend.** `resolve<X>Cli` in `src/backend/cli.ts`, the state paths in
    `src/backend/process-confinement.ts`, `providerLabel` in `src/backend/agent/thread-items.ts` and
    `src/backend/agent/provider-diagnostics.ts`.
-4. **Managed runtime** (when OpenBot installs the CLI): `native-runtime.lock.json`,
+4. **Managed runtime** (when Catnip installs the CLI): `native-runtime.lock.json`,
    `scripts/agent-runtime-lock.ts`, and `src/main/provider-runtime-descriptors.ts`,
    `provider-runtime-releases.ts` and `provider-runtime-manager.ts`.
 5. **Contracts and preload.** The `AgentAuthState` arm in `ipc-agent-status.ts`, then
@@ -344,7 +344,7 @@ other places.
    Download from `MANAGED_RUNTIME_PROVIDERS` and `INSTALLER_PROVIDERS`, and the key from
    `KEY_ONLY_PROVIDERS`. A peer below v8 does not see the provider
    ([`provider-visibility.ts`](../../src/main/team-api/provider-visibility.ts)), and a client that
-   does not know it shows it disabled with "Update OpenBot to use {name}". Do not edit the frozen
+   does not know it shows it disabled with "Update Catnip to use {name}". Do not edit the frozen
    lists of a released capability. A `paste` or `link` code sign-in, or the sign-in relay, on a
    joined server needs a new capability.
 9. **Text and docs.** Error keys in `error/provider.ts` and onboarding text in all languages
@@ -383,7 +383,7 @@ is one folder per plugin in [`marketplace/plugin-catalog/`](../../marketplace/pl
    URLs. The types are in [`scripts/build-plugin-catalog.ts`](../../scripts/build-plugin-catalog.ts).
 2. Each app has a `server`: `http` with a `url`, or `stdio` with a `command` and `args`. Its `auth`
    names how the user connects:
-   - `link`: a browser sign-in. OpenBot is the OAuth client (`McpOAuth` in
+   - `link`: a browser sign-in. Catnip is the OAuth client (`McpOAuth` in
      [`mcp-oauth-provider.ts`](../../src/backend/mcp-oauth-provider.ts)): discovery, dynamic
      registration or a client metadata document, PKCE and refresh. The tokens stay in encrypted
      storage. No bridge program.
@@ -417,14 +417,14 @@ only when the smoke passes for it:
 | `auth` | The server must |
 | --- | --- |
 | None | Answer `initialize` with no credential. |
-| `link` | Refuse `initialize` with a 401 and a `Bearer` challenge, or answer it with no credential and publish the protected-resource metadata at its well-known address (Affinity, Clerk and Outer do this: OpenBot reads that metadata before it signs in). Publish protected-resource metadata that names an authorization server. That server's metadata lists a `registration_endpoint` or sets `client_id_metadata_document_supported`, and lists `S256` in `code_challenge_methods_supported` and the `code` response type. Its endpoints use https and public addresses. |
+| `link` | Refuse `initialize` with a 401 and a `Bearer` challenge, or answer it with no credential and publish the protected-resource metadata at its well-known address (Affinity, Clerk and Outer do this: Catnip reads that metadata before it signs in). Publish protected-resource metadata that names an authorization server. That server's metadata lists a `registration_endpoint` or sets `client_id_metadata_document_supported`, and lists `S256` in `code_challenge_methods_supported` and the `code` response type. Its endpoints use https and public addresses. |
 
 A `link` server with neither fails: each user would have to register a sign-in app first. Use a `key`
 flow for it, or leave it out. The smoke reads metadata only. It never registers a client and never
 sends a credential.
 
 A server with no `registration_endpoint` that sets `client_id_metadata_document_supported` gets
-OpenBot's client metadata document (CIMD, SEP-991) as the `client_id`:
+Catnip's client metadata document (CIMD, SEP-991) as the `client_id`:
 `https://openbot.run/oauth/mcp-client.json`, which `apps/auth-api` serves
 ([`mcp-client[.]json.ts`](../../apps/auth-api/src/routes/oauth/mcp-client%5B.%5Djson.ts)). Its
 `redirect_uris` holds only `http://127.0.0.1:28417/mcp-auth`: ElevenLabs refuses a document that
@@ -432,13 +432,13 @@ also lists a custom scheme such as `openbot://mcp-auth` (#5748). A server that
 offers registration keeps it. ElevenLabs accepts only the document. When port 28417 is in use, the
 loopback address has another port, and a server that compares ports refuses it.
 
-A server that registers only the clients it approved, and that approved OpenBot's own app, gets a
+A server that registers only the clients it approved, and that approved Catnip's own app, gets a
 **built-in client** (`BUILT_IN_MCP_CLIENTS` in
 [`mcp-oauth-provider.ts`](../../src/backend/mcp-oauth-provider.ts)), chosen by the MCP server
 address and the issuer that discovery finds. Both must match: any server can name an issuer in its
 metadata, and the token goes to the server that asked for it. Meta Ads (`https://www.facebook.com/ads`) is one: its registration endpoint answers
 "Dynamic registration is not available for this client", and it refuses every `http` redirect,
-loopback too. Its client is the OpenBot Meta app 1479376854168579, with no secret. Its redirect is
+loopback too. Its client is the Catnip Meta app 1479376854168579, with no secret. Its redirect is
 `https://openbot.run/oauth/mcp-callback`
 ([`mcp-callback.ts`](../../apps/auth-api/src/routes/oauth/mcp-callback.ts)), which answers 302 to
 `http://127.0.0.1:28417/mcp-auth` with the query unchanged. So the grant still arrives at the MCP
@@ -451,29 +451,29 @@ The Meta app must list the relay address in "Valid OAuth Redirect URIs", and a u
 App Review puts the app in Live mode. `bun run test:mcp-sign-in-https-relay` checks the Meta page,
 the relay, and that another server that names Meta's issuer does not get the app.
 
-The one exception is Google's MCP servers (Gmail, Drive, Docs, Sheets, Slides, Calendar). OpenBot brings its
+The one exception is Google's MCP servers (Gmail, Drive, Docs, Sheets, Slides, Calendar). Catnip brings its
 own Google sign-in app for them ([`google-mcp-sign-in.ts`](../../src/backend/google-mcp-sign-in.ts)):
 `GOOGLE_MCP_SCOPES` names each server URL and its scopes, and the smoke skips the registration check
-for these URLs. A Google server with no sign-in app that the user saved gets the OpenBot app. The
+for these URLs. A Google server with no sign-in app that the user saved gets the Catnip app. The
 client ID is public ([`google-token-broker.ts`](../../src/main/google-token-broker.ts)); the client
 secret is only in Signal. So the code exchange and the refresh go to Signal
 (`POST /v1/google/oauth/token`, with the host's remote ticket), which adds the secret and returns
 Google's answer. The tokens stay on the host, and the MCP traffic goes to Google directly. Before
 the Google page opens, the host must have a registered host identity. A desktop that is signed in to
-an OpenBot account but was never published gets one then, through `host.register()`, as for
-webhooks. A host with no OpenBot account gets the "sign in to your OpenBot account" text and no
+an Catnip account but was never published gets one then, through `host.register()`, as for
+webhooks. A host with no Catnip account gets the "sign in to your Catnip account" text and no
 Google page; it can still save its own sign-in app. To add a
 Google server, add its URL and scopes to `GOOGLE_MCP_SCOPES` and its scopes to the OAuth consent
-screen of the OpenBot Google Cloud project. `bun run test:mcp-google-broker` checks the sign-in.
+screen of the Catnip Google Cloud project. `bun run test:mcp-google-broker` checks the sign-in.
 
-All accounts that use the OpenBot app share the daily quota of that project, and Google bills each
+All accounts that use the Catnip app share the daily quota of that project, and Google bills each
 call of the Scaled Tier. So [`google-mcp-usage.ts`](../../src/backend/google-mcp-usage.ts) gives each
-account with the OpenBot app a number of units a day for each Google server, counted on the host and
+account with the Catnip app a number of units a day for each Google server, counted on the host and
 reset at midnight Pacific time, as Google does. Gmail `search_threads` and `list_drafts` count 10,
 as at Google; other tools count 1. The sign-in proxy and `McpGateway.callTool` answer a call over
 the limit with a plain tool error, and do not send it to Google. They also replace Google's HTTP 429
 answer with a plain message and give back the units of that call (also of a call that fails before
-Google answers), also for an account with its own sign-in app, which has no OpenBot
+Google answers), also for an account with its own sign-in app, which has no Catnip
 limit. `bun run test:mcp-google-usage-limit` checks it.
 
 The limit comes from the account service, so the user cannot change it on the host. When it issues a
@@ -483,7 +483,7 @@ are in `GOOGLE_MCP_PLAN_DAILY_UNITS` (`packages/contracts/src/billing.ts`); all 
 so the account service does not read the plan, and no screen shows the limit. Each token request
 of the host sends `usage`: a 32-character SHA-256 prefix of the account key (never the address), the
 Pacific day and the units used. Signal keeps the highest count of each host and account for the
-day, in memory, and answers with the `OpenBot-Google-Daily-Units` and `OpenBot-Google-Units-Today`
+day, in memory, and answers with the `Catnip-Google-Daily-Units` and `Catnip-Google-Units-Today`
 headers. The host takes the limit from the first header and keeps the higher of the two counts, so a
 restart of the host gets the count back at its next token request (at the latest when the access
 token ends, within an hour). Signal refuses a token request with `429 daily_limit` only when a count
@@ -548,7 +548,7 @@ When the balance or the usage store shows that the stop no longer applies, the c
 and Try again sends a message to the agent. The mobile app hides the system message; the agent's
 reply carries the refusal there.
 
-A server that does not register OpenBot by itself needs a **sign-in app**: an OAuth app that the
+A server that does not register Catnip by itself needs a **sign-in app**: an OAuth app that the
 admin registers with the provider. The user enters its client ID in the "Sign-in app" section of the
 MCP server ([`McpSignInAppSection.tsx`](../../src/renderer/src/features/servers/McpSignInAppSection.tsx)).
 The callback URL is `http://127.0.0.1:28417/mcp-auth`. On a joined server, the host keeps the app
@@ -579,7 +579,7 @@ page opens in this computer's browser through the relay.
 
 ## Add a connector
 
-A connector links OpenBot to an outside account for all agents. Each one has a main-process
+A connector links Catnip to an outside account for all agents. Each one has a main-process
 service, an IPC contract, a renderer controller and a panel. Marketplace › Apps, the chat
 suggestion card and the browser client read one list, so a connector shows the same
 state on each of them.
@@ -650,7 +650,7 @@ is frozen once it ships.
 The optional capability `discord-access-v1`
 ([`discord-access-v1.ts`](../../packages/contracts/src/team-protocol/discord-access-v1.ts), host route
 [`route-discord-access.ts`](../../src/main/team-api/route-discord-access.ts)) reads and sets which
-Discord roles can use OpenBot in each Discord server of the host, and lists the server's roles through
+Discord roles can use Catnip in each Discord server of the host, and lists the server's roles through
 Signal (`listRoles`). The host keeps the list in `projection_messaging_allowed_roles`. An empty list
 lets everyone. With a list, `MessagingService` ignores a mention from a member who has none of the
 roles, before it reacts or posts. Signal passes the author's role IDs with each mention; a mention
@@ -679,13 +679,13 @@ host that does not have it, the page shows only the linked-device (legacy) flow.
 The optional capability `whatsapp-working-message-v1`
 ([`whatsapp-working-message-v1.ts`](../../packages/contracts/src/team-protocol/whatsapp-working-message-v1.ts),
 host route [`route-whatsapp-working-message.ts`](../../src/main/team-api/route-whatsapp-working-message.ts))
-reads and sets, for each WhatsApp number, whether OpenBot posts “Working on it…” while the agent
+reads and sets, for each WhatsApp number, whether Catnip posts “Working on it…” while the agent
 works. The setting is on by default and is kept with the number's connection values, so it needs no
 migration. With the setting off, `MessagingService` posts no “Waiting” and no “Working on it…” line
-and edits no progress into one: the reaction shows that OpenBot read the message, and the answer is
+and edits no progress into one: the reaction shows that Catnip read the message, and the answer is
 the only post. A request that is given to a teammate or stopped, or that ends without an answer,
 posts no line and leaves only its reaction. An error still posts its line (“Too many requests are
-waiting”, “OpenBot could not finish this request”), so the person knows that it did not succeed.
+waiting”, “Catnip could not finish this request”), so the person knows that it did not succeed.
 A reply of `stop` still stops the request; in a group, the person replies to their own request,
 because there is no status post to reply to. The released `whatsapp-connector-v1` overview cannot
 carry the value, so a client reads this list and merges it (`withWhatsAppWorkingMessages`). A client
@@ -694,22 +694,22 @@ hides the switch while the host does not have the capability. Only protocol 9 pe
 The optional capability `whatsapp-status-reactions-v1`
 ([`whatsapp-status-reactions-v1.ts`](../../packages/contracts/src/team-protocol/whatsapp-status-reactions-v1.ts),
 host route [`route-whatsapp-status-reactions.ts`](../../src/main/team-api/route-whatsapp-status-reactions.ts))
-reads and sets, for each WhatsApp number, whether OpenBot puts status reactions on a message: 👀 when
+reads and sets, for each WhatsApp number, whether Catnip puts status reactions on a message: 👀 when
 it arrives, then ✅, ❌ or 🫡 when the request ends. The setting is on by default and is kept with the
 number's connection values, so it needs no migration. `MessagingService` reads it at each reaction,
 so with the setting off a WhatsApp message gets no new reaction, and the posts do not change.
-OpenBot records each 👀 it sends in the local status file. When the request ends, it removes
+Catnip records each 👀 it sends in the local status file. When the request ends, it removes
 only those reactions, even if the setting went off during the request. In a
 quiet chat of a personal number, a failed or stopped request then shows nothing to the other person. With both this setting and “Working on it…”
-off, only the answer shows that OpenBot read the message. A client reads this list and merges it into
+off, only the answer shows that Catnip read the message. A client reads this list and merges it into
 the released overview (`withWhatsAppStatusReactions`), and hides the switch while the host does not
 have the capability. Only protocol 9 peers get it.
 
 Each allowed contact and group has a mode: “Can give work” (`reply`, the default) or “Read only”
 (`read`), in the `mode` column of `projection_messaging_allowed_senders` (migration 69). A message
-from a read-only chat gets the `save` sender decision (`whatsapp-senders.ts`): OpenBot saves it, with
+from a read-only chat gets the `save` sender decision (`whatsapp-senders.ts`): Catnip saves it, with
 its author and files, for `messaging_history`, and starts no turn, also for a mention or a reply to
-an OpenBot post. `WhatsAppSession` refuses each send to a read-only chat (`place_read_only`) right
+an Catnip post. `WhatsAppSession` refuses each send to a read-only chat (`place_read_only`) right
 before the socket sends it, so a reply, a reaction, a “Working on it…” line, a deletion, a
 `messaging_post` and a send that waited in the chat queue when the mode changed all stay out of the
 chat. `messaging_list_places` marks the place with `readOnly`, and `messaging_post` tells the agent
@@ -724,12 +724,12 @@ mode only while the host has the capability. Only protocol 10 peers get it.
 An allowed group can also be set to “Every message”, in the `every_message` column of
 `projection_messaging_allowed_senders` (migration 76). Read only wins: setting a group read only
 clears `every_message`, and setting a group to every message sets its mode to `reply`. Each message of
-such a group starts the orchestrator, also without a mention or a reply to an OpenBot post
+such a group starts the orchestrator, also without a mention or a reply to an Catnip post
 (`answersEveryMessage` in `whatsapp-senders.ts`, `whatsapp-events.ts`). A message that quotes an
-OpenBot post continues that thread; all other messages of the group share one conversation, as a
+Catnip post continues that thread; all other messages of the group share one conversation, as a
 direct chat does. The owner's own messages in the group still get the `save` decision, because on a
-personal number OpenBot posts as the owner. Each turn prompt in such a group tells the agent to answer
-`NO_REPLY` when the message is not for it (`messaging-prompt.ts`), and OpenBot shows no status
+personal number Catnip posts as the owner. Each turn prompt in such a group tells the agent to answer
+`NO_REPLY` when the message is not for it (`messaging-prompt.ts`), and Catnip shows no status
 reactions there, so the group does not see 👀 on each message. The optional capability
 `whatsapp-every-message-v1`
 ([`whatsapp-every-message-v1.ts`](../../packages/contracts/src/team-protocol/whatsapp-every-message-v1.ts),
@@ -764,7 +764,7 @@ address, the personal API key and the master password in Marketplace › Apps �
 once, in `connect`; no answer carries them. `connect` answers `connecting` at once, because the
 first sign-in can download `bw` and sync the vault for longer than the 15-second request limit. The
 client reads `status` every 2 seconds until the state changes. The host stores the record only after
-it unlocks the vault and finds the folder `Shared with OpenBot`, and unlocks again from it after a
+it unlocks the vault and finds the folder `Shared with Catnip`, and unlocks again from it after a
 restart. The host must reach the server address over HTTPS; the instance firewall of
 [several instances on one host](../docker.md#several-instances-on-one-host) blocks private
 addresses. A host older than this capability hides Bitwarden.
@@ -801,7 +801,7 @@ only when it is an `https:` page on `account.proton.me`
 ([`password-managers-handlers.ts`](../../src/main/ipc/password-managers-handlers.ts)); the renderer
 never names a URL. When the account has an extra password, the status step is `extra-password`, and
 the client sends it with `connect`. The CLI reads it from a FIFO (a named pipe on Windows), never
-from an argument or a file on disk. The host then finds or makes the vault `Shared with OpenBot`,
+from an argument or a file on disk. The host then finds or makes the vault `Shared with Catnip`,
 makes an agent access key that reads only that vault and ends after one year, and signs the
 temporary session out. With `key`, the user pastes an agent access key that they made. The host
 keeps only the access key, in `openbot-protonpass-connector-v1.json`, and the CLI session in
@@ -819,7 +819,7 @@ The Crypto tab of the Vault connects one NEAR Intents agent account (Agent API, 
 [`near-wallet-store.ts`](../../src/main/near-wallet-store.ts). The renderer, the backend and the
 agent processes never get the partner key, the grant token or a signature.
 
-- **Owner.** A passkey. OpenBot does not support an EVM wallet owner. Each owner action (register, create, grant, budget, freeze,
+- **Owner.** A passkey. Catnip does not support an EVM wallet owner. Each owner action (register, create, grant, budget, freeze,
   unfreeze, auto-pay, a vote on a payment) opens `/near/sign` of the account service in the system
   browser ([`near-wallet-signing.ts`](../../src/main/near-wallet-signing.ts)). The request is in the
   URL fragment, which no server gets. The page returns the signature with
@@ -828,7 +828,7 @@ agent processes never get the partner key, the grant token or a signature.
   passkey key type.
 - **Paused state.** Pause marks the wallet paused on the host first, so payments stop at once, then
   signs `agent_freeze`. When NEAR answers `wallet_already_frozen` or `wallet_already_unfrozen` at
-  `generate-intent`, OpenBot takes the action as done. So a pause that NEAR did not apply can be
+  `generate-intent`, Catnip takes the action as done. So a pause that NEAR did not apply can be
   turned off again.
 - **Joined servers (`near-wallet-v1`).** The owner and admins of a server manage its wallet from the
   desktop client and the web client. The host runs the wallet and keeps its file and grant; a client
@@ -840,7 +840,7 @@ agent processes never get the partner key, the grant token or a signature.
   - **Desktop client:** `returnTo: "app"`. The page returns `openbot://near-signature`, and
     [`relayed-near-signatures.ts`](../../src/main/relayed-near-signatures.ts) sends it to the server
     that gave that nonce.
-  - **Web client:** `returnTo: "web"`. The page opens `/near/signed` on the OpenBot site, which gives
+  - **Web client:** `returnTo: "web"`. The page opens `/near/signed` on the Catnip site, which gives
     the result to the open `/app` tab through a `BroadcastChannel` (`openbot:near-signature`). That
     tab sends it to the host with the `signature` route. A web owner action opens a blank tab in the
     click, so that the browser does not block the page.
@@ -849,7 +849,7 @@ agent processes never get the partner key, the grant token or a signature.
   takes a signature only for its one waiting nonce, as on this computer. A vote on a payment from a
   remote chat card still starts on the host; the card's "Open signing page" button opens the page on
   the client. Mobile has no wallet screen.
-- **Grant.** OpenBot holds an agent grant for 30 days. Payments use it; Renew signs a new one.
+- **Grant.** Catnip holds an agent grant for 30 days. Payments use it; Renew signs a new one.
 - **Payments.** An agent calls `request_near_payment`
   ([`attention-registry.ts`](../../src/backend/agent/attention-registry.ts)). All agents can ask, also
   agents made later, until the owner chooses a list on the wallet page; a wallet stored with a list
@@ -858,7 +858,7 @@ agent processes never get the partner key, the grant token or a signature.
   recipient for a domain up to a daily USD limit; the first rule turns off `owner_approval` with one
   signature. The Agent API keeps the daily budget of all payments.
 - **No double payment.** A payment is stored with its idempotency key before it is sent. A lost
-  answer is `uncertain`: OpenBot sends it again with the same key, also after a restart, for one hour.
+  answer is `uncertain`: Catnip sends it again with the same key, also after a restart, for one hour.
 - **Test.** `bun run test:near-wallet-e2e` runs the service against a fake Agent API on 127.0.0.1
   with a real P-256 passkey owner key. The real Agent API has no test network; do not run payments
   against it without the owner's consent.
@@ -940,7 +940,7 @@ There are three parts:
 
 - **Content script** (`src/x-content.ts`, built as one IIFE file, `x-content.js`). It finds the parts of
   an X page with CSS selectors only. When a reply mentions @OpenBot_ and the server answers `ready`, it
-  sets `data-openbot-x-reply="armed"` on the reply button, and CSS gives the button the OpenBot look and
+  sets `data-openbot-x-reply="armed"` on the reply button, and CSS gives the button the Catnip look and
   motion. On a click (or Cmd/Ctrl+Enter), a capture listener reads the post, the posts above it and the
   author's next posts (no replies by other people), and gives them to the worker. It does not stop the
   event and does not click for the user: X posts the reply from the user's own click or its own
@@ -950,7 +950,7 @@ There are three parts:
   opens X.
   When the answer is not `ready` for a reason that the user can fix (signed out, no X agent on the
   server that the extension uses, or no connection to the server), the answer has a `hint` text. The
-  script then sets `data-openbot-x-reply="blocked"`: the button shows a grey OpenBot logo, and its hover
+  script then sets `data-openbot-x-reply="blocked"`: the button shows a grey Catnip logo, and its hover
   text gives the reason and the next step. A click on it sends nothing to the agent, so X posts a normal
   reply. A short state (`not-asked`, `panel-connecting`) has no hint and changes nothing.
   Chrome does not put a new content script into the tabs that are open when the extension installs or
@@ -974,7 +974,7 @@ There are three parts:
   again) and a side panel that has connected send every waiting post at once. Each failure says whether it may have
   reached the server (`XSendResult.reached`): a post that no attempt can have sent waits up to 7 days,
   and one that an attempt may have sent is tried only for 23 hours after that attempt. Nothing of
-  OpenBot shows on X for a post that waits; a post that arrives after a failed attempt, or that is
+  Catnip shows on X for a post that waits; a post that arrives after a failed attempt, or that is
   dropped, gets a browser notification. The worker cannot load a language, so it keeps the texts that the last
   `status` answer brought. The side panel shows the posts that wait, with "Send now". The selectors come from the account service (`X_PAGE_RULES_ROUTE`, at most once an
   hour, by hash) and stay in `chrome.storage.local`. A copy whose hash does not match is dropped. The
@@ -996,7 +996,7 @@ web app that only the new selectors find.
 
 ## Agents on the member's Chrome (host side)
 
-A member can share tabs of the member's own Chrome with the agents of a server, through the OpenBot
+A member can share tabs of the member's own Chrome with the agents of a server, through the Catnip
 Chrome extension (`client-browser-v1`, `packages/contracts/src/team-protocol/client-browser-v1.ts`).
 The extension is a remote client, so no new data channel is necessary:
 
@@ -1020,7 +1020,7 @@ The extension is a remote client, so no new data channel is necessary:
   200; a message that waits through a host restart counts as an app message). Such a turn gets a note
   in its prompt to work in that Chrome, and `list_tabs` adds the shared tabs of each Chrome of the one
   person who requested it (`#turnRequesters`). `open` with `browser: "chrome"` opens a tab in that
-  person's newest shared Chrome. A message from the OpenBot app or the web app, a routine run, or a
+  person's newest shared Chrome. A message from the Catnip app or the web app, a routine run, or a
   message from another agent reaches no Chrome, and the agent instructions do not mention Chrome.
   On a Chrome tab, only `snapshot`, `screenshot`, `navigate`, `click`, `type`, `press`, `scroll`,
   `wait_for`, `run_script` and `close_tab` run; each other tool (Vault, secrets, takeover, uploads,
@@ -1031,7 +1031,7 @@ The extension is a remote client, so no new data channel is necessary:
   their tool descriptions say (`open` reads the new tab). `click`, `type`, `press` and `scroll` do the
   same with `snapshot: true`. When that read fails, the call still succeeds with `snapshotError`,
   because the action happened and the agent must not do it again. `run_script` runs in the same
-  QuickJS sandbox as for the OpenBot browser (`runBrowserScript`). Each `navigate`, `click`, `type`,
+  QuickJS sandbox as for the Catnip browser (`runBrowserScript`). Each `navigate`, `click`, `type`,
   `press`, `scroll`, `waitFor` with text and `snapshot` step is one Chrome command; `sleep` and
   `waitFor(ms)` stay on the host; another step (`evaluate`, `hover`, `selectOption`, `setChecked`, a
   page function) throws in the script and sends nothing. A `snapshot()` step gives the page text to
@@ -1045,12 +1045,12 @@ The extension (`apps/browser-extension`) shares the user's open web tabs while t
 and the "Share browser tabs" switch in Settings is on. The switch is stored in
 `openbot.client-browser.sharing-enabled.v1`; only a stored `false` turns sharing off, so sharing stays
 on after an update until the user turns it off. While it is off, the presence has no tabs, a command
-gets `not-shared`, and the offscreen page closes when it is idle. A tab that an agent works in joins the Chrome tab group "OpenBot" of its
+gets `not-shared`, and the offscreen page closes when it is idle. A tab that an agent works in joins the Chrome tab group "Catnip" of its
 window.
 
 - **Worker** (`src/client-browser-worker.ts`). Only the worker can use `chrome.debugger`, so it owns the
   group, the approvals and the commands. `openbot.client-browser.sharing.v1` keeps
-  only the ID of the OpenBot group, and the worker ignores an `{ off: true }` that an older version
+  only the ID of the Catnip group, and the worker ignores an `{ off: true }` that an older version
   stored. The worker
   answers the presence (the open web tabs, the active tab first, at most 50), and tells the page with
   the connection when a tab opens, closes or changes. A command groups its tab on attach, unless the tab
@@ -1061,7 +1061,7 @@ window.
   answer to `/v1/client-browser/result`. While sharing is on, the offscreen page does not close when it
   is idle, and the worker opens it when the last panel closes or the browser starts.
 - **Commands** (`src/client-browser-executor.ts`). CDP 1.3 on any open web tab: it attaches on demand,
-  puts the tab into the OpenBot group of its window, and detaches after 30 s with no command. Page
+  puts the tab into the Catnip group of its window, and detaches after 30 s with no command. Page
   scripts run in one isolated world per tab, made again after a navigation. `snapshot` keeps a map from
   each `ref` to its element in that world, where page scripts cannot change it. A command gets `not-found` for a closed tab.
   A page dialog (`alert`, `confirm`, `prompt`, `beforeunload`, also from a frame) stops the tab. The
@@ -1104,7 +1104,7 @@ window.
   a notification that stays until the card is answered or ends; a click on it opens the side panel.
   Chrome does not give the window of a side panel, so each side panel sends its window ID over its
   `openbot-panel` port; a panel without one, or a panel page in a tab, counts as not in view.
-  While a card waits, the OpenBot toolbar icon shows the badge "!". The card waits 100 s, then the
+  While a card waits, the Catnip toolbar icon shows the badge "!". The card waits 100 s, then the
   command fails with `timeout`. A command also has a deadline 10 s before the host gives up on it
   (120 s from its arrival): after the deadline it does not act, so the agent is never told "timeout"
   for an action that then runs. These ask every time, also on an allowed site, and have no "Always":
@@ -1143,7 +1143,7 @@ Chrome Web Store permission notes (for the store listing):
 | --- | --- |
 | `debugger` | When the user shares tabs, the user's own agents read and use the user's open tabs (page text, screenshots, clicks and typing), after the user allows each site. Chrome shows its debugging bar while it is attached. |
 | `tabs` | Lists the address and title of the user's open tabs for the user's agents, and opens or closes a tab when an agent asks. |
-| `tabGroups` | Puts the tabs that an agent works in into the "OpenBot" tab group, so the user sees them. |
+| `tabGroups` | Puts the tabs that an agent works in into the "Catnip" tab group, so the user sees them. |
 | `scripting` | After an install or update, loads the X reply script into the x.com and twitter.com tabs that are already open, so a mention works there without a page reload. Chrome shows no warning for it, and x.com and twitter.com in `host_permissions` are the hosts of the content script, so Chrome shows no new host warning. |
 | `downloads` | Holds a download that starts on a site where the user's agent works until the user allows it in the side panel, and cancels it when the user denies it. The extension does not read, open or list the user's files. |
 
@@ -1154,7 +1154,7 @@ of a presence.
 
 ## Agents on the member's computer
 
-A member who uses OpenBot on a joined server (a VPS, a hosted server or another member's computer) can
+A member who uses Catnip on a joined server (a VPS, a hosted server or another member's computer) can
 let the agents of that server use the member's own computer: a shell, files, the default apps and a
 screenshot (`client-computer-v1`, `packages/contracts/src/team-protocol/client-computer-v1.ts`). The
 work runs on the computer that owns it, as in [t3code](https://github.com/pingdotgg/t3code): the host

@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "該主機不支援事件。",
-  "error.backend.databaseIntegrity": "OpenBot 資料庫未通過完整性檢查。",
+  "error.backend.databaseIntegrity": "Catnip 資料庫未通過完整性檢查。",
   "error.backend.creditsHoldAdminOnly": "只有此伺服器的所有者或管理員可以允許助手使用點數。",
   "error.backend.creditsHoldShort": "點數還不夠。",
   "error.backend.creditsHoldAgentsOff": "此伺服器上的助手無法使用點數。請讓伺服器的所有者或管理員開啟。",
@@ -19,8 +19,8 @@ export const messages = {
   "error.backend.browserViewLimit": "該主機上開啟的瀏覽器檢視太多。",
   "error.backend.browserViewEnded": "此頁面的即時畫面已結束。",
   "error.backend.browserViewFailed": "此頁面的即時畫面出錯。",
-  "error.backend.windowTemporarilyUnavailable": "OpenBot 視窗暫時無法使用。",
-  "error.backend.windowUnavailable": "OpenBot 視窗無法使用。",
+  "error.backend.windowTemporarilyUnavailable": "Catnip 視窗暫時無法使用。",
+  "error.backend.windowUnavailable": "Catnip 視窗無法使用。",
   "error.backend.sunshineApiHttp": "Sunshine API 請求失敗（HTTP {status}）。",
   "error.backend.sunshinePortsUnavailable": "遠端桌面沒能預留到空閒的 Sunshine 埠組。",
   "error.backend.moonlightPortsUnavailable": "遠端桌面沒能預留到空閒的 Moonlight WebRTC 埠範圍。",
@@ -35,7 +35,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "Moonlight 拒絕了 Sunshine 的配對。",
   "error.backend.moonlightNoPin": "Moonlight 沒有返回配對 PIN。",
   "error.backend.moonlightPairingIncomplete": "Moonlight 配對沒有完成。",
-  "error.backend.moonlightWebNotEmbedded": "Moonlight Web 不是 OpenBot 內建的建置。",
+  "error.backend.moonlightWebNotEmbedded": "Moonlight Web 不是 Catnip 內建的建置。",
   "error.backend.moonlightEmptyResponse": "Moonlight 的響應內容為空。",
   "error.backend.remoteDesktopTimeout": "遠端桌面請求等待超時。",
   "error.backend.moonlightApiHttp": "Moonlight API 請求失敗（HTTP {status}）。",
@@ -52,11 +52,11 @@ export const messages = {
   "error.backend.browserTeachUnsupported": "此遠端主機不支援錄製任務。",
   "error.backend.browserUserControlUnsupported": "此遠端主機不支援接管瀏覽器分頁。",
   "error.backend.browserSignInUnsupported": "該遠端主機無法接收來自這台電腦的登入資訊。",
-  "error.backend.browserSignInOpenFailed": "OpenBot 沒能開啟登入視窗。",
-  "error.backend.browserSignInLoadFailed": "OpenBot 無法在登入視窗中載入頁面。請檢查網路連線，然後再次開啟登入視窗。",
-  "error.backend.browserSignInReadFailed": "OpenBot 沒能從視窗中讀取登入狀態。",
+  "error.backend.browserSignInOpenFailed": "Catnip 沒能開啟登入視窗。",
+  "error.backend.browserSignInLoadFailed": "Catnip 無法在登入視窗中載入頁面。請檢查網路連線，然後再次開啟登入視窗。",
+  "error.backend.browserSignInReadFailed": "Catnip 沒能從視窗中讀取登入狀態。",
   "error.backend.browserSignInSitePrompt":
-    "此網站要求輸入它自己的使用者名稱和密碼。OpenBot 無法從這台電腦傳送這種登入。",
+    "此網站要求輸入它自己的使用者名稱和密碼。Catnip 無法從這台電腦傳送這種登入。",
   "error.backend.browserStopUnsupported": "此遠端主機無法停止頁面載入。",
   "error.backend.browserLocationFailed": "無法為頁面設定位置。",
   "error.backend.browserPermissionsUnsupported": "此遠端主機無法回應位置請求。",
@@ -70,22 +70,22 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "Sunshine 沒有就緒。{reason}",
   "error.backend.channelLeadModelUnavailable": "頻道負責人的模型不可用。",
   "error.backend.contextCompactionIneffective":
-    "壓縮無法縮小這個聊天：壓縮兩次後，它仍佔用模型上下文視窗的 {percent}%，所以 OpenBot 停止自動壓縮。視窗的大部分被工具和指令佔用。請關閉這個智慧體不需要的 MCP 伺服器或電腦操作，或選擇視窗更大的模型。然後開始新的聊天。",
+    "壓縮無法縮小這個聊天：壓縮兩次後，它仍佔用模型上下文視窗的 {percent}%，所以 Catnip 停止自動壓縮。視窗的大部分被工具和指令佔用。請關閉這個智慧體不需要的 MCP 伺服器或電腦操作，或選擇視窗更大的模型。然後開始新的聊天。",
   "error.backend.contextCompactionStopped":
-    "此對話的壓縮連續失敗了兩次，因此 OpenBot 停止自動壓縮它。每次嘗試都會把整個對話傳送給模型，並消耗你的方案額度。選擇「立即壓縮」重試，或開始新對話。",
+    "此對話的壓縮連續失敗了兩次，因此 Catnip 停止自動壓縮它。每次嘗試都會把整個對話傳送給模型，並消耗你的方案額度。選擇「立即壓縮」重試，或開始新對話。",
   "error.backend.contextCompactionRetrying":
-    "提供方未能壓縮此對話，正在重試。此對話中的新訊息會等待壓縮結束。如果壓縮不能很快結束，OpenBot 會停止它並發送你的訊息。",
+    "提供方未能壓縮此對話，正在重試。此對話中的新訊息會等待壓縮結束。如果壓縮不能很快結束，Catnip 會停止它並發送你的訊息。",
   "error.backend.contextCompactionFailed": "壓縮此對話失敗。對話沒有變化。等待中的訊息現在會發送給智慧體。",
   "error.backend.contextCompactionTimedOut":
-    "壓縮此對話超時，因此 OpenBot 已停止它。對話沒有變化。等待中的訊息現在會發送給智慧體。",
+    "壓縮此對話超時，因此 Catnip 已停止它。對話沒有變化。等待中的訊息現在會發送給智慧體。",
   "error.backend.providerModelAtCapacity":
     "該模型已滿載。提供方會在幾分鐘後重試。要立即繼續，請停止本輪並選擇其他模型。",
   "error.backend.providerRetrying":
     "提供方已 {attempts} 次未能完成這個請求，正在重試。如果智慧體沒有繼續，請停止本輪。",
   "error.backend.providerRetryingLargeContext":
-    "提供方已 {attempts} 次未能完成這個請求，正在重試。這個聊天佔用模型上下文視窗的 {percent}%。如果智慧體沒有繼續，請停止本輪：OpenBot 會在下一條訊息前壓縮聊天。",
+    "提供方已 {attempts} 次未能完成這個請求，正在重試。這個聊天佔用模型上下文視窗的 {percent}%。如果智慧體沒有繼續，請停止本輪：Catnip 會在下一條訊息前壓縮聊天。",
   "error.backend.sharedDataUnavailable": "暫時無法使用共享資料。",
-  "error.backend.shuttingDown": "OpenBot 即將關閉。",
+  "error.backend.shuttingDown": "Catnip 即將關閉。",
   "error.backend.channelUnconfirmedStart": "該頻道有一項尚未確認啟動的分配。請先確認其結果，再刪除頻道。",
   "error.backend.channelNotFound": "找不到該頻道。",
   "error.backend.channelMemberUnavailable": "頻道里有成員無法使用。",
@@ -148,7 +148,7 @@ export const messages = {
   "error.backend.routineRunFailedNoReason": "執行因錯誤而停止，但沒有收到原因。開啟這次執行，檢視智慧體做了什麼。",
   "error.backend.turnNotStarted": "供應商沒有開始這一輪。",
   "error.backend.turnStartUnconfirmed":
-    "{provider} 未及時確認已開始處理這條訊息。為避免重複執行，OpenBot 不會再次傳送。OpenBot 最多等待 5 分鐘讓智慧體開始。",
+    "{provider} 未及時確認已開始處理這條訊息。為避免重複執行，Catnip 不會再次傳送。Catnip 最多等待 5 分鐘讓智慧體開始。",
   "error.backend.turnStartAbandoned": "智慧體在 5 分鐘內未開始處理這條訊息。請重新發送這條訊息。",
   "error.backend.routineResultConnectionOff": "該訊息連線已關閉或被移除。請選擇其他位置。",
   "error.backend.routineResultNoDelivery": "這次執行沒有可重新發送的回答。",
@@ -184,7 +184,7 @@ export const messages = {
   "error.backend.queueOrderStale": "佇列順序已過期。請重新整理佇列後重試。",
   "error.backend.fileGone": "該檔案不存在或已被刪除。",
   "error.backend.managedAttachmentChanged": "託管附件缺失或已更改：{name}",
-  "error.backend.mailboxStateCorrupt": "信箱狀態已損壞，或來自更新版本的 OpenBot；拒絕覆蓋它。",
+  "error.backend.mailboxStateCorrupt": "信箱狀態已損壞，或來自更新版本的 Catnip；拒絕覆蓋它。",
   "error.backend.recipientDeleting": "該收件人正在刪除。請在刪除完成後重試。",
   "error.backend.recipientHidden": "該助手已隱藏。請先恢復它，再發送訊息。",
   "error.backend.agentIdUnknown": "沒有 ID 為 {id} 的助手。請用 openbot.list_agents 取得 ID，然後重試。",
@@ -199,7 +199,7 @@ export const messages = {
   "error.backend.videoGenerationInterrupted": "影片生成已中斷。",
   "error.backend.grokVideoNoQuota": "你的 Grok 帳號無法生成影片。請改用點數生成影片。",
   "error.backend.attachmentNotRegularFile": "僅支援附加常規檔案：{name}",
-  "error.backend.attachmentCopyFailed": "OpenBot 沒能複製 {name}。",
+  "error.backend.attachmentCopyFailed": "Catnip 沒能複製 {name}。",
   "error.backend.routineNameRequired": "需要自動化任務的名稱。",
   "error.backend.routineNameTooLong": "自動化任務的名稱太長。",
   "error.backend.routineInstructionRequired": "需要自動化任務的指令。",
@@ -220,14 +220,14 @@ export const messages = {
   "error.backend.routineDeletionBusy": "此智慧體正在刪除另一個自動化任務。",
   "error.backend.routineWaitForAgent": "請等助手的操作完成後，再執行自動化任務。",
   "error.backend.routineRunStarting": "這次自動化任務的執行仍在啟動。請在其輪次開始後重試。",
-  "error.backend.routineRunNoSession": "OpenBot 無法中斷目前執行的自動化任務，因為它的供應商會話不可用。",
+  "error.backend.routineRunNoSession": "Catnip 無法中斷目前執行的自動化任務，因為它的供應商會話不可用。",
   "error.backend.interruptSelf": "智慧體不能打斷自己。",
   "error.backend.interruptOtherWork":
     "該助手正在處理一項不是由你的訊息啟動的任務。只有使用者或該任務的傳送者可以停止它。",
   "error.backend.interruptSharedWork":
     "該助手的這一輪在處理你的訊息，同時也在處理來自使用者或其他助手的訊息。只有使用者可以在該助手的聊天中用「停止助手」停止它。",
   "error.backend.interruptStarting": "該助手仍在啟動一輪。請在該輪開始後重試。",
-  "error.backend.interruptNoSession": "OpenBot 無法中斷該助手，因為它的供應商會話不可用。",
+  "error.backend.interruptNoSession": "Catnip 無法中斷該助手，因為它的供應商會話不可用。",
   "error.backend.memoryTextRequired": "需要記憶文字。",
   "error.backend.memoryTextTooLong": "記憶文字太長。",
   "error.backend.mcpServerGone": "這個 MCP 伺服器已不存在。",
@@ -255,9 +255,9 @@ export const messages = {
   "error.backend.messagePinNotFound": "此訊息不在聊天中。",
   "error.backend.messagePinLimit": "此聊天已有 50 條置頂訊息。請先取消置頂一條，再置頂其他訊息。",
   "error.backend.routineFlowHandoffFailed": "該自動化任務無法把工作交給這個助手。",
-  "error.backend.mcpServerLimit": "OpenBot 最多可儲存 {limit} 個 MCP 伺服器。",
+  "error.backend.mcpServerLimit": "Catnip 最多可儲存 {limit} 個 MCP 伺服器。",
   "error.backend.mcpServerNameTaken": "已有名為 {name} 的 MCP 伺服器。",
-  "error.backend.mcpServerInvalid": "OpenBot 無法儲存此 MCP 伺服器配置。",
+  "error.backend.mcpServerInvalid": "Catnip 無法儲存此 MCP 伺服器配置。",
   "error.backend.mcpHeaderNameInvalid":
     "標頭名稱不能包含空格或 : ( ) / 等符號。請使用 Authorization 這樣的名稱，並將金鑰或令牌填入「值」。",
   "error.backend.mcpServerNoAnswer": "該伺服器在 {seconds} 秒內沒有響應。",
@@ -267,16 +267,16 @@ export const messages = {
   "error.backend.mcpSignInAccountRefused":
     "伺服器拒絕了你登入所用的帳號。請確認該帳號可以使用此服務。要使用其他帳號，請先登出，再重新登入。",
   "error.backend.mcpSignInClientRefused":
-    "完成登入時，登入伺服器未接受 OpenBot。請重新登入，OpenBot 會重新向伺服器註冊。",
-  "error.backend.googleSignInNeedsAccount": "請先登入你的 OpenBot 帳戶。OpenBot 需要它來完成 Google 登入。",
-  "error.backend.googleSignInUnavailable": "OpenBot 無法完成 Google 登入。請稍後重試。",
-  "error.backend.googleMcpDailyLimit": "{service} 已達到此 Google 帳號今天的 OpenBot 限額。明天即可再次使用。",
+    "完成登入時，登入伺服器未接受 Catnip。請重新登入，Catnip 會重新向伺服器註冊。",
+  "error.backend.googleSignInNeedsAccount": "請先登入你的 Catnip 帳戶。Catnip 需要它來完成 Google 登入。",
+  "error.backend.googleSignInUnavailable": "Catnip 無法完成 Google 登入。請稍後重試。",
+  "error.backend.googleMcpDailyLimit": "{service} 已達到此 Google 帳號今天的 Catnip 限額。明天即可再次使用。",
   "error.backend.googleMcpLimited": "Google 暫時限制了 {service} 的使用。請稍後重試。",
   "error.backend.googleAppsLimitReached":
     "{service} 已停止：此伺服器已用完本月 Google 應用的點數上限。所有者或管理員可以在「伺服器設定 > Google 應用」中更改上限。",
   "error.backend.googleAppsNoCredits":
     "{service} 已停止：此伺服器的點數不足，無法繼續呼叫 Google 應用。所有者或管理員可以在「伺服器設定 > Google 應用」中購買點數。",
-  "error.backend.googleAppsCreditsUnavailable": "OpenBot 現在無法取得 {service} 呼叫所需的點數。請稍後重試。",
+  "error.backend.googleAppsCreditsUnavailable": "Catnip 現在無法取得 {service} 呼叫所需的點數。請稍後重試。",
   "error.backend.googleAppsMonthlyLimit": "此伺服器本月已沒有付費的 Google 應用呼叫。請新增點數，然後重試。",
   "error.backend.mcpSignInAppRefused":
     "登入伺服器未接受該伺服器的登入應用。請檢查登入應用的用戶端 ID 和用戶端金鑰，然後重新登入。",
@@ -286,37 +286,37 @@ export const messages = {
   "error.backend.mcpProviderLimit":
     "此智慧體只能使用有限數量的 MCP 伺服器。要使用此伺服器，請關閉智慧體不需要的 MCP 伺服器。",
   "error.backend.mcpRegistrationRefused":
-    "該登入伺服器暫不接受 OpenBot 作為應用。這不是你的帳戶的問題。請用其他方式連線，例如本機 MCP 伺服器。",
+    "該登入伺服器暫不接受 Catnip 作為應用。這不是你的帳戶的問題。請用其他方式連線，例如本機 MCP 伺服器。",
   "error.backend.mcpRegistrationUnavailable":
-    "登入伺服器無法將 OpenBot 註冊為應用，這與你的帳號無關。要連線，請在 市場、應用 中儲存此伺服器，然後為它新增登入應用。",
+    "登入伺服器無法將 Catnip 註冊為應用，這與你的帳號無關。要連線，請在 市場、應用 中儲存此伺服器，然後為它新增登入應用。",
   "error.backend.mcpSignInAppNeeded":
-    "登入伺服器無法將 OpenBot 註冊為應用，這與你的帳號無關。要連線，請在 市場、應用 中開啟此伺服器，點選 測試連線，然後新增登入應用。",
+    "登入伺服器無法將 Catnip 註冊為應用，這與你的帳號無關。要連線，請在 市場、應用 中開啟此伺服器，點選 測試連線，然後新增登入應用。",
   "error.backend.mcpSignInAbandonedGeneric": "登入已被放棄。",
   "error.backend.mcpSignInForgotten": "MCP 登入在進行期間被遺忘。",
   "error.backend.mcpSignInAbandoned": "MCP 登入已被放棄。",
   "error.backend.mcpSignInNoBrowser": "此 MCP 登入無法開啟瀏覽器。",
   "error.backend.mcpSignInNotWebPage": "登入地址指向的不是網頁。",
   "error.backend.mcpSignInRequired": "該伺服器要求你登入。選擇「登入」，在瀏覽器中繼續。",
-  "error.backend.mcpSignInOnHost": "此伺服器要求登入。請在主機電腦上的 OpenBot 中登入。",
-  "error.backend.mcpSignInNeedsHttps": "該伺服器要求登入，而 OpenBot 只透過 https 登入。請把 URL 改為 {url}。",
+  "error.backend.mcpSignInOnHost": "此伺服器要求登入。請在主機電腦上的 Catnip 中登入。",
+  "error.backend.mcpSignInNeedsHttps": "該伺服器要求登入，而 Catnip 只透過 https 登入。請把 URL 改為 {url}。",
   "error.backend.mcpSignInOtherAddress": "此伺服器只能在 {url} 登入。請將 URL 改為此地址，然後重新登入。",
   "error.backend.mcpSignInCancelled": "已取消登入。",
   "error.backend.mcpSignInTimedOut": "沒有在瀏覽器中完成登入。",
   "error.backend.mcpSignInRefused": "登入頁面拒絕了訪問。請重新登入。",
   "error.backend.mcpSignInResponseTimedOut": "登入響應未能及時到達。",
-  "error.backend.mcpSignInMetadataUnreadable": "OpenBot 無法讀取此伺服器的登入資訊。請檢查伺服器地址後重試。",
+  "error.backend.mcpSignInMetadataUnreadable": "Catnip 無法讀取此伺服器的登入資訊。請檢查伺服器地址後重試。",
   "error.backend.mcpSignInAnswerUnreadable":
-    "登入伺服器傳送了 OpenBot 無法讀取的響應。如果該服務為你提供了 API 金鑰或令牌，請將其新增到該伺服器的設定中，然後重新測試連線。",
+    "登入伺服器傳送了 Catnip 無法讀取的響應。如果該服務為你提供了 API 金鑰或令牌，請將其新增到該伺服器的設定中，然後重新測試連線。",
   "error.backend.mcpServerExited": "該伺服器在響應之前就停止了。請在終端中執行該命令，檢視它的錯誤。",
   "error.backend.mcpServerExitedWithOutput": "伺服器在響應之前就停止了。它輸出了：{detail}",
   "error.backend.mcpServerDownloadFailed": "伺服器沒有啟動，因為下載失敗。請檢查網路連線，然後重試。",
   "error.backend.mcpServerFailedToStart": "伺服器沒有啟動：{reason}",
   "error.backend.mcpServerProgramMissing":
-    "OpenBot 無法啟動 MCP 伺服器 {name}，因為執行 OpenBot 的電腦上沒有安裝它的程式。請在那台電腦上安裝提供 {name} 的應用，或在 市場、應用 中關閉 {name}。",
+    "Catnip 無法啟動 MCP 伺服器 {name}，因為執行 Catnip 的電腦上沒有安裝它的程式。請在那台電腦上安裝提供 {name} 的應用，或在 市場、應用 中關閉 {name}。",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} 無法使用 MCP 伺服器 {name}，因為它的工具 {tool} 的輸入格式不受 {provider} 支援。{provider} 智慧體會在沒有 {name} 的情況下工作。使用其他提供方的智慧體仍可使用它。",
   "error.backend.mcpServerToolCheckPending":
-    "由於 {name} 沒有及時傳送工具清單，{provider} 智慧體不會在此聊天中使用 MCP 伺服器 {name}。OpenBot 檢查完它的工具後，之後的聊天可以使用 {name}。",
+    "由於 {name} 沒有及時傳送工具清單，{provider} 智慧體不會在此聊天中使用 MCP 伺服器 {name}。Catnip 檢查完它的工具後，之後的聊天可以使用 {name}。",
   "error.backend.mcpServerStartAbandoned": "伺服器啟動前 {provider} 已停止等待，因此其智慧體無法獲得此伺服器的工具。",
   "error.backend.mcpServerStoppedDuringCall": "MCP 伺服器在響應此次呼叫前停止了。",
   "error.backend.mcpToolSchemaRefused":
@@ -328,7 +328,7 @@ export const messages = {
   "error.backend.mcpServerFailedForProvider":
     "{provider} 無法啟動 MCP 伺服器 {name}。請在 市場、應用 中開啟 {name} 並選擇「測試連線」檢視原因。",
   "error.backend.mcpServerFailedInProvider":
-    "{provider} 無法啟動 MCP 伺服器 {name}，{provider} 無法使用它的工具。{provider} 會自行啟動伺服器，因此 OpenBot 中的連線測試可能會成功。請開始新的聊天后再試一次。",
+    "{provider} 無法啟動 MCP 伺服器 {name}，{provider} 無法使用它的工具。{provider} 會自行啟動伺服器，因此 Catnip 中的連線測試可能會成功。請開始新的聊天后再試一次。",
   "error.backend.mcpServerTimedOutInProvider":
     "{provider} 無法啟動 MCP 伺服器 {name}，因為伺服器沒有及時響應。請開始新的聊天后再試一次。",
   "error.backend.mcpServerUnavailableInProvider":
@@ -338,12 +338,12 @@ export const messages = {
   "error.backend.githubToolsNotStarted":
     "{provider} 無法取得 GitHub 工具，因為 GitHub 沒有響應。請在 市場、應用 中開啟 GitHub，如果它提示，請重新連線。然後開始新的聊天再試一次。",
   "error.backend.computerUseNotStarted":
-    "{provider} 無法啟動 Computer Use，所以智慧體現在無法使用其他應用。請開始新的聊天再試一次。如果再次失敗，請重新啟動 OpenBot，並在 設定、Computer Use 中檢查設定。",
-  "error.backend.mcpOAuthProxyUnavailable": "OpenBot 無法為該伺服器啟動本機登入連線。請重新啟動 OpenBot 後重試。",
-  "error.backend.mcpOAuthSignInNeeded": "該 MCP 伺服器的登入已結束。使用者必須在 OpenBot 中重新登入。",
-  "error.backend.mcpServerUnreachable": "OpenBot 無法連線該伺服器。請檢查 URL 和你的網路。",
+    "{provider} 無法啟動 Computer Use，所以智慧體現在無法使用其他應用。請開始新的聊天再試一次。如果再次失敗，請重新啟動 Catnip，並在 設定、Computer Use 中檢查設定。",
+  "error.backend.mcpOAuthProxyUnavailable": "Catnip 無法為該伺服器啟動本機登入連線。請重新啟動 Catnip 後重試。",
+  "error.backend.mcpOAuthSignInNeeded": "該 MCP 伺服器的登入已結束。使用者必須在 Catnip 中重新登入。",
+  "error.backend.mcpServerUnreachable": "Catnip 無法連線該伺服器。請檢查 URL 和你的網路。",
   "error.backend.mcpServerCertificateUntrusted":
-    "OpenBot 不信任該伺服器的安全證書。請確認執行 OpenBot 的電腦信任此證書。如果你是在 OpenBot 啟動後才信任它的，請在那台電腦上退出 OpenBot，然後重新開啟。",
+    "Catnip 不信任該伺服器的安全證書。請確認執行 Catnip 的電腦信任此證書。如果你是在 Catnip 啟動後才信任它的，請在那台電腦上退出 Catnip，然後重新開啟。",
   "error.backend.mcpLocalServerOff":
     "這台電腦上 {address} 沒有伺服器響應。請啟動該伺服器，或在執行它的應用中將其開啟，然後重試。",
   "error.backend.mcpServerBlocked": "這台電腦阻止了與該伺服器的連線。請檢查你的防火牆或安全軟體，然後重試。",
@@ -351,7 +351,7 @@ export const messages = {
     "該地址上有響應，但不是透過 Streamable HTTP 的 MCP 伺服器。請檢查 URL，並更新執行該伺服器的應用。",
   "error.backend.mcpServerKeyNotAccepted": "伺服器沒有接受該 API 金鑰。請檢查金鑰，然後重試。",
   "error.backend.mcpRemoteBridge":
-    "{reason} 此命令執行的是 mcp-remote 橋接。請改為選擇 Streamable HTTP 並使用 URL {url}，OpenBot 會幫你登入。",
+    "{reason} 此命令執行的是 mcp-remote 橋接。請改為選擇 Streamable HTTP 並使用 URL {url}，Catnip 會幫你登入。",
   "error.backend.oauthNotHttps": "OAuth 端點 {origin} 不是 https，因此沒有傳送憑據。",
   "error.backend.oauthTooManyRedirects": "OAuth 端點重定向的次數太多。",
   "error.backend.oauthRedirectOrigin": "OAuth 端點重定向到了 {origin}，因此沒有轉發憑據。",
@@ -380,7 +380,7 @@ export const messages = {
   "error.backend.dashboardRefresh": "自動更新需要一個命令，以及 10 秒到 1 天之間的間隔。",
   "error.backend.dashboardPageLimit": "儀表板最多隻能有 {limit} 個頁面。",
   "error.backend.dashboardPageGone": "頁面不存在或已被移除。",
-  "error.backend.dashboardPagePublishUnavailable": "請登入 OpenBot 以發布頁面。",
+  "error.backend.dashboardPagePublishUnavailable": "請登入 Catnip 以發布頁面。",
   "error.backend.dashboardPageContent": "頁面標題或正文為空或過長，或者其來源或例行任務無效。",
   "error.backend.workflowFolderLimit": "一台伺服器最多可有 {limit} 個工作流資料夾。",
   "error.backend.workflowFolderPlacementLimit": "資料夾中的工作流過多。",
@@ -415,14 +415,14 @@ export const messages = {
   "error.backend.approvalInactive": "該批准已不再有效。",
   "error.backend.approvalOwnerOnly": "只有伺服器所有者可以批准此操作。",
   "error.backend.feedbackNeedsPhone":
-    "只有 OpenBot 手機應用可以傳送這份報告，因為它會附上手機的版本和支援日誌。請在手機上開啟此對話。如果在手機上也看到這條訊息，請更新手機應用。",
+    "只有 Catnip 手機應用可以傳送這份報告，因為它會附上手機的版本和支援日誌。請在手機上開啟此對話。如果在手機上也看到這條訊息，請更新手機應用。",
   "error.backend.takeoverInactive": "此次瀏覽器接管已失效。",
   "error.backend.authSubmitting": "認證資訊正在提交中。",
-  "error.backend.apiKeyListFailed": "OpenBot 無法讀取已儲存的 API 金鑰。",
-  "error.backend.apiKeySaveFailed": "OpenBot 無法儲存 API 金鑰。請重試。",
+  "error.backend.apiKeyListFailed": "Catnip 無法讀取已儲存的 API 金鑰。",
+  "error.backend.apiKeySaveFailed": "Catnip 無法儲存 API 金鑰。請重試。",
   "error.backend.apiKeySaving": "API 金鑰已在儲存過程中。",
   "error.backend.apiKeyAnswerUnreadable":
-    "OpenBot 無法讀取 API 金鑰。請輸入不超過 8,000 個字元的金鑰，並選擇誰可以使用它。",
+    "Catnip 無法讀取 API 金鑰。請輸入不超過 8,000 個字元的金鑰，並選擇誰可以使用它。",
   "error.backend.vaultItemSaving": "該保險庫項目正在儲存中。",
   "error.backend.authRequestInactive": "該安全認證請求已不再有效。",
   "error.backend.secureAuthUnavailable": "安全認證不可用。",
@@ -443,16 +443,16 @@ export const messages = {
   "error.backend.browserProxyUnreachable": "代理 {name} 沒有響應，因此頁面沒有開啟。",
   "error.backend.browserProxySignInRefused": "代理 {name} 拒絕了登入，因此頁面沒有開啟。",
   "error.backend.browserSystemProxyFailed":
-    "執行 OpenBot 的電腦設定中的代理沒有響應或拒絕了連線，因此頁面沒有開啟。請檢查該電腦的代理設定。",
+    "執行 Catnip 的電腦設定中的代理沒有響應或拒絕了連線，因此頁面沒有開啟。請檢查該電腦的代理設定。",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "網站或執行 OpenBot 的電腦設定中的代理沒有應答就關閉了連線，因此頁面沒有開啟。如果所有網站都打不開，請檢查該電腦的代理設定。",
+    "網站或執行 Catnip 的電腦設定中的代理沒有應答就關閉了連線，因此頁面沒有開啟。如果所有網站都打不開，請檢查該電腦的代理設定。",
   "error.backend.browserProfileProxyOrSiteClosed":
     "網站或此瀏覽器設定檔的代理沒有應答就關閉了連線，因此頁面沒有開啟。如果所有網站都打不開，請檢查該設定檔的代理。",
   "error.backend.browserProxyComputerUnreachable": "此設定檔使用的電腦沒有響應，因此頁面沒有開啟。",
   "error.backend.browserProxyMemberComputerOffline":
-    "{name} 的電腦已離線，因此頁面沒有開啟。請在那台電腦上開啟 OpenBot。所有者或管理員也可以把此瀏覽器設定檔的代理改為「自動」。",
+    "{name} 的電腦已離線，因此頁面沒有開啟。請在那台電腦上開啟 Catnip。所有者或管理員也可以把此瀏覽器設定檔的代理改為「自動」。",
   "error.backend.browserProxyComputerOffline":
-    "此設定檔使用的電腦已離線，因此頁面沒有開啟。請在那台電腦上開啟 OpenBot。所有者或管理員也可以把此瀏覽器設定檔的代理改為「自動」。",
+    "此設定檔使用的電腦已離線，因此頁面沒有開啟。請在那台電腦上開啟 Catnip。所有者或管理員也可以把此瀏覽器設定檔的代理改為「自動」。",
   "error.backend.browserProxyComputerSiteNotFound":
     "此設定檔使用的電腦找不到此網站，因此頁面沒有開啟。請檢查地址。如果沒有任何網站能開啟，請檢查那台電腦的網際網路連線。",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -481,13 +481,13 @@ export const messages = {
   "error.backend.mcpServerHttpUrl": "該伺服器返回了 {status}。請檢查 URL。連結可能有誤、已過期或已被刪除。",
   "error.backend.mcpServerTemporaryFailure": "{host} 目前出現問題。請幾分鐘後再試。",
   "error.backend.mcpServerBlocksNetwork":
-    "{host} 阻止了來自執行 OpenBot 的電腦所在網路的連線。重新登入沒有用。請稍後再試，或換用其他網路。",
+    "{host} 阻止了來自執行 Catnip 的電腦所在網路的連線。重新登入沒有用。請稍後再試，或換用其他網路。",
   "error.backend.mcpServerBearerKey":
     "此伺服器使用 API 金鑰，而不是登入。在「請求標頭」中，將鍵設為 Authorization，將值設為 Bearer、一個空格和你的 API 金鑰。",
   "error.backend.mcpSignInAppUrl": "登入應用需要有效的伺服器 URL。",
   "error.backend.mcpSignInAppClientId": "輸入登入應用的用戶端 ID。",
   "error.backend.mcpSignInAppIssuerChanged":
-    "該 MCP 伺服器的登入伺服器已變化，因此 OpenBot 沒有把登入應用發給它。如果這個變化是正確的，請移除該登入應用後重新新增。",
+    "該 MCP 伺服器的登入伺服器已變化，因此 Catnip 沒有把登入應用發給它。如果這個變化是正確的，請移除該登入應用後重新新增。",
   "error.backend.mcpSignInAppNoServer": "新增登入應用之前，請先把此 MCP 伺服器儲存為 URL 伺服器。",
   "error.backend.mcpSignInAppUnavailable": "這台電腦無法儲存登入應用。",
   "error.backend.taskMoveRefused": "只有你單獨發給此智慧體的訊息才能作為任務執行。",
@@ -513,14 +513,14 @@ export const messages = {
   "error.backend.taskUnfinishedLimit": "該助手已有 {count} 個未完成的任務。請等其中一個結束後再啟動新任務。",
   "error.backend.taskOpenLimitReached": "該助手已有 {count} 個未關閉的任務。請先關閉一個任務，再開始或開啟另一個。",
   "error.backend.taskRemoteUnsupported": "任務僅適用於這台電腦上的助手。",
-  "error.backend.taskMessageFailed": "OpenBot 無法將訊息傳送給該任務，請稍後重試。",
-  "error.backend.taskStartFailed": "OpenBot 無法開始該任務。請改為在這一輪中完成這項工作。",
-  "error.backend.uiBlockActionRunning": "OpenBot 仍在執行此操作。請等待完成。",
-  "error.backend.gmailDraftChanged": "OpenBot 顯示草稿後草稿已更改，因此未傳送。請讓智慧體再次顯示。",
+  "error.backend.taskMessageFailed": "Catnip 無法將訊息傳送給該任務，請稍後重試。",
+  "error.backend.taskStartFailed": "Catnip 無法開始該任務。請改為在這一輪中完成這項工作。",
+  "error.backend.uiBlockActionRunning": "Catnip 仍在執行此操作。請等待完成。",
+  "error.backend.gmailDraftChanged": "Catnip 顯示草稿後草稿已更改，因此未傳送。請讓智慧體再次顯示。",
   "error.backend.gmailSendFailed": "Gmail 未傳送草稿：{reason}",
   "error.backend.memorySourceSignedOut": "此助手尚未登入 {name}。請讓使用者在你的設定中重新登入。",
   "error.backend.webhookDomainInvalid": "請輸入域名，例如 hooks.example.com。",
-  "error.backend.webhookDomainUnreachable": "OpenBot 無法訪問 https://{domain}。請檢查 DNS 記錄和 TLS 證書，然後重試。",
+  "error.backend.webhookDomainUnreachable": "Catnip 無法訪問 https://{domain}。請檢查 DNS 記錄和 TLS 證書，然後重試。",
   "error.backend.webhookDomainNotForwarded":
     "{domain} 沒有將 Webhook 請求原樣傳送到 hooks.openbot.run。請檢查代理，然後重試。",
   "error.backend.dashboardPageChanged": "儀表盤頁面已更改。請檢查後重試。",

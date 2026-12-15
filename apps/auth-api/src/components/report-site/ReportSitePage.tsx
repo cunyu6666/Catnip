@@ -2,7 +2,6 @@ import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import type { JSX } from "@solidjs/web";
 import { Link } from "@tanstack/solid-router";
 import { createSignal, createUniqueId, For, Show } from "solid-js";
-import { CONTACT_EMAIL } from "../../lib/contact";
 import { LandingIcon } from "../landing/LandingIcon";
 import type { ReportSiteText } from "../transactional/page-text";
 import { TransactionalPage } from "../transactional/TransactionalPage";
@@ -164,9 +163,7 @@ export function ReportSitePage(props: { hostname: string; lang: string; text: Re
             </button>
             <Show when={form.status() === "failed"}>
               <p class="contact-privacy contact-failed" role="alert">
-                {form.failure()} {props.text.writeTo.before}
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                {props.text.writeTo.after}
+                {form.failure()}
               </p>
             </Show>
           </div>

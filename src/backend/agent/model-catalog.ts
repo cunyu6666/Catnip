@@ -3,6 +3,7 @@ import { isAgentModel, isReasoningEffort } from "@openbot/contracts/ipc";
 import { createOpenBotLogger, registerPublicValues } from "@openbot/logging";
 import { Effect, Result } from "effect";
 import type { AgentClient, AgentProvider } from "./../agent-client";
+import { getCatuiConnection } from "../catui-connection";
 import { providerCheckTimeoutMs } from "../disk-restore";
 import { decodeModelListResponse, type ModelListResponse } from "./../protocol";
 import { providerFailure } from "../provider-client-effects";
@@ -101,6 +102,23 @@ export class ModelCatalog {
     catalog: ProviderModelCatalog = {},
     timeoutMs?: number,
   ) {
+    if (client.provider === "catui") {
+      const connection = getCatuiConnection();
+      const models: AgentModelOption[] = connection
+        ? [
+            {
+              provider: "catui",
+              id: connection.model,
+              name: connection.model,
+              description: "",
+              defaultReasoningEffort: "medium",
+              supportedReasoningEfforts: ["medium"],
+              reasoningEffortConfigurable: false,
+            },
+          ]
+        : [];
+      return { models, listed: models.length };
+    }
     const serverModels = new Map<string, ModelListResponse["data"][number]>();
     const cursors = new Set<string>();
     let cursor: string | undefined;

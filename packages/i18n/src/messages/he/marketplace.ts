@@ -26,7 +26,7 @@ export const messages = {
   "marketplace.description.agents": "סוכנים מוכנים עם הנחיות ומיומנויות משלהם.",
   "marketplace.description.skills": "הנחיות שמלמדות סוכן משימה או כלי.",
 
-  "marketplace.plugins.missing": "התוסף הזה אינו בקטלוג של OpenBot.",
+  "marketplace.plugins.missing": "התוסף הזה אינו בקטלוג של Catnip.",
 
   "marketplace.agents.loadingDetail": "טוען פרטי סוכן…",
   "marketplace.agents.skills": "מיומנויות",
@@ -37,16 +37,16 @@ export const messages = {
   "marketplace.agents.yours": "הסוכנים שלך",
   "marketplace.agents.all": "כל הסוכנים",
   "marketplace.agents.missing": "הסוכן הזה אינו בחנות.",
-  "marketplace.agents.trust.reviewed": "נוצר על ידי משתמש OpenBot אחר. OpenBot בדק אותו לפני שפורסם.",
+  "marketplace.agents.trust.reviewed": "נוצר על ידי משתמש Catnip אחר. Catnip בדק אותו לפני שפורסם.",
   "marketplace.agents.trust.reviewedBeforeAdd":
-    "נוצר על ידי משתמש OpenBot אחר. OpenBot בדק אותו לפני שפורסם. אחרי ההוספה הוא יכול לפעול בשמך.",
-  "marketplace.agents.trust.pending": "שותף על ידי יוצרו לפני ש-OpenBot בדק אותו.",
+    "נוצר על ידי משתמש Catnip אחר. Catnip בדק אותו לפני שפורסם. אחרי ההוספה הוא יכול לפעול בשמך.",
+  "marketplace.agents.trust.pending": "שותף על ידי יוצרו לפני ש-Catnip בדק אותו.",
   "marketplace.agents.trust.pendingBeforeAdd":
-    "שותף על ידי יוצרו לפני ש-OpenBot בדק אותו. אחרי ההוספה הוא יכול לפעול בשמך.",
+    "שותף על ידי יוצרו לפני ש-Catnip בדק אותו. אחרי ההוספה הוא יכול לפעול בשמך.",
   "marketplace.agents.source.pending": "עדיין לא נבדק",
 
   "marketplace.skill.loading": "טוען מיומנות",
-  "marketplace.try.readFailed": "OpenBot לא הצליח לקרוא את המיומנויות של הסוכן הזה. יש לנסות שוב.",
+  "marketplace.try.readFailed": "Catnip לא הצליח לקרוא את המיומנויות של הסוכן הזה. יש לנסות שוב.",
   "marketplace.try.enable": "יש להפעיל את המיומנות הזו בהגדרות הסוכן כדי לנסות אותה.",
   "marketplace.try.repair": "יש לתקן את המיומנות הזו בהגדרות הסוכן כדי לנסות אותה.",
   "marketplace.try.update": "יש לעדכן את המיומנות הזו כדי לנסות את הגרסה הזו.",
@@ -132,8 +132,8 @@ export const messages = {
   "marketplace.xApp.title": "X",
   "marketplace.xApp.tagline": "מגיבים לפוסט ב-X עם @openbot_, וסוכן עושה את העבודה",
   "marketplace.xApp.description":
-    "X מוסיף לשרת הזה סוכן אחד, שגם הוא נקרא X. ב-X אפשר להגיב לכל פוסט ולתייג את @openbot_ עם הבקשה: לסכם, לתרגם, לנסח טיוטת תגובה, לשמור הערה או להגדיר תזכורת. התוסף של OpenBot ל-Chrome קורא את הפוסט ושולח אותו לסוכן X, ו-X מפרסם את התגובה שלך כרגיל. התשובה ממתינה בצ'אט של X ב-OpenBot. סוכן X אף פעם לא מפרסם, לא עושה לייק, לא עוקב ולא שולח הודעות ב-X.",
-  "marketplace.xApp.developer": "OpenBot",
+    "X מוסיף לשרת הזה סוכן אחד, שגם הוא נקרא X. ב-X אפשר להגיב לכל פוסט ולתייג את @openbot_ עם הבקשה: לסכם, לתרגם, לנסח טיוטת תגובה, לשמור הערה או להגדיר תזכורת. התוסף של Catnip ל-Chrome קורא את הפוסט ושולח אותו לסוכן X, ו-X מפרסם את התגובה שלך כרגיל. התשובה ממתינה בצ'אט של X ב-Catnip. סוכן X אף פעם לא מפרסם, לא עושה לייק, לא עוקב ולא שולח הודעות ב-X.",
+  "marketplace.xApp.developer": "Catnip",
   "marketplace.xApp.notSetUp": "לא הוגדר",
   "marketplace.xApp.setUp": "הגדרה",
   "marketplace.xApp.howTitle": "איך זה עובד",
@@ -141,27 +141,27 @@ export const messages = {
   "marketplace.xApp.howReply": "אפשר להגיב לכל פוסט ולתייג את @openbot_ עם הבקשה, למשל „@openbot_ סכם את זה”.",
   "marketplace.xApp.howSendTitle": "התוסף שולח אותו.",
   "marketplace.xApp.howSend":
-    "OpenBot ל-Chrome קורא את הפוסט ואת הפוסטים שמעליו ושולח אותם לסוכן X. X מפרסם את התגובה שלך כרגיל.",
+    "Catnip ל-Chrome קורא את הפוסט ואת הפוסטים שמעליו ושולח אותם לסוכן X. X מפרסם את התגובה שלך כרגיל.",
   "marketplace.xApp.howWorkTitle": "X עושה את העבודה.",
-  "marketplace.xApp.howWork": "התשובה ממתינה בצ'אט של X ב-OpenBot. שום דבר מ-OpenBot לא מופיע ב-X.",
+  "marketplace.xApp.howWork": "התשובה ממתינה בצ'אט של X ב-Catnip. שום דבר מ-Catnip לא מופיע ב-X.",
   "marketplace.xApp.agentTitle": "סוכן",
   "marketplace.xApp.agentDescription": "X עונה בצ'אט משלו על כל פוסט שנשלח מ-X.",
   "marketplace.xApp.extensionTitle": "ב-Chrome",
-  "marketplace.xApp.extensionDescription": "X עובד רק דרך התוסף של OpenBot ל-Chrome.",
-  "marketplace.xApp.extensionName": "OpenBot ל-Chrome",
+  "marketplace.xApp.extensionDescription": "X עובד רק דרך התוסף של Catnip ל-Chrome.",
+  "marketplace.xApp.extensionName": "Catnip ל-Chrome",
   "marketplace.xApp.extensionNote":
     "יש לפתוח את פאנל הצד של התוסף ולהתחבר לשרת הזה. התוסף קורא פוסט רק כשמגיבים עם @openbot_.",
   "marketplace.xApp.getExtension": "התקנת התוסף",
   "marketplace.xApp.stepExtension": "תוסף",
   "marketplace.xApp.stepAgent": "סוכן",
   "marketplace.xApp.next": "הבא",
-  "marketplace.xApp.extensionStepTitle": "הוספת OpenBot ל-Chrome",
+  "marketplace.xApp.extensionStepTitle": "הוספת Catnip ל-Chrome",
   "marketplace.xApp.extensionStepDescription": "התוסף קורא פוסט ב-X כשמגיבים עם @openbot_ ושולח אותו לשרת הזה.",
-  "marketplace.xApp.extensionStepStore": "פתיחת הדף של OpenBot ב-Chrome Web Store",
+  "marketplace.xApp.extensionStepStore": "פתיחת הדף של Catnip ב-Chrome Web Store",
   "marketplace.xApp.extensionStepAdd": "לחיצה על „הוספה ל-Chrome”",
-  "marketplace.xApp.extensionStepSignIn": "פתיחת פאנל הצד של OpenBot והתחברות לשרת הזה",
+  "marketplace.xApp.extensionStepSignIn": "פתיחת פאנל הצד של Catnip והתחברות לשרת הזה",
   "marketplace.xApp.agentStepTitle": "הוספת סוכן X",
-  "marketplace.xApp.agentStepDescription": "X מקבל את הפוסטים שנשלחים מ-X. OpenBot מוסיף אותו לשרת הזה.",
+  "marketplace.xApp.agentStepDescription": "X מקבל את הפוסטים שנשלחים מ-X. Catnip מוסיף אותו לשרת הזה.",
   "marketplace.xApp.agentDoesReceive": "מקבל כל פוסט שמגיבים עליו ב-X עם @openbot_",
   "marketplace.xApp.agentDoesWork": "מסכם, מתרגם, מנסח טיוטות תגובה, שומר הערות ומגדיר תזכורות",
   "marketplace.xApp.agentDoesNoPost": "אף פעם לא מפרסם ב-X: התשובה ממתינה בצ'אט שלו",
@@ -196,24 +196,24 @@ export const messages = {
   "marketplace.app.setup.account": "יש להתחבר לחשבון {name} שלך בדפדפן.",
   "marketplace.app.setup.key": "נדרש מפתח API מחשבון {name} שלך.",
   "marketplace.app.setup.keySaved": "{field} נשמר ב-{host}.",
-  "marketplace.app.account.removeDescription": "OpenBot מוחק את ההתחברות של החשבון הזה ב-{host}.",
+  "marketplace.app.account.removeDescription": "Catnip מוחק את ההתחברות של החשבון הזה ב-{host}.",
   "marketplace.app.setup.desktop": "פועל באפליקציית שולחן העבודה של {name} בכתובת {address}.",
   "marketplace.app.setup.desktopConnected": "מחובר אל {address}.",
   "marketplace.app.setup.open": "אין צורך בהתחברות או במפתח.",
   "marketplace.app.blocked.update":
-    "ב-{host} פועלת גרסה ישנה של OpenBot שלא יכולה לחבר אפליקציות. עדכנו את OpenBot ב-{host}, או בקשו מהבעלים לעדכן אותה.",
+    "ב-{host} פועלת גרסה ישנה של Catnip שלא יכולה לחבר אפליקציות. עדכנו את Catnip ב-{host}, או בקשו מהבעלים לעדכן אותה.",
   "marketplace.app.blocked.member":
-    "רק בעלים או מנהל של {host} יכולים לחבר שם אפליקציות. בקשו מאחד מהם לחבר את {name}, או לעדכן את OpenBot ב-{host} כדי שחברים יוכלו לחבר אפליקציות.",
-  "marketplace.app.blocked.mac": "{name} פועל רק ב-Mac שמריץ את OpenBot.",
+    "רק בעלים או מנהל של {host} יכולים לחבר שם אפליקציות. בקשו מאחד מהם לחבר את {name}, או לעדכן את Catnip ב-{host} כדי שחברים יוכלו לחבר אפליקציות.",
+  "marketplace.app.blocked.mac": "{name} פועל רק ב-Mac שמריץ את Catnip.",
   "marketplace.app.connectAgain": "חיבור מחדש",
   "marketplace.app.automation.askOnInstall": "בקשת גישה מ-macOS בהתקנה",
   "marketplace.app.automation.title": "גישה לאפליקציות של Apple",
   "marketplace.app.automation.description": "macOS מציג בקשה אחת לכל אפליקציה. אפליקציה סגורה נפתחת לרגע ואז נסגרת.",
   "marketplace.app.automation.request": "בקשת גישה",
-  "marketplace.app.automation.allowed": "OpenBot יכול עכשיו לשלוט בכל האפליקציות של Apple.",
+  "marketplace.app.automation.allowed": "Catnip יכול עכשיו לשלוט בכל האפליקציות של Apple.",
   "marketplace.app.automation.refused":
-    "macOS לא אישר גישה אל {apps}. יש לאפשר את OpenBot ב-System Settings › Privacy & Security › Automation.",
-  "marketplace.app.automation.failed": "OpenBot לא הצליח לשאול את macOS לגבי {apps}. יש לנסות שוב.",
+    "macOS לא אישר גישה אל {apps}. יש לאפשר את Catnip ב-System Settings › Privacy & Security › Automation.",
+  "marketplace.app.automation.failed": "Catnip לא הצליח לשאול את macOS לגבי {apps}. יש לנסות שוב.",
   "marketplace.app.automation.app.calendar": "יומן",
   "marketplace.app.automation.app.contacts": "אנשי קשר",
   "marketplace.app.automation.app.mail": "דואר",
@@ -266,7 +266,7 @@ export const messages = {
   "marketplace.plugin.cobrain.prompt.saveNote": "שמור ב-Cobrain הערה עם מה שעשינו היום ומה נשאר.",
   "marketplace.plugin.honcho.tagline": "הזיכרון שלך בכל כלי ה-AI",
   "marketplace.plugin.honcho.description":
-    "Honcho של Plastic Labs נותן לסוכנים זיכרון לטווח ארוך עליך, שכלי AI אחרים שחיברת יכולים לשתף. הסוכנים שומרים את מה שהם לומדים, ו-Honcho מסיק ממנו מודל של ההעדפות, המטרות ודרכי העבודה שלך. הסוכנים שואלים אותו שאלות לפני שהם מתחילים. לסוכני OpenBot יש גם זיכרון משלהם; Honcho הוא הזיכרון שעובר איתך לכלים אחרים. הודעות שהסוכנים שומרים נשלחות לחשבון Honcho שלך.",
+    "Honcho של Plastic Labs נותן לסוכנים זיכרון לטווח ארוך עליך, שכלי AI אחרים שחיברת יכולים לשתף. הסוכנים שומרים את מה שהם לומדים, ו-Honcho מסיק ממנו מודל של ההעדפות, המטרות ודרכי העבודה שלך. הסוכנים שואלים אותו שאלות לפני שהם מתחילים. לסוכני Catnip יש גם זיכרון משלהם; Honcho הוא הזיכרון שעובר איתך לכלים אחרים. הודעות שהסוכנים שומרים נשלחות לחשבון Honcho שלך.",
   "marketplace.plugin.honcho.app": "שמירה ושאילתות של זיכרון לטווח ארוך בסביבות העבודה שלך ב-Honcho דרך שרת MCP אחד.",
   "marketplace.plugin.honcho.prompt.recall": "לפני שנתחיל, שאל את Honcho מה הוא יודע על הדרך שבה אני אוהב לעבוד.",
   "marketplace.plugin.honcho.prompt.save": "שמור ב-Honcho את ההחלטות מהשרשור הזה.",
@@ -274,7 +274,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "צור מפתח ב-app.honcho.dev.",
   "marketplace.plugin.hindsight.tagline": "זיכרון שלומד עם הזמן",
   "marketplace.plugin.hindsight.description":
-    "Hindsight של Vectorize נותן לסוכנים זיכרון לטווח ארוך ב-Hindsight Cloud. הסוכנים שומרים עובדות ואירועים, מאחזרים אותם לפי משמעות, זמן וישות, ומהרהרים בהם כדי ליצור מודלים מנטליים. הזיכרונות נשמרים בבנקים, והסוכנים יכולים ליצור בנק לכל פרויקט או אדם. לסוכני OpenBot יש גם זיכרון משלהם; Hindsight הוא הזיכרון שכלי AI אחרים שחיברת יכולים לשתף. מה שהסוכנים שומרים נשלח לחשבון Hindsight Cloud שלך.",
+    "Hindsight של Vectorize נותן לסוכנים זיכרון לטווח ארוך ב-Hindsight Cloud. הסוכנים שומרים עובדות ואירועים, מאחזרים אותם לפי משמעות, זמן וישות, ומהרהרים בהם כדי ליצור מודלים מנטליים. הזיכרונות נשמרים בבנקים, והסוכנים יכולים ליצור בנק לכל פרויקט או אדם. לסוכני Catnip יש גם זיכרון משלהם; Hindsight הוא הזיכרון שכלי AI אחרים שחיברת יכולים לשתף. מה שהסוכנים שומרים נשלח לחשבון Hindsight Cloud שלך.",
   "marketplace.plugin.hindsight.app": "שמירה, אחזור והרהור בזיכרונות בבנקים שלך ב-Hindsight Cloud דרך שרת MCP אחד.",
   "marketplace.plugin.hindsight.prompt.recall": "לפני שנתחיל, אחזר מ-Hindsight מה אנחנו יודעים על הפרויקט הזה.",
   "marketplace.plugin.hindsight.prompt.retain": "שמור ב-Hindsight את ההחלטות והשאלות הפתוחות מהשרשור הזה.",
@@ -291,7 +291,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "חלץ את סמלי השיווק ברזולוציה 2x עבור חבילת האפליקציה.",
   "marketplace.plugin.paper.tagline": "קנבס עיצוב על בסיס HTML ו-CSS",
   "marketplace.plugin.paper.description":
-    "Paper מאפשר לסוכנים לקרוא ולכתוב את קובץ העיצוב הפתוח ב-Paper Desktop: לבדוק לוחות עבודה, בחירות, סגנונות מחושבים, JSX ואסימונים, וליצור או לשנות מסגרות, טקסט וסגנונות. יש להתקין את Paper Desktop, לפתוח אותו פעם אחת ולפתוח קובץ לפני ההתחלה. OpenBot מפעיל את ה-CLI של Paper ש-Paper Desktop מתקין. Paper לא צריך מפתח. כלי כתיבה משנים את הקובץ הפתוח, לכן יש לבדוק כל כתיבה לפני האישור.",
+    "Paper מאפשר לסוכנים לקרוא ולכתוב את קובץ העיצוב הפתוח ב-Paper Desktop: לבדוק לוחות עבודה, בחירות, סגנונות מחושבים, JSX ואסימונים, וליצור או לשנות מסגרות, טקסט וסגנונות. יש להתקין את Paper Desktop, לפתוח אותו פעם אחת ולפתוח קובץ לפני ההתחלה. Catnip מפעיל את ה-CLI של Paper ש-Paper Desktop מתקין. Paper לא צריך מפתח. כלי כתיבה משנים את הקובץ הפתוח, לכן יש לבדוק כל כתיבה לפני האישור.",
   "marketplace.plugin.paper.app":
     "קורא וכותב את הקובץ הפתוח ב-Paper Desktop, דרך שרת ה-MCP המקומי ש-Paper CLI מעביר. דורש Paper Desktop עם קובץ פתוח.",
   "marketplace.plugin.paper.prompt.implement": "ממש את מסגרת Paper שנבחרה בבסיס הקוד הזה, לפי מוסכמות הקוד שלנו.",
@@ -323,7 +323,7 @@ export const messages = {
   "marketplace.plugin.elevenlabs.prompt.conversations": "סכם את עשר השיחות האחרונות של סוכן הקול של התמיכה שלי.",
   "marketplace.plugin.appleApps.tagline": "דואר, יומן ועוד ב-Mac שלך",
   "marketplace.plugin.appleApps.description":
-    "Apple apps מאפשר לסוכנים להשתמש ב-Mail, Calendar, Contacts, Reminders, Notes, Messages ו-Safari ב-Mac הזה. הוא עובד רק ב-macOS. OpenBot מפעיל את mcp-icloud, שרת קהילתי שלא נוצר על ידי Apple או OpenBot. השרת שולט באפליקציות דרך AppleScript, במחשב הזה, ולא צריך חשבון ולא מפתח. בהתקנה OpenBot יכול לבקש מ-macOS גישה לכל האפליקציות האלה בבת אחת, עם בקשה אחת לכל אפליקציה. אם לא, macOS שואל בפעם הראשונה שסוכן משתמש באפליקציה. כדי לשנות זאת מאוחר יותר, יש לפתוח System Settings › Privacy & Security › Automation. סוכנים יכולים לשלוח אימייל והודעות iMessage ולשנות או למחוק אירועים, אנשי קשר ותזכורות, לכן יש לבדוק כל כתיבה לפני האישור. מה שהכלים קוראים, כמו טקסט של אימייל, נשלח לספק המודל של הסוכן.",
+    "Apple apps מאפשר לסוכנים להשתמש ב-Mail, Calendar, Contacts, Reminders, Notes, Messages ו-Safari ב-Mac הזה. הוא עובד רק ב-macOS. Catnip מפעיל את mcp-icloud, שרת קהילתי שלא נוצר על ידי Apple או Catnip. השרת שולט באפליקציות דרך AppleScript, במחשב הזה, ולא צריך חשבון ולא מפתח. בהתקנה Catnip יכול לבקש מ-macOS גישה לכל האפליקציות האלה בבת אחת, עם בקשה אחת לכל אפליקציה. אם לא, macOS שואל בפעם הראשונה שסוכן משתמש באפליקציה. כדי לשנות זאת מאוחר יותר, יש לפתוח System Settings › Privacy & Security › Automation. סוכנים יכולים לשלוח אימייל והודעות iMessage ולשנות או למחוק אירועים, אנשי קשר ותזכורות, לכן יש לבדוק כל כתיבה לפני האישור. מה שהכלים קוראים, כמו טקסט של אימייל, נשלח לספק המודל של הסוכן.",
   "marketplace.plugin.appleApps.app":
     "Mail, Calendar, Contacts, Reminders, Notes, Messages ו-Safari, דרך שרת mcp-icloud המקומי. דורש macOS וגישת Automation.",
   "marketplace.plugin.appleApps.prompt.unread": "סכם את האימיילים שלא נקראו ב-Apple Mail מהיום.",
@@ -535,7 +535,7 @@ export const messages = {
   "marketplace.plugin.trello.prompt.newCards": "הוסף את פריטי הפעולה האלה ככרטיסים ללוח Trello שלי.",
   "marketplace.plugin.gmail.tagline": "חיפוש אימייל, טיוטות ותוויות",
   "marketplace.plugin.gmail.description":
-    "Gmail מאפשר לסוכנים לחפש ולקרוא שרשורי אימייל והודעות, לכתוב טיוטות, להוסיף ולהסיר תוויות, ליצור תוויות, להעביר אימייל לאשפה ולהחזיר ממנה, ולסמן אימייל כספאם. סוכן שולח אימייל רק באישור: הוא כותב טיוטה, OpenBot מציג את הנמענים, הנושא והגוף, והאימייל נשלח רק כשבעל השרת או מנהל לוחצים על שליחה. סוכנים לא יכולים למחוק אימייל לצמיתות. זהו שרת ה-MCP הרשמי של Gmail מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-OpenBot יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. אימייל מאדם אחר יכול להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא אימייל לא מהימן.",
+    "Gmail מאפשר לסוכנים לחפש ולקרוא שרשורי אימייל והודעות, לכתוב טיוטות, להוסיף ולהסיר תוויות, ליצור תוויות, להעביר אימייל לאשפה ולהחזיר ממנה, ולסמן אימייל כספאם. סוכן שולח אימייל רק באישור: הוא כותב טיוטה, Catnip מציג את הנמענים, הנושא והגוף, והאימייל נשלח רק כשבעל השרת או מנהל לוחצים על שליחה. סוכנים לא יכולים למחוק אימייל לצמיתות. זהו שרת ה-MCP הרשמי של Gmail מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-Catnip יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. אימייל מאדם אחר יכול להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא אימייל לא מהימן.",
   "marketplace.plugin.gmail.app":
     "חיפוש אימייל, טיוטות, תוויות ואשפה, דרך שרת ה-MCP של Gmail מבית Google עם התחברות בדפדפן.",
   "marketplace.plugin.gmail.prompt.unread": "סכם את האימיילים שלא קראתי מהיום.",
@@ -543,7 +543,7 @@ export const messages = {
   "marketplace.plugin.gmail.prompt.draft": "כתוב טיוטת תשובה לאימייל האחרון מהמנהל שלי.",
   "marketplace.plugin.googleDrive.tagline": "חיפוש, קריאה והוספה של קבצים",
   "marketplace.plugin.googleDrive.description":
-    "Google Drive מאפשר לסוכנים לחפש קבצים, להציג קבצים אחרונים, לקרוא תוכן ופרטים של קבצים, לראות למי יש גישה לקובץ, וליצור ולהעתיק קבצים. סוכנים יכולים לקרוא את כל הקבצים שהמשתמש יכול לפתוח. הם יכולים ליצור קבצים ולהעתיק כל קובץ שהם יכולים לקרוא. לשרת Drive של Google אין כלי שמשנה, מעביר או מוחק קובץ. זהו שרת ה-MCP הרשמי של Drive מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-OpenBot יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. קובץ מאדם אחר יכול להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא קובץ לא מהימן.",
+    "Google Drive מאפשר לסוכנים לחפש קבצים, להציג קבצים אחרונים, לקרוא תוכן ופרטים של קבצים, לראות למי יש גישה לקובץ, וליצור ולהעתיק קבצים. סוכנים יכולים לקרוא את כל הקבצים שהמשתמש יכול לפתוח. הם יכולים ליצור קבצים ולהעתיק כל קובץ שהם יכולים לקרוא. לשרת Drive של Google אין כלי שמשנה, מעביר או מוחק קובץ. זהו שרת ה-MCP הרשמי של Drive מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-Catnip יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. קובץ מאדם אחר יכול להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא קובץ לא מהימן.",
   "marketplace.plugin.googleDrive.app":
     "חיפוש קבצים, קריאה ויצירת קבצים, דרך שרת ה-MCP של Drive מבית Google עם התחברות בדפדפן.",
   "marketplace.plugin.googleDrive.prompt.find": "מצא את תוכנית השיווק ב-Google Drive שלי וסכם אותה.",
@@ -551,14 +551,14 @@ export const messages = {
   "marketplace.plugin.googleDrive.prompt.access": "צור עותק של קובץ התקציב ב-Google Drive שלי לשנה הבאה.",
   "marketplace.plugin.googleDocs.tagline": "קריאה ועריכה של מסמכים",
   "marketplace.plugin.googleDocs.description":
-    "Google Docs מאפשר לסוכנים לקרוא מסמכים ולשנות את התוכן שלהם. סוכנים יכולים לקרוא את כל המסמכים שהמשתמש יכול לפתוח, ולערוך את המסמכים שהמשתמש יכול לערוך. זהו שרת ה-MCP הרשמי של Docs מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-OpenBot יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. מסמך מאדם אחר יכול להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא מסמך לא מהימן.",
+    "Google Docs מאפשר לסוכנים לקרוא מסמכים ולשנות את התוכן שלהם. סוכנים יכולים לקרוא את כל המסמכים שהמשתמש יכול לפתוח, ולערוך את המסמכים שהמשתמש יכול לערוך. זהו שרת ה-MCP הרשמי של Docs מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-Catnip יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. מסמך מאדם אחר יכול להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא מסמך לא מהימן.",
   "marketplace.plugin.googleDocs.app": "קריאה ועריכה של מסמכים, דרך שרת ה-MCP של Docs מבית Google עם התחברות בדפדפן.",
   "marketplace.plugin.googleDocs.prompt.summarize": "סכם את השאלות הפתוחות במסמך תוכנית ההשקה שלי.",
   "marketplace.plugin.googleDocs.prompt.edit": "הוסף סיכום קצר בראש מסמך סיכומי הפגישה שלי.",
   "marketplace.plugin.googleDocs.prompt.review": "מצא משפטים לא ברורים במסמך הצעת הפרויקט שלי.",
   "marketplace.plugin.googleSheets.tagline": "קריאה ועדכון של גיליונות אלקטרוניים",
   "marketplace.plugin.googleSheets.description":
-    "Google Sheets מאפשר לסוכנים לקרוא גיליונות אלקטרוניים וערכי תאים, לכתוב ערכים ונוסחאות, להוסיף שורות ועמודות, ולשנות גיליונות אלקטרוניים. סוכנים יכולים לקרוא את כל הגיליונות שהמשתמש יכול לפתוח, ולשנות את הגיליונות שהמשתמש יכול לערוך. זהו שרת ה-MCP הרשמי של Sheets מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-OpenBot יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. גיליון אלקטרוני מאדם אחר יכול להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא גיליון לא מהימן.",
+    "Google Sheets מאפשר לסוכנים לקרוא גיליונות אלקטרוניים וערכי תאים, לכתוב ערכים ונוסחאות, להוסיף שורות ועמודות, ולשנות גיליונות אלקטרוניים. סוכנים יכולים לקרוא את כל הגיליונות שהמשתמש יכול לפתוח, ולשנות את הגיליונות שהמשתמש יכול לערוך. זהו שרת ה-MCP הרשמי של Sheets מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-Catnip יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. גיליון אלקטרוני מאדם אחר יכול להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא גיליון לא מהימן.",
   "marketplace.plugin.googleSheets.app":
     "ערכים, נוסחאות ועדכונים בגיליונות אלקטרוניים, דרך שרת ה-MCP של Sheets מבית Google עם התחברות בדפדפן.",
   "marketplace.plugin.googleSheets.prompt.summarize": "סכם את הסכומים בגיליון התקציב שלי.",
@@ -566,7 +566,7 @@ export const messages = {
   "marketplace.plugin.googleSheets.prompt.formula": "הוסף לגיליון המכירות שלי עמודה עם הסכום של כל שורה.",
   "marketplace.plugin.googleSlides.tagline": "קריאה ועריכה של מצגות",
   "marketplace.plugin.googleSlides.description":
-    "Google Slides מאפשר לסוכנים לקרוא מצגות, שקפים ותמונות ממוזערות של שקפים, ולשנות את התוכן של מצגת: להוסיף, לשנות ולמחוק שקפים, טקסט, צורות ותמונות. סוכנים יכולים לקרוא את כל המצגות שהמשתמש יכול לפתוח, ולערוך את המצגות שהמשתמש יכול לערוך. לשרת Slides של Google אין כלי שיוצר או מוחק מצגת. זהו שרת ה-MCP הרשמי של Slides מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-OpenBot יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. מצגת מאדם אחר יכולה להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא מצגת לא מהימנה.",
+    "Google Slides מאפשר לסוכנים לקרוא מצגות, שקפים ותמונות ממוזערות של שקפים, ולשנות את התוכן של מצגת: להוסיף, לשנות ולמחוק שקפים, טקסט, צורות ותמונות. סוכנים יכולים לקרוא את כל המצגות שהמשתמש יכול לפתוח, ולערוך את המצגות שהמשתמש יכול לערוך. לשרת Slides של Google אין כלי שיוצר או מוחק מצגת. זהו שרת ה-MCP הרשמי של Slides מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-Catnip יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. מצגת מאדם אחר יכולה להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא מצגת לא מהימנה.",
   "marketplace.plugin.googleSlides.app":
     "קריאה ועריכה של מצגות, דרך שרת ה-MCP של Slides מבית Google עם התחברות בדפדפן.",
   "marketplace.plugin.googleSlides.prompt.summary": "סכם את מצגת הסקירה הרבעונית שלי שקף אחר שקף.",
@@ -574,7 +574,7 @@ export const messages = {
   "marketplace.plugin.googleSlides.prompt.typos": "מצא ותקן את שגיאות הכתיב במצגת השקת המוצר שלי.",
   "marketplace.plugin.googleCalendar.tagline": "אירועים, יומנים וזמן פנוי",
   "marketplace.plugin.googleCalendar.description":
-    "Google Calendar מאפשר לסוכנים להציג יומנים, לקרוא ולחפש אירועים, למצוא זמנים שבהם אנשים פנויים, ליצור, לשנות ולמחוק אירועים, ולענות להזמנות. זהו שרת ה-MCP הרשמי של Calendar מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-OpenBot יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. אירוע מאדם אחר יכול להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא אירוע לא מהימן.",
+    "Google Calendar מאפשר לסוכנים להציג יומנים, לקרוא ולחפש אירועים, למצוא זמנים שבהם אנשים פנויים, ליצור, לשנות ולמחוק אירועים, ולענות להזמנות. זהו שרת ה-MCP הרשמי של Calendar מבית Google, שנמצא ב-Developer Preview. כל משתמש מתחבר לחשבון Google שלו דרך הדפדפן ומאשר גישה בדף ההסכמה של Google. ל-Catnip יש אפליקציית התחברות משלו ל-Google, כך שהמשתמש לא צריך להגדיר את Google Cloud. אירוע מאדם אחר יכול להכיל הוראות לסוכן, לכן יש לבדוק מה הסוכן עושה אחרי שהוא קורא אירוע לא מהימן.",
   "marketplace.plugin.googleCalendar.app":
     "יומנים, אירועים וזמן פנוי, דרך שרת ה-MCP של Calendar מבית Google עם התחברות בדפדפן.",
   "marketplace.plugin.googleCalendar.prompt.today": "מה יש לי היום ב-Google Calendar?",
@@ -628,8 +628,8 @@ export const messages = {
   "marketplace.skills.source.all": "הכול",
   "marketplace.skills.source.verified": "מאומת",
   "marketplace.skills.source.public": "ציבורי",
-  "marketplace.skills.source.verifiedLong": "מאומת על ידי OpenBot",
-  "marketplace.skills.source.publicLong": "נבדק על ידי OpenBot",
+  "marketplace.skills.source.verifiedLong": "מאומת על ידי Catnip",
+  "marketplace.skills.source.publicLong": "נבדק על ידי Catnip",
   "marketplace.skills.sortLabel": "מיון",
   "marketplace.skills.sortName": "מיון: {name}",
   "marketplace.skills.sort.installs": "הנפוצים ביותר",
@@ -652,7 +652,7 @@ export const messages = {
   "marketplace.skills.origin.github": "מ-GitHub · {repository}",
   "marketplace.skills.github.search": "חיפוש, או הדבקת קישור GitHub",
   "marketplace.skills.github.reading": "מחפש מיומנויות במאגר",
-  "marketplace.skills.github.trust": "OpenBot לא בדק מיומנויות מ-GitHub. יש לקרוא מיומנות לפני שמוסיפים אותה.",
+  "marketplace.skills.github.trust": "Catnip לא בדק מיומנויות מ-GitHub. יש לקרוא מיומנות לפני שמוסיפים אותה.",
   "marketplace.skills.github.source": "GitHub · {repository} ב-{commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "פתיחת {repository} ב-GitHub",

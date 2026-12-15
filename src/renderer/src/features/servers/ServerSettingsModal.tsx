@@ -71,6 +71,7 @@ import { serverHasEmailMultiAccount } from "../email/email-access";
 import type { EmailHost } from "../email/email-port";
 import { type ServerStorageOptions, ServerStoragePanel } from "../files/ServerStoragePanel";
 import { hostedPlanStorageGb } from "../files/storage-usage";
+import { CatuiSettingsPanel, type CatuiSettingsRequest } from "../settings/CatuiSettingsPanel";
 import { type HostProviderSettings, HostProviderSettingsPanel } from "../settings/ProviderSettingsSection";
 import type { HostClaudeUserSetupOptions, ProviderClaudeUserSetupSource } from "../settings/provider-claude-user-setup";
 import type {
@@ -181,6 +182,7 @@ export interface ServerSettingsModalProps {
   claudeUserSetup?: HostClaudeUserSetupOptions | undefined;
   promptSuggestions?: HostPromptSuggestionsOptions | undefined;
   compactionSizes?: HostContextCompactionSizesOptions | undefined;
+  catuiSettings?: CatuiSettingsRequest | undefined;
   providerEnvironment?: HostProviderEnvironmentOptions | undefined;
   hostModelVisibility?: HostModelVisibilityOptions | undefined;
   hostDefaultProvider?: HostDefaultProviderOptions | undefined;
@@ -207,7 +209,6 @@ export interface ServerHostedSitesOptions {
   api: Pick<HostedSitesDesktopApi, "list" | "delete">;
   onOpenSite: (url: string) => void;
   trackDelete?: () => (result: HostedSiteDeleteResult) => void;
-  onSeePlans?: (() => void) | undefined;
 }
 
 export type ServerSettingsSection =
@@ -350,6 +351,13 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
   const remoteDesktopSection = () => props.remoteDesktopSupported !== false && (props.platform === "darwin" || local());
   const configured = () => (local() ? Boolean(props.hostStatus?.configured) : true);
   const actionsAvailable = () => local() || props.server.state === "online";
+  const useCatui = () => serverCanAdminister(props.server, "catui-settings-v1");
+  const showProviders = () =>
+    useCatui()
+      ? Boolean(props.catuiSettings && actionsAvailable())
+      : Boolean(props.providers || props.onSwitchToManageProviders);
+  const pageDescription = () =>
+    section() === "providers" && useCatui() ? t("common.catuiAbout") : t(sections[section()].description);
   const hermesFolderPlace = (): HermesFolderPlace | undefined => {
     if (local()) return "computer";
     return serverCanAdminister(props.server, "hermes-import-v1") ? "server" : undefined;
@@ -516,7 +524,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
       case "sites":
         return Boolean(props.hostedSites);
       case "providers":
-        return Boolean(props.providers || props.onSwitchToManageProviders);
+        return showProviders();
       case "updates":
         return Boolean(props.hostUpdate);
       case "import":
@@ -535,7 +543,15 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
     const needle = props.sectionQuery?.trim().toLocaleLowerCase();
     if (!needle) return true;
     const { title, description } = sections[value];
-    const names = value === "providers" ? PROVIDER_SEARCH_NAMES : [];
+    const names =
+      value === "providers"
+        ? [
+            t("common.catuiTitle"),
+            t("customProvider.field.apiKey"),
+            t("customProvider.model.idColumn"),
+            ...PROVIDER_SEARCH_NAMES,
+          ]
+        : [];
     return [...[title, description, ...(SECTION_ROWS[value] ?? [])].map((key) => t(key)), ...names].some((words) =>
       words.toLocaleLowerCase().includes(needle),
     );
@@ -701,7 +717,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
   );
 
   createEffect(
-    () => props.open && section() === "providers" && props.providers?.onShown !== undefined,
+    () => props.open && section() === "providers" && !useCatui() && props.providers?.onShown !== undefined,
     (visible) => {
       if (visible) untrack(() => props.providers?.onShown?.());
     },
@@ -747,7 +763,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
         open={props.open}
         title={t(sections[section()].title)}
         crumb={crumbDetail()}
-        description={t(sections[section()].description)}
+        description={pageDescription()}
         contentKey={`${props.server.id}:${section()}`}
         restoreFocusTarget={props.restoreFocusTarget}
         onContentElement={(element) => setModalElement(element)}
@@ -980,48 +996,56 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
                 available
                 canDelete={serverRoleCanAdminister(props.server)}
                 onOpenSite={sites().onOpenSite}
-                onSeePlans={sites().onSeePlans}
               />
             </Tabs.Content>
           )}
         </Show>
-        <Show when={props.providers || props.onSwitchToManageProviders}>
+        <Show when={showProviders()}>
           <Tabs.Content value="providers" class="settings-modal-tab-panel server-settings-panel" data-tab="providers">
-            <Show
-              when={props.providers}
-              fallback={
-                <Alert>
-                  <AlertIcon>
-                    <Sparkles />
-                  </AlertIcon>
-                  <AlertContent>
-                    <AlertDescription>
-                      {t("server.settings.providersSwitchNote", { name: props.server.name })}
-                    </AlertDescription>
-                  </AlertContent>
-                  <AlertActions>
-                    <Button type="button" size="sm" onClick={() => props.onSwitchToManageProviders?.()}>
-                      {t("server.settings.providersSwitch")}
-                    </Button>
-                  </AlertActions>
-                </Alert>
-              }
-            >
-              {(providers) => (
-                <HostProviderSettingsPanel
-                  {...providers()}
-                  hostName={hostName()}
-                  selectMount={modalElement()}
-                  onDetailChange={setProviderDetail}
-                  promptCache={promptCacheSource()}
-                  claudeUserSetup={claudeUserSetupSource()}
-                  promptSuggestions={promptSuggestionsSource()}
-                  compactionSizes={compactionSizesSource()}
-                  providerEnvironment={providerEnvironmentSource()}
-                  modelVisibility={modelVisibilitySource()}
-                  hostDefaultProvider={hostDefaultProviderSource()}
-                />
+            <Show when={useCatui() && props.catuiSettings}>
+              {(request) => (
+                <Show when={props.open && section() === "providers" && props.server.id} keyed>
+                  {(serverId) => <CatuiSettingsPanel serverId={serverId} request={request()} />}
+                </Show>
               )}
+            </Show>
+            <Show when={!useCatui()}>
+              <Show
+                when={props.providers}
+                fallback={
+                  <Alert>
+                    <AlertIcon>
+                      <Sparkles />
+                    </AlertIcon>
+                    <AlertContent>
+                      <AlertDescription>
+                        {t("server.settings.providersSwitchNote", { name: props.server.name })}
+                      </AlertDescription>
+                    </AlertContent>
+                    <AlertActions>
+                      <Button type="button" size="sm" onClick={() => props.onSwitchToManageProviders?.()}>
+                        {t("server.settings.providersSwitch")}
+                      </Button>
+                    </AlertActions>
+                  </Alert>
+                }
+              >
+                {(providers) => (
+                  <HostProviderSettingsPanel
+                    {...providers()}
+                    hostName={hostName()}
+                    selectMount={modalElement()}
+                    onDetailChange={setProviderDetail}
+                    promptCache={promptCacheSource()}
+                    claudeUserSetup={claudeUserSetupSource()}
+                    promptSuggestions={promptSuggestionsSource()}
+                    compactionSizes={compactionSizesSource()}
+                    providerEnvironment={providerEnvironmentSource()}
+                    modelVisibility={modelVisibilitySource()}
+                    hostDefaultProvider={hostDefaultProviderSource()}
+                  />
+                )}
+              </Show>
             </Show>
           </Tabs.Content>
         </Show>

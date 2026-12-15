@@ -8,7 +8,7 @@ import { SettingsContent, SettingsRow, SettingsSection } from "@/features/settin
 import { nativeBuildVersion } from "@/shared/lib/native-application";
 import { useText } from "@/shared/lib/text";
 
-const PRODUCT_NAME = "OpenBot";
+const PRODUCT_NAME = "Catnip";
 
 export function AboutSettingsScreen() {
   const { t } = useText();
@@ -24,7 +24,7 @@ export function AboutSettingsScreen() {
   return (
     <SettingsContent>
       <SettingsSection title={t("mobile.settings.about.resources")}>
-        <SettingsRow onPress={() => open("https://openbot.run")}>
+        <SettingsRow onPress={() => open("https://github.com/cunyu6666/Catnip")}>
           <Typography.Paragraph>{t("mobile.settings.about.website")}</Typography.Paragraph>
         </SettingsRow>
         <SettingsRow onPress={() => open("https://openbot.run/privacy-policy")}>

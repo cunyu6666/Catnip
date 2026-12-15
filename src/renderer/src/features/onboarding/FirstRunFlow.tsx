@@ -2,9 +2,10 @@ import type { AppLogoVariant } from "@openbot/brand";
 import type { AgentModelId, AgentProviderId, AppSetupState, DesktopPlatform } from "@openbot/contracts/ipc";
 import { Button, ErrorReference } from "@openbot/ui";
 import { useText } from "@openbot/ui/text";
-import { createEffect, createSignal, createStore, createUniqueId, For, Match, Show, Switch, untrack } from "solid-js";
+import { createEffect, createSignal, createStore, For, Match, Show, Switch, untrack } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { ComputerUseSetup } from "../computer-use/ComputerUseSetup";
+import { createSetupError } from "./CatuiSetup";
 import { FirstRunChoice, FirstRunTeam } from "./FirstRunChoice";
 import { FirstRunExistingServers, type FirstRunServer } from "./FirstRunExistingServers";
 import { FirstRunLaunch } from "./FirstRunLaunch";
@@ -14,16 +15,12 @@ import { OnboardingComputerVisual } from "./OnboardingComputerVisual";
 import { createOnboardingAvatarVariant, createOnboardingTeam, onboardingSessionSeed } from "./onboarding-avatars";
 import type { OnboardingJourney } from "./onboarding-context";
 import { onboardingPort } from "./onboarding-port";
-import { FREE_PROVIDER } from "./onboarding-provider-rows";
-import { createSetupProviders, type SetupProviderProps } from "./SetupProviderPicker";
-import { createSetupNext } from "./setup-next";
 
-export interface FirstRunFlowProps extends SetupProviderProps {
+export interface FirstRunFlowProps {
   state: AppSetupState;
   platform: DesktopPlatform;
   onSave: (provider: AgentProviderId, model: AgentModelId | null, journey: OnboardingJourney) => Promise<void>;
   onAnalyticsChoice: (enabled: boolean, chosen: boolean) => void;
-  onProviderStepShown?: () => void;
   logoVariant?: AppLogoVariant;
   existingServers?: readonly FirstRunServer[];
   onOpenServer?: (serverId: string, provider: AgentProviderId) => Promise<boolean>;
@@ -34,14 +31,12 @@ const TERMS_URL = "https://openbot.run/terms";
 const PRIVACY_URL = "https://openbot.run/privacy";
 
 type FirstRunStep = "choose" | "plan" | "computer";
-type FirstRunPath = "free" | "plan" | null;
+type FirstRunPath = "plan" | null;
 
 interface FirstRunState {
   step: FirstRunStep;
   path: FirstRunPath;
   saving: boolean;
-  finishWhenReady: boolean;
-  skipped: boolean;
   analytics: boolean;
   analyticsAsked: boolean;
   analyticsTouched: boolean;
@@ -55,8 +50,6 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
     step: "choose",
     path: null,
     saving: false,
-    finishWhenReady: false,
-    skipped: false,
     analytics: false,
     analyticsAsked: false,
     analyticsTouched: false,
@@ -77,14 +70,10 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
         current.analyticsAsked = true;
       }),
     );
-  const [screenElement, setScreenElement] = createSignal<HTMLElement | undefined>();
-  const providers = createSetupProviders(props, undefined, { includeFree: () => state.path !== "plan" });
-  const next = createSetupNext(providers);
-  const nextReasonId = createUniqueId();
+  const [ready, setReady] = createSignal(false);
+  const providers = createSetupError();
   const computerAvatar = createOnboardingAvatarVariant(onboardingSessionSeed(), "computer");
   const team = createOnboardingTeam(onboardingSessionSeed(), TEAM_SIZE);
-  let freeDownloadRequested = false;
-  let freeStartRequested = false;
 
   const stepsFor = (path: FirstRunPath): FirstRunStep[] => {
     const permissions: FirstRunStep[] = props.platform === "darwin" ? ["computer"] : [];
@@ -93,64 +82,6 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
   const steps = () => stepsFor(state.path);
   const stepNumber = () => steps().indexOf(state.step) + 1;
   const lastStep = () => stepNumber() === steps().length;
-  const option = (provider: AgentProviderId | null) =>
-    providers.options().find((candidate) => candidate.id === provider);
-
-  createEffect(
-    () => state.step === "plan",
-    (shown) => {
-      if (shown) untrack(() => props.onProviderStepShown?.());
-    },
-  );
-
-  createEffect(
-    () => {
-      const free = option(FREE_PROVIDER);
-      return free?.state === "not-installed" && free.runtimeStatus?.phase === "not-downloaded";
-    },
-    (missing) => {
-      if (!missing || freeDownloadRequested) return;
-      freeDownloadRequested = true;
-      untrack(() => void Promise.resolve(props.onDownloadProvider?.(FREE_PROVIDER)).catch(() => undefined));
-    },
-  );
-
-  createEffect(
-    () => {
-      const free = state.path === "free" ? option(FREE_PROVIDER) : undefined;
-      return Boolean(
-        free &&
-          !props.refreshingProviders &&
-          (free.runtimeStatus?.phase ?? "ready") === "ready" &&
-          free.state !== "available" &&
-          free.connectionState !== "connecting",
-      );
-    },
-    (startable) => {
-      if (!startable || freeStartRequested) return;
-      freeStartRequested = true;
-      untrack(() => void providers.connectProvider(FREE_PROVIDER).then(stopWaitUnlessSent));
-    },
-  );
-
-  createEffect(
-    () => ({
-      waiting: state.finishWhenReady,
-      ready: providers.selectedProviderConnected(),
-      failed:
-        option(providers.selectedProvider())?.runtimeStatus?.phase === "download-error" ||
-        option(providers.selectedProvider())?.state === "error",
-    }),
-    ({ waiting, ready, failed }) => {
-      if (!waiting) return;
-      if (ready) untrack(() => void finish());
-      else if (failed)
-        setState((current) => {
-          current.finishWhenReady = false;
-        });
-    },
-  );
-
   const existingShown = () =>
     state.step === "choose" &&
     !state.startNew &&
@@ -176,29 +107,7 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
     });
   }
 
-  function startFree(): void {
-    const fromPlan = state.step === "plan";
-    if (!fromPlan) props.onAnalyticsChoice(state.analytics, state.analyticsTouched);
-    trackStep(fromPlan ? "skipped" : "next", "free");
-    providers.chooseProvider(FREE_PROVIDER);
-    setState((current) => {
-      current.path = "free";
-      if (fromPlan) current.skipped = true;
-    });
-    retryFree();
-    const following = stepsFor("free")[1];
-    if (following) {
-      moveTo(following);
-      return;
-    }
-    if (state.step !== "choose") moveTo("choose");
-    setState((current) => {
-      current.finishWhenReady = true;
-    });
-  }
-
   function usePlan(): void {
-    if (providers.selectedProvider() === FREE_PROVIDER && !providers.customSelected()) providers.clearChoice();
     props.onAnalyticsChoice(state.analytics, state.analyticsTouched);
     trackStep("next", "plan");
     setState((current) => {
@@ -209,49 +118,10 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
 
   function nextStep(): void {
     const following = steps()[stepNumber()];
-    if (following && state.step === "plan" && !providers.selectedProviderConnected()) {
-      next.connectSelected();
-      return;
-    }
+    if (!ready()) return;
     trackStep("next");
     if (following) moveTo(following);
-    else openWhenReady();
-  }
-
-  function openWhenReady(): void {
-    if (providers.selectedProviderConnected()) {
-      void finish();
-      return;
-    }
-    if (state.path !== "free") {
-      next.connectSelected();
-      return;
-    }
-    retryFree();
-    setState((current) => {
-      current.finishWhenReady = true;
-    });
-  }
-
-  function retryFree(): void {
-    const free = option(FREE_PROVIDER);
-    const phase = free?.runtimeStatus?.phase;
-    if (phase === "not-downloaded" || phase === "download-error") {
-      freeDownloadRequested = true;
-      void providers.downloadProvider(FREE_PROVIDER).then(stopWaitUnlessSent);
-      return;
-    }
-    if (free?.state === "error") {
-      freeStartRequested = true;
-      void providers.connectProvider(FREE_PROVIDER).then(stopWaitUnlessSent);
-    }
-  }
-
-  function stopWaitUnlessSent(sent: boolean): void {
-    if (sent) return;
-    setState((current) => {
-      current.finishWhenReady = false;
-    });
+    else void finish();
   }
 
   async function openServer(server: FirstRunServer): Promise<void> {
@@ -264,7 +134,7 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
     providers.setError("");
     const failed = t("onboarding.existing.openFailed", { name: server.name });
     try {
-      if (await props.onOpenServer(server.id, FREE_PROVIDER)) return;
+      if (await props.onOpenServer(server.id, "catui")) return;
       providers.setError(failed);
     } catch (cause) {
       providers.setError(errorMessage(cause, failed), cause);
@@ -292,17 +162,15 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
   }
 
   async function finish(): Promise<void> {
-    const provider = providers.selectedProvider();
-    if (!provider || !providers.selectedProviderConnected() || state.saving) return;
+    if (!ready() || state.saving) return;
     setState((current) => {
       current.saving = true;
-      current.finishWhenReady = false;
     });
     providers.setError("");
     try {
-      await props.onSave(provider, providers.customSelected() ? providers.customModel() : null, {
+      await props.onSave("catui", null, {
         ...(state.path ? { path: state.path } : {}),
-        skipped: state.skipped,
+        skipped: false,
       });
     } catch (cause) {
       providers.setError(errorMessage(cause, t("onboarding.error.finish")), cause);
@@ -312,52 +180,24 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
     }
   }
 
-  const busy = () => state.saving || state.finishWhenReady;
+  const busy = () => state.saving;
   const [launchShown, setLaunchShown] = createSignal(false);
   createEffect(busy, (waiting) => {
-    if (waiting === launchShown()) return;
+    if (waiting === untrack(launchShown)) return;
     void firstRunTransition("open", () => {
       setLaunchShown(busy());
     });
   });
   const stepsShown = () => !launchShown();
-  const freeStatus = () => (state.path === "free" ? option(FREE_PROVIDER)?.runtimeStatus : undefined);
+  const nextDisabled = () => !ready() || busy();
   const logoVariant = () => props.logoVariant ?? "production";
-  const freeDownloading = () => freeStatus()?.phase === "downloading";
-  const freeProgress = () => freeStatus()?.progress ?? null;
-  const mainLabel = () => {
-    if (lastStep()) return t("onboarding.action.open");
-    if (state.step === "plan" && !providers.selectedProviderConnected()) {
-      const phase = option(providers.selectedProvider())?.runtimeStatus?.phase;
-      return phase === "not-downloaded" || phase === "download-error"
-        ? t("common.download")
-        : t("onboarding.action.connect");
-    }
-    return t("onboarding.action.next");
-  };
-  const blockedReason = () => {
-    if (state.step === "choose" ? state.path !== "free" || !lastStep() : state.path === "free" && !lastStep()) {
-      return "";
-    }
-    return next.blockedReason();
-  };
+  const mainLabel = () => (lastStep() ? t("onboarding.action.open") : t("onboarding.action.next"));
 
   return (
-    <main
-      class="onboarding-screen first-run-screen"
-      data-step={state.step}
-      ref={(element) => setScreenElement(element)}
-    >
+    <main class="onboarding-screen first-run-screen" data-step={state.step}>
       <Show
         when={stepsShown()}
-        fallback={
-          <FirstRunLaunch
-            team={team}
-            variant={logoVariant()}
-            downloading={freeDownloading()}
-            progress={freeProgress()}
-          />
-        }
+        fallback={<FirstRunLaunch team={team} variant={logoVariant()} downloading={false} progress={null} />}
       >
         <div class="onboarding-shell">
           <Show when={state.step !== "choose"}>
@@ -387,8 +227,6 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
                         team={team}
                         disabled={busy()}
                         loading={busy()}
-                        reason={blockedReason()}
-                        onStartFree={startFree}
                         onUsePlan={usePlan}
                         analytics={state.analytics}
                         analyticsAsked={state.analyticsAsked}
@@ -417,7 +255,7 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
               </Match>
 
               <Match when={state.step === "plan"}>
-                <FirstRunPlanStep providers={providers} disabled={busy()} menuMount={screenElement()} />
+                <FirstRunPlanStep onReady={setReady} />
               </Match>
 
               <Match when={state.step === "computer"}>
@@ -446,25 +284,13 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
                 type="button"
                 variant="default"
                 class="onboarding-next"
-                aria-describedby={blockedReason() ? nextReasonId : undefined}
+                disabled={nextDisabled()}
                 loading={busy()}
                 loadingLabel={t("onboarding.opening")}
                 onClick={nextStep}
               >
                 {mainLabel()}
               </Button>
-              <Show when={blockedReason()}>
-                {(reason) => (
-                  <p class="onboarding-next-reason" id={nextReasonId}>
-                    {reason()}
-                  </p>
-                )}
-              </Show>
-              <Show when={state.step === "plan"}>
-                <Button type="button" variant="ghost" disabled={busy()} onClick={startFree}>
-                  {t("onboarding.choice.startFreeInstead")}
-                </Button>
-              </Show>
             </div>
           </Show>
         </div>

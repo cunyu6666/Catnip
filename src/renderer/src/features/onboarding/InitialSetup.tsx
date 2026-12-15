@@ -1,6 +1,5 @@
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import {
-  AGENT_PROVIDERS,
   type AgentModelId,
   type AgentProviderId,
   type AppSetupState,
@@ -12,16 +11,11 @@ import {
 import { Button, Dialog, ErrorReference, Textarea } from "@openbot/ui";
 import { InvitePreviewCard } from "@openbot/ui/features/servers/JoinServerDialog";
 import { useText } from "@openbot/ui/text";
-import { createEffect, createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
+import { createEffect, createSignal, onSettled, Show, untrack } from "solid-js";
 import { ComputerUseSetup } from "../computer-use/ComputerUseSetup";
-import {
-  createSetupProviders,
-  SetupProviderPicker,
-  type SetupProviderProps,
-  savedCustomModel,
-} from "./SetupProviderPicker";
+import { CatuiSetup, createSetupError } from "./CatuiSetup";
 
-interface InitialSetupProps extends SetupProviderProps {
+interface InitialSetupProps {
   state: AppSetupState;
   platform: DesktopPlatform;
   accountEmail: string;
@@ -35,32 +29,15 @@ interface InitialSetupProps extends SetupProviderProps {
 
 type SetupRoute = "local" | "remote";
 
-const PROVIDERS: Array<{ id: AgentProviderId; name: string }> = AGENT_PROVIDERS.filter((id) => id !== "acp").map(
-  (id) => ({ id, name: agentProviderName(id) }),
-);
-
 const TEXT_MARKER = "\u0000";
 
 export function InitialSetup(props: InitialSetupProps) {
   const { t, errorMessage } = useText();
   const initialInviteUrl = untrack(() => props.inviteUrl?.trim() ?? "");
   const [route, setRoute] = createSignal<SetupRoute | null>(untrack(() => (initialInviteUrl ? "remote" : null)));
-  const savedState = untrack(() => props.state);
-  const savedEndpointModel = createMemo(() =>
-    savedCustomModel(savedState.preferredProvider, savedState.preferredModel, props.customProviders),
-  );
-  let savedModelIsEndpoint = false;
-  createEffect(savedEndpointModel, (model) => {
-    if (model) savedModelIsEndpoint = true;
-  });
-  const providers = createSetupProviders(props, {
-    provider: savedState.preferredProvider,
-    customModel: savedEndpointModel,
-  });
-  const selectedProvider = providers.selectedProvider;
-  const setError = providers.setError;
-  const error = providers.error;
-  const [dialogElement, setDialogElement] = createSignal<HTMLElement | undefined>();
+  const providers = createSetupError();
+  const { setError, error } = providers;
+  const [ready, setReady] = createSignal(false);
   const [saving, setSaving] = createSignal(false);
   const [inviteUrl, setInviteUrl] = createSignal(initialInviteUrl);
   const [invitePreview, setInvitePreview] = createSignal<InvitePreview | null>(null);
@@ -85,15 +62,11 @@ export function InitialSetup(props: InitialSetupProps) {
   }
 
   async function saveLocal(): Promise<void> {
-    const provider = selectedProvider();
-    if (!provider || saving()) return;
+    if (!ready() || saving()) return;
     setSaving(true);
     setError("");
     try {
-      await props.onSave(
-        provider,
-        providers.customSelected() ? providers.customModel() : savedModelIsEndpoint ? null : undefined,
-      );
+      await props.onSave("catui", null);
     } catch (cause) {
       setError(errorMessage(cause, t("onboarding.setup.saveFailed")), cause);
       setSaving(false);
@@ -117,7 +90,7 @@ export function InitialSetup(props: InitialSetupProps) {
   }
 
   async function connectRemote(): Promise<void> {
-    const provider = selectedProvider() ?? "codex";
+    const provider = "catui";
     if (saving()) return;
     if (!invitePreview()) {
       await previewRemote();
@@ -138,17 +111,6 @@ export function InitialSetup(props: InitialSetupProps) {
     return [before, after] as const;
   };
 
-  function providerSentence(): string {
-    const names = PROVIDERS.map((provider) => provider.name);
-    const last = names[names.length - 1];
-    return names.length < 2
-      ? (last ?? "")
-      : t("onboarding.setup.providerList", {
-          providers: names.slice(0, -1).join(t("onboarding.setup.providerSeparator")),
-          last: last ?? "",
-        });
-  }
-
   const title = () => {
     if (route() === "local") return t("onboarding.setup.localTitle");
     if (route() === "remote") return t("onboarding.setup.remoteTitle");
@@ -157,7 +119,7 @@ export function InitialSetup(props: InitialSetupProps) {
 
   const description = () => {
     if (route() === "local") {
-      return t("onboarding.setup.localDescription");
+      return t("common.catuiAbout");
     }
     if (route() === "remote") {
       return t("onboarding.setup.remoteDescription");
@@ -168,7 +130,7 @@ export function InitialSetup(props: InitialSetupProps) {
   return (
     <Dialog.Root open onOpenChange={(open) => !open && props.onClose?.()}>
       <main class="initial-setup-screen">
-        <Dialog.Content as="section" class="initial-setup" data-dialog-surface="unstyled" ref={setDialogElement}>
+        <Dialog.Content as="section" class="initial-setup" data-dialog-surface="unstyled">
           <header class="initial-setup-header">
             <div class="initial-setup-account-row">
               <Show when={route()}>
@@ -225,7 +187,7 @@ export function InitialSetup(props: InitialSetupProps) {
                   </span>
                   <span class="setup-route-copy">
                     <strong>{t("onboarding.setup.localRoute")}</strong>
-                    <small>{t("onboarding.setup.localRouteDetail", { providers: providerSentence() })}</small>
+                    <small>{t("onboarding.setup.localRouteDetail", { providers: agentProviderName("catui") })}</small>
                   </span>
                   <RouteArrow />
                 </Button>
@@ -253,15 +215,7 @@ export function InitialSetup(props: InitialSetupProps) {
 
           <Show when={route() === "local"}>
             <div class="setup-local-content">
-              <SetupProviderPicker
-                providers={providers}
-                ariaLabel={t("onboarding.setup.defaultProvider")}
-                label={t("onboarding.setup.defaultProvider")}
-                hint={t("onboarding.setup.defaultProviderHint")}
-                disabled={saving()}
-                menuMount={dialogElement()}
-              />
-
+              <CatuiSetup onReady={setReady} />
               <ComputerUseSetup variant="compact" />
             </div>
           </Show>
@@ -338,9 +292,7 @@ export function InitialSetup(props: InitialSetupProps) {
                 type="button"
                 class="initial-setup-save"
                 disabled={
-                  saving() ||
-                  (route() === "local" && !selectedProvider()) ||
-                  (route() === "remote" && !inviteUrl().trim())
+                  saving() || (route() === "local" && !ready()) || (route() === "remote" && !inviteUrl().trim())
                 }
                 onClick={() => (route() === "local" ? void saveLocal() : void connectRemote())}
               >
@@ -352,13 +304,7 @@ export function InitialSetup(props: InitialSetupProps) {
                     ? invitePreview()
                       ? t("onboarding.setup.connect")
                       : t("onboarding.setup.reviewInvitation")
-                    : selectedProvider()
-                      ? t("onboarding.setup.continueWith", {
-                          provider: providers.customSelected()
-                            ? t("provider.custom.name")
-                            : providers.providerName(selectedProvider()),
-                        })
-                      : t("onboarding.setup.chooseProvider")}
+                    : t("onboarding.setup.continueWith", { provider: agentProviderName("catui") })}
               </Button>
             </div>
           </Show>

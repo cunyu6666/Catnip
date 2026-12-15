@@ -1,6 +1,6 @@
 import type { BillingCurrency, BillingPlanId } from "@openbot/contracts/billing";
 import { LICENSE_DEVICES_PER_USER, type LicensePlan, type LicenseTier } from "@openbot/contracts/license";
-import { OPENBOT_DOWNLOAD_PAGE_LINKS, OPENBOT_LINKS } from "../lib/landing-links";
+import { OPENBOT_LINKS } from "../lib/landing-links";
 
 export interface RenderedEmail {
   subject: string;
@@ -70,16 +70,9 @@ export type LicenseEmailInput =
 
 const SITE_URL = "https://openbot.run";
 const WEB_APP_URL = `${SITE_URL}/app`;
-const DOWNLOAD_URL = `${SITE_URL}${OPENBOT_DOWNLOAD_PAGE_LINKS.hub}`;
-const PRICING_URL = `${SITE_URL}/pricing`;
+const DOWNLOAD_URL = OPENBOT_LINKS.releases;
 const PLAN_NAMES: Record<BillingPlanId, string> = { starter: "Starter", standard: "Standard", pro: "Pro" };
 const LICENSE_TIER_NAMES: Record<LicenseTier, string> = { starter: "Starter", team: "Team" };
-const LOGO_URL = `${SITE_URL}/icon-192x192.png`;
-const FOOTER_LINKS = [
-  { label: "openbot.run", href: SITE_URL },
-  { label: "X", href: OPENBOT_LINKS.x },
-  { label: "GitHub", href: OPENBOT_LINKS.repository },
-] as const;
 const FONT_STACK = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Helvetica, Arial, sans-serif";
 const MONO_STACK = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace";
 const PREHEADER_FILLER = "&#8199;&#65279;&#847; ".repeat(60);
@@ -99,14 +92,14 @@ const COLOR = {
 
 export function renderSignInCodeEmail(input: SignInCodeEmailInput): RenderedEmail {
   const minutes = `${input.expiresInMinutes} minute${input.expiresInMinutes === 1 ? "" : "s"}`;
-  const subject = "Your OpenBot sign-in code";
-  const preheader = `${input.code} is your OpenBot sign-in code. It expires in ${minutes}.`;
+  const subject = "Your Catnip sign-in code";
+  const preheader = `${input.code} is your Catnip sign-in code. It expires in ${minutes}.`;
   const footer = "If you did not request this code, you can ignore this email. Nobody can sign in without it.";
   return {
     subject,
     preheader,
     text: textBody(
-      ["Use this code to sign in to OpenBot:", "", input.code, "", `This code expires in ${minutes} and works once.`],
+      ["Use this code to sign in to Catnip:", "", input.code, "", `This code expires in ${minutes} and works once.`],
       footer,
     ),
     html: renderLayout({
@@ -114,7 +107,7 @@ export function renderSignInCodeEmail(input: SignInCodeEmailInput): RenderedEmai
       preheader,
       body: [
         heading("Your sign-in code"),
-        paragraph("Enter this code in OpenBot to finish signing in."),
+        paragraph("Enter this code in Catnip to finish signing in."),
         codeBlock(input.code),
         paragraph(`The code expires in ${minutes} and works once.`, { muted: true, last: true }),
       ].join(""),
@@ -126,7 +119,7 @@ export function renderSignInCodeEmail(input: SignInCodeEmailInput): RenderedEmai
 export function renderTeamInviteEmail(input: TeamInviteEmailInput): RenderedEmail {
   const serverName = input.serverName.trim();
   const access = input.role === "admin" ? "Admin" : "Member";
-  const subject = `Join ${serverName} on OpenBot`;
+  const subject = `Join ${serverName} on Catnip`;
   const preheader = `${input.inviterEmail} invited you to join ${serverName}.`;
   const footer = "If you did not expect this invitation, you can ignore this email.";
   return {
@@ -134,7 +127,7 @@ export function renderTeamInviteEmail(input: TeamInviteEmailInput): RenderedEmai
     preheader,
     text: textBody(
       [
-        `${input.inviterEmail} invited you to join ${serverName} on OpenBot.`,
+        `${input.inviterEmail} invited you to join ${serverName} on Catnip.`,
         "",
         `Access: ${access}`,
         "",
@@ -151,7 +144,7 @@ export function renderTeamInviteEmail(input: TeamInviteEmailInput): RenderedEmai
       body: [
         heading(`Join ${escapeHtml(serverName)}`),
         paragraph(
-          `<strong style="color:${COLOR.text};font-weight:600;">${escapeHtml(input.inviterEmail)}</strong> invited you to a team on OpenBot.`,
+          `<strong style="color:${COLOR.text};font-weight:600;">${escapeHtml(input.inviterEmail)}</strong> invited you to a team on Catnip.`,
         ),
         detailRow("Access", access),
         button("Accept invitation", input.inviteUrl),
@@ -167,7 +160,7 @@ export function renderTeamInviteEmail(input: TeamInviteEmailInput): RenderedEmai
 
 export function renderOwnerTransferEmail(input: OwnerTransferEmailInput): RenderedEmail {
   const serverName = input.serverName.trim();
-  const subject = `Take ownership of ${serverName} on OpenBot`;
+  const subject = `Take ownership of ${serverName} on Catnip`;
   const preheader = `${input.fromEmail} wants to make you the owner of ${serverName}.`;
   const footer = "If you did not expect this email, you can ignore it. Nothing changes until you accept.";
   return {
@@ -175,12 +168,12 @@ export function renderOwnerTransferEmail(input: OwnerTransferEmailInput): Render
     preheader,
     text: textBody(
       [
-        `${input.fromEmail} wants to make you the owner of ${serverName} on OpenBot.`,
+        `${input.fromEmail} wants to make you the owner of ${serverName} on Catnip.`,
         "",
-        "Open OpenBot and sign in with this email address to accept or decline:",
+        "Open Catnip and sign in with this email address to accept or decline:",
         input.appUrl,
         "",
-        "When you accept, the server and its agents, routines and data become yours, and the previous owner loses access. Anyone who can still sign in to the computer that runs the server can use your OpenBot account, so change its passwords and SSH keys. The request expires after 7 days.",
+        "When you accept, the server and its agents, routines and data become yours, and the previous owner loses access. Anyone who can still sign in to the computer that runs the server can use your Catnip account, so change its passwords and SSH keys. The request expires after 7 days.",
       ],
       footer,
     ),
@@ -190,12 +183,12 @@ export function renderOwnerTransferEmail(input: OwnerTransferEmailInput): Render
       body: [
         heading(`Take ownership of ${escapeHtml(serverName)}`),
         paragraph(
-          `<strong style="color:${COLOR.text};font-weight:600;">${escapeHtml(input.fromEmail)}</strong> wants to make you the owner of a server on OpenBot.`,
+          `<strong style="color:${COLOR.text};font-weight:600;">${escapeHtml(input.fromEmail)}</strong> wants to make you the owner of a server on Catnip.`,
         ),
         paragraph(
-          "When you accept, the server and its agents, routines and data become yours, and the previous owner loses access. Anyone who can still sign in to the computer that runs the server can use your OpenBot account, so change its passwords and SSH keys.",
+          "When you accept, the server and its agents, routines and data become yours, and the previous owner loses access. Anyone who can still sign in to the computer that runs the server can use your Catnip account, so change its passwords and SSH keys.",
         ),
-        button("Open OpenBot", input.appUrl),
+        button("Open Catnip", input.appUrl),
         paragraph("Sign in with this email address to accept or decline. The request expires after 7 days.", {
           muted: true,
         }),
@@ -211,7 +204,7 @@ export function renderContactMessageEmail(input: ContactMessageEmailInput): Rend
   const fullSubject = `${input.topic} from ${input.name ?? input.email}`;
   const subject = fullSubject.length > 150 ? `${fullSubject.slice(0, 149)}…` : fullSubject;
   const preheader = input.message.slice(0, 120);
-  const footer = `Sent from the contact form on openbot.run. Reply to this email to answer ${input.email}.`;
+  const footer = `Sent from the Catnip contact form. Reply to this email to answer ${input.email}.`;
   return {
     subject,
     preheader,
@@ -242,32 +235,22 @@ export function renderContactMessageEmail(input: ContactMessageEmailInput): Rend
 export function renderWelcomeEmail(input: WelcomeEmailInput): RenderedEmail {
   const serverName = input.serverName.trim();
   const planName = PLAN_NAMES[input.plan];
-  const subject = "Welcome to OpenBot!";
-  const thanks = "Thank you for choosing OpenBot to build and run your AI Coworkers.";
-  const reachOut =
-    "I just wanted to personally say hello and let you know that if you run into any issues or have any feedback or suggestions - feel free to reach out to me directly by replying to this email.";
-  const feedback =
-    "Every piece of feedback is incredibly valuable to us. We ship updates almost every day, and your feedback shapes what comes next.";
-  const footer = "You receive this email because you started an OpenBot subscription.";
+  const subject = "Welcome to Catnip!";
+  const thanks = "Your Catnip server is ready.";
+  const footer = "You receive this email because you started a Catnip subscription.";
   return {
     subject,
     preheader: thanks,
     text: textBody(
       [
         "Hi,",
-        "Welcome to OpenBot!",
+        "Welcome to Catnip!",
         thanks,
         "",
         `Plan: ${planName}`,
         `Server: ${serverName}`,
         `Open your server: ${WEB_APP_URL}`,
-        "",
-        reachOut,
-        "",
-        feedback,
-        "",
-        "Best,",
-        "Kamil",
+        ...SIGNATURE_TEXT,
       ],
       footer,
     ),
@@ -275,7 +258,7 @@ export function renderWelcomeEmail(input: WelcomeEmailInput): RenderedEmail {
       title: subject,
       preheader: thanks,
       body: [
-        heading("Welcome to OpenBot!", { gap: 16 }),
+        heading("Welcome to Catnip!", { gap: 16 }),
         paragraph("Hi,", { gap: 16 }),
         paragraph(thanks, { gap: 16 }),
         detailRows([
@@ -283,9 +266,7 @@ export function renderWelcomeEmail(input: WelcomeEmailInput): RenderedEmail {
           ["Server", serverName],
         ]),
         button("Open your server", WEB_APP_URL),
-        paragraph(reachOut, { gap: 16 }),
-        paragraph(feedback, { gap: 24 }),
-        paragraph("Best,<br>Kamil", { last: true }),
+        SIGNATURE_HTML,
       ].join(""),
       footer,
     }),
@@ -306,16 +287,16 @@ export function renderLicenseEmail(input: LicenseEmailInput): RenderedEmail {
 function renderLicenseWelcome(input: LicenseWelcomeEmailInput): RenderedEmail {
   const tierName = LICENSE_TIER_NAMES[input.plan.tier];
   const seats = `${input.users} seat${input.users === 1 ? "" : "s"}`;
-  const subject = `Your OpenBot ${tierName} license is active`;
-  const preheader = `Thank you for buying OpenBot. Your license covers ${seats}.`;
-  const active = "Your license is active. You can use OpenBot for work now.";
+  const subject = `Your Catnip ${tierName} license is active`;
+  const preheader = `Thank you for buying Catnip. Your license covers ${seats}.`;
+  const active = "Your license is active. You can use Catnip for work now.";
   const team =
     input.plan.tier === "team"
       ? "Invite your teammates from your server’s Members settings. The license counts each person once."
       : "Your license covers you. Change to the Team license when you invite teammates.";
-  const devices = `Each user can use OpenBot on up to ${LICENSE_DEVICES_PER_USER} devices.`;
+  const devices = `Each user can use Catnip on up to ${LICENSE_DEVICES_PER_USER} devices.`;
   const reply = "If something does not work, or you have an idea, reply to this email. I read every reply.";
-  const footer = "You receive this email because you bought an OpenBot license.";
+  const footer = "You receive this email because you bought a Catnip license.";
   const rows = licenseRows(input.plan, input.users);
   if (input.amount !== null)
     rows.push(["Price", `${formatAmount(input.amount, input.currency)} / ${input.plan.interval}`]);
@@ -327,14 +308,14 @@ function renderLicenseWelcome(input: LicenseWelcomeEmailInput): RenderedEmail {
       [
         "Hi,",
         "",
-        "Thank you for buying OpenBot.",
+        "Thank you for buying Catnip.",
         active,
         "",
         ...rows.map(([label, value]) => `${label}: ${value}`),
         "",
         team,
         devices,
-        `Download OpenBot: ${DOWNLOAD_URL}`,
+        `Download Catnip: ${DOWNLOAD_URL}`,
         "",
         reply,
         ...SIGNATURE_TEXT,
@@ -345,12 +326,12 @@ function renderLicenseWelcome(input: LicenseWelcomeEmailInput): RenderedEmail {
       title: subject,
       preheader,
       body: [
-        heading("Thank you for buying OpenBot", { gap: 16 }),
+        heading("Thank you for buying Catnip", { gap: 16 }),
         paragraph("Hi,", { gap: 16 }),
         paragraph(active, { gap: 16 }),
         detailRows(rows),
         paragraph(`${escapeHtml(team)} ${devices}`, { gap: 16 }),
-        button("Download OpenBot", DOWNLOAD_URL),
+        button("Download Catnip", DOWNLOAD_URL),
         paragraph(reply, { gap: 24 }),
         SIGNATURE_HTML,
       ].join(""),
@@ -361,20 +342,20 @@ function renderLicenseWelcome(input: LicenseWelcomeEmailInput): RenderedEmail {
 
 function renderLicensePaymentFailed(input: LicensePaymentFailedEmailInput): RenderedEmail {
   const tierName = LICENSE_TIER_NAMES[input.plan.tier];
-  const subject = `Payment failed for your OpenBot ${tierName} license`;
+  const subject = `Payment failed for your Catnip ${tierName} license`;
   const preheader = "Pay the invoice to keep your license active.";
-  const failed = "The payment for your OpenBot license did not go through.";
+  const failed = "The payment for your Catnip license did not go through.";
   const retry =
     input.nextAttemptAt === null
       ? "This was the last try. If the invoice stays unpaid, your license ends."
       : `Your license stays active while we try again on ${formatDate(input.nextAttemptAt)}. If no payment goes through, your license ends.`;
   const action = input.invoiceUrl
     ? "Pay the invoice now. You can use a different card."
-    : "Open Billing in the OpenBot settings to pay the invoice.";
-  const buttonLabel = input.invoiceUrl ? "Pay the invoice" : "Open OpenBot";
+    : "Open Billing in the Catnip settings to pay the invoice.";
+  const buttonLabel = input.invoiceUrl ? "Pay the invoice" : "Open Catnip";
   const url = input.invoiceUrl ?? WEB_APP_URL;
   const reply = "If you have a question, reply to this email.";
-  const footer = "You receive this email because you have an OpenBot license.";
+  const footer = "You receive this email because you have a Catnip license.";
   const rows = licenseRows(input.plan, input.users);
   rows.push(["Amount due", formatAmount(input.amount, input.currency)]);
   if (input.nextAttemptAt !== null) rows.push(["Next try", formatDate(input.nextAttemptAt)]);
@@ -418,16 +399,15 @@ function renderLicensePaymentFailed(input: LicensePaymentFailedEmailInput): Rend
 
 function renderLicenseEnded(input: LicenseEndedEmailInput): RenderedEmail {
   const tierName = LICENSE_TIER_NAMES[input.plan.tier];
-  const subject = `Your OpenBot ${tierName} license has ended`;
+  const subject = `Your Catnip ${tierName} license has ended`;
   const ended =
     input.reason === "unpaid"
-      ? "We could not take the payment for your OpenBot license, so it has ended."
-      : "Your OpenBot license was canceled, and it has ended.";
+      ? "We could not take the payment for your Catnip license, so it has ended."
+      : "Your Catnip license was canceled, and it has ended.";
   const preheader = ended;
   const data = "Your workspaces, chats, and files stay on your computer.";
-  const again = "To use OpenBot for work again, buy a new license at any time.";
   const reply = "If this is a mistake, or you have a question, reply to this email.";
-  const footer = "You receive this email because you had an OpenBot license.";
+  const footer = "You receive this email because you had a Catnip license.";
   const rows = licenseRows(input.plan, input.users);
   return {
     subject,
@@ -441,8 +421,6 @@ function renderLicenseEnded(input: LicenseEndedEmailInput): RenderedEmail {
         ...rows.map(([label, value]) => `${label}: ${value}`),
         "",
         data,
-        again,
-        `See prices: ${PRICING_URL}`,
         "",
         reply,
         ...SIGNATURE_TEXT,
@@ -457,8 +435,7 @@ function renderLicenseEnded(input: LicenseEndedEmailInput): RenderedEmail {
         paragraph("Hi,", { gap: 16 }),
         paragraph(escapeHtml(ended), { gap: 16 }),
         detailRows(rows),
-        paragraph(`${escapeHtml(data)} ${escapeHtml(again)}`, { gap: 16 }),
-        button("See prices", PRICING_URL),
+        paragraph(escapeHtml(data), { gap: 16 }),
         paragraph(reply, { gap: 24 }),
         SIGNATURE_HTML,
       ].join(""),
@@ -467,8 +444,8 @@ function renderLicenseEnded(input: LicenseEndedEmailInput): RenderedEmail {
   };
 }
 
-const SIGNATURE_TEXT = ["", "Best,", "Kamil"];
-const SIGNATURE_HTML = paragraph("Best,<br>Kamil", { last: true });
+const SIGNATURE_TEXT = ["", "Best,", "The Catnip team"];
+const SIGNATURE_HTML = paragraph("Best,<br>The Catnip team", { last: true });
 
 function licenseRows(plan: LicensePlan, users: number): [label: string, value: string][] {
   return [
@@ -486,17 +463,7 @@ function formatDate(time: number): string {
 }
 
 function textBody(lines: string[], footer: string): string {
-  return [
-    ...lines,
-    "",
-    footer,
-    "",
-    "-- ",
-    `OpenBot · ${SITE_URL}`,
-    FOOTER_LINKS.slice(1)
-      .map((link) => `${link.label}: ${link.href}`)
-      .join(" · "),
-  ].join("\r\n");
+  return [...lines, "", footer, "", "-- ", `Catnip · ${OPENBOT_LINKS.repository}`].join("\r\n");
 }
 
 interface LayoutInput {
@@ -557,9 +524,7 @@ function renderLayout(input: LayoutInput): string {
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;margin:0 auto;">
         <tr>
           <td style="padding:0 4px 20px;">
-            <a href="${SITE_URL}" style="text-decoration:none;">
-              <img src="${LOGO_URL}" width="32" height="32" alt="OpenBot" style="display:block;border:0;outline:none;border-radius:8px;font-family:${FONT_STACK};font-size:15px;font-weight:600;line-height:32px;color:${COLOR.text};">
-            </a>
+            <a href="${OPENBOT_LINKS.repository}" style="color:${COLOR.text};font-family:${FONT_STACK};font-size:20px;font-weight:600;text-decoration:none;">Catnip</a>
           </td>
         </tr>
         <tr>
@@ -570,7 +535,7 @@ function renderLayout(input: LayoutInput): string {
         <tr>
           <td class="ob-faint" style="padding:20px 4px 0;font-family:${FONT_STACK};font-size:12px;line-height:18px;color:${COLOR.faint};">
             <p style="margin:0 0 12px;">${escapeHtml(input.footer)}</p>
-            <p style="margin:0;">${footerLinks()}</p>
+            <p style="margin:0;"><a href="${OPENBOT_LINKS.repository}" style="color:${COLOR.faint};text-decoration:underline;">GitHub</a></p>
           </td>
         </tr>
       </table>
@@ -581,13 +546,6 @@ function renderLayout(input: LayoutInput): string {
 </div>
 </body>
 </html>`;
-}
-
-function footerLinks(): string {
-  return FOOTER_LINKS.map(
-    (link) =>
-      `<a href="${link.href}" style="color:${COLOR.faint};text-decoration:underline;">${escapeHtml(link.label)}</a>`,
-  ).join(`<span aria-hidden="true">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`);
 }
 
 function heading(html: string, options: { gap?: number } = {}): string {
@@ -642,7 +600,7 @@ function linkFallback(url: string): string {
   return `<p class="ob-faint" style="margin:0;font-size:12px;line-height:18px;color:${COLOR.faint};">Button not working? Paste this link into your browser:<br><a href="${escapeHtml(url)}" style="color:${COLOR.faint};word-break:break-all;">${escapeHtml(url)}</a></p>`;
 }
 
-export function escapeHtml(value: string): string {
+function escapeHtml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")

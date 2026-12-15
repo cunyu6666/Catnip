@@ -4,7 +4,6 @@ import { createRootRoute, type ErrorComponentProps, HeadContent, Outlet, Scripts
 import { createSignal, onSettled, Show } from "solid-js";
 import "@openbot/brand/logo.css";
 import { rememberPromotionCode } from "@openbot/contracts/promotion-code";
-import { rememberReferralCode } from "@openbot/contracts/referral";
 import { installPointerFocusGuard } from "@openbot/ui/pointer-focus";
 import "../styles.css";
 import { NotFoundPage } from "../components/landing/NotFoundPage";
@@ -18,7 +17,7 @@ import { loadSiteChrome } from "../lib/site-locale";
 import { OPENBOT_SECURITY_HEADERS, openBotRootHead } from "../lib/site-metadata";
 import type { SiteChrome } from "../lib/site-text";
 
-const NOT_FOUND_TITLE = "Page not found · OpenBot";
+const NOT_FOUND_TITLE = "Page not found · Catnip";
 
 export const Route = createRootRoute({
   beforeLoad: () => ({ siteUrl: servingSiteUrl(), locale: requestLocale() }),
@@ -42,7 +41,6 @@ export const Route = createRootRoute({
 function RootComponent() {
   onSettled(() => installPointerFocusGuard());
   onSettled(() => rememberPromotionCode(() => window.localStorage, window.location.href, Date.now()));
-  onSettled(() => rememberReferralCode(() => window.localStorage, window.location.href, Date.now()));
   return <Outlet />;
 }
 

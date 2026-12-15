@@ -80,7 +80,6 @@ export interface ServerConnectionNoticeProps {
   onRetry: () => void;
   onWaitedLong?: ((waited: boolean) => void) | undefined;
   onManage?: () => void;
-  upsell?: { onSeePlans: () => void } | null | undefined;
 }
 
 const FIRST_LOAD_TOAST_DELAY_MS = 10_000;
@@ -227,18 +226,6 @@ export function ServerConnectionNotice(props: ServerConnectionNoticeProps) {
       since={since}
     />
   );
-  const upsell = () => (
-    <Show when={props.upsell}>
-      {(offer) => (
-        <p class="hosted-upsell-offline">
-          <span>{t("server.upsell.offline")}</span>
-          <Button size="sm" variant="link" onClick={() => offer().onSeePlans()}>
-            {t("server.upsell.seePlans")}
-          </Button>
-        </p>
-      )}
-    </Show>
-  );
   const toastCard = () => (
     <section class="server-connection-toast" aria-label={title()}>
       <Show when={!urgent()}>
@@ -256,7 +243,6 @@ export function ServerConnectionNotice(props: ServerConnectionNoticeProps) {
       <Show when={detail()}>{(text) => <p class="server-connection-toast-body">{text()}</p>}</Show>
       <Show when={props.nextStep}>{(text) => <p class="server-connection-toast-body">{text()}</p>}</Show>
       <ErrorReference reference={reference()} />
-      {upsell()}
       <Show when={!starting()}>
         <div class="server-connection-toast-actions ui-toast-card-actions">
           {detailsButton("sm")}
@@ -309,7 +295,6 @@ export function ServerConnectionNotice(props: ServerConnectionNoticeProps) {
               <p>{title()}</p>
               <p class="server-connection-detail">{detail()}</p>
               <ErrorReference reference={reference()} />
-              {upsell()}
             </div>
             <div class="server-connection-actions">{actions()}</div>
           </section>

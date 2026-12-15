@@ -18,8 +18,7 @@ export const messages = {
   "status.remote.stageCompatibility": "Masaüstü uyumluluğu denetleniyor: {reason}",
   "status.remote.stageAgents": "Ajanlar getiriliyor: {reason}",
   "status.remote.stageReads": "Okunma durumu yükleniyor: {reason}",
-  "status.remote.suspendedDetail":
-    "Bağlanmadan önce OpenBot Mobile'ı veya masaüstü uygulamasını güncelleyin.\n{detail}",
+  "status.remote.suspendedDetail": "Bağlanmadan önce Catnip Mobile'ı veya masaüstü uygulamasını güncelleyin.\n{detail}",
   "status.remote.cooldownDetail":
     "{limit} denemeden sonra bağlantı başarısız oldu. {minutes}:{seconds} sonra yeniden denenecek.\n{detail}",
   "status.remote.cooldown":

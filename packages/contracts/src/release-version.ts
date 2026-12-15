@@ -8,6 +8,12 @@ export interface ReleaseVersion {
   readonly prerelease: readonly string[];
 }
 
+const LAST_UPSTREAM_DESKTOP_VERSION = "0.89.0";
+
+export function isCatnipDesktopRelease({ version }: { version: string }): boolean {
+  return isNewerRelease(version, LAST_UPSTREAM_DESKTOP_VERSION);
+}
+
 export function isValidSemver(version: string): boolean {
   return SEMVER.test(version);
 }

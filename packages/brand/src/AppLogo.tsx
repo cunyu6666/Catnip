@@ -161,7 +161,7 @@ export function AppLogo(props: AppLogoProps) {
       data-variant={props.variant}
       viewBox={`0 0 ${APP_LOGO_SIZE} ${APP_LOGO_SIZE}`}
       aria-hidden={props.interactive ? undefined : "true"}
-      aria-label={props.interactive ? "Animate OpenBot logo" : undefined}
+      aria-label={props.interactive ? "Animate Catnip logo" : undefined}
       role={props.interactive ? "button" : undefined}
       tabindex={props.interactive ? 0 : undefined}
       onClick={handleClick}
@@ -176,11 +176,13 @@ export function AppLogo(props: AppLogoProps) {
         rx={APP_LOGO_CORNER}
         ry={APP_LOGO_CORNER}
       />
+      <polyline class="app-logo-outline" points={APP_LOGO_EYE_POINTS.left} />
+      <polyline class="app-logo-outline" points={APP_LOGO_EYE_POINTS.right} />
       <g class="app-logo-eye-motion">
-        <polyline class="app-logo-eye app-logo-eye-left" points={APP_LOGO_EYE_POINTS.left} />
+        <polyline class="app-logo-eye app-logo-eye-left" points={APP_LOGO_EYE_POINTS.leftEye} />
       </g>
       <g class="app-logo-eye-motion">
-        <polyline class="app-logo-eye app-logo-eye-right" points={APP_LOGO_EYE_POINTS.right} />
+        <polyline class="app-logo-eye app-logo-eye-right" points={APP_LOGO_EYE_POINTS.rightEye} />
       </g>
     </svg>
   );

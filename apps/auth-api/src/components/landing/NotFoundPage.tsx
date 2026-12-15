@@ -15,9 +15,8 @@ const SEARCH_STEPS = [
 ] as const;
 
 const SUGGESTIONS = [
-  { to: "/guides", label: "Guides" },
-  { to: "/news", label: "News" },
-  { to: "/compare", label: "Compare" },
+  { to: "/contact", label: "Contact" },
+  { to: "/brand", label: "Brand" },
   { to: "/marketplace", label: "Marketplace" },
 ] as const;
 
@@ -89,8 +88,8 @@ export function NotFoundPage() {
             <ButtonLink to="/" variant="primary" size="lg" icon="open">
               Back to home
             </ButtonLink>
-            <ButtonLink to="/guides" variant="secondary" size="lg" icon="arrow-right">
-              Read the guides
+            <ButtonLink to="/download" variant="secondary" size="lg" icon="arrow-right">
+              Download Catnip
             </ButtonLink>
           </div>
         </section>
@@ -103,7 +102,7 @@ export function NotFoundPage() {
           </div>
           <ol class="not-found-terminal-lines">
             <li class="not-found-line not-found-line-command" style={{ "--line": 0 }}>
-              <span class="not-found-prompt">$</span> openbot open{" "}
+              <span class="not-found-prompt">$</span> catnip open{" "}
               <span class="not-found-path">{location().pathname}</span>
             </li>
             <For each={SEARCH_STEPS}>

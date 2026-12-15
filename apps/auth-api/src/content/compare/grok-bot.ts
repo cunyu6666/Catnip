@@ -215,7 +215,6 @@ export const GROK_BOT_COMPARISON: Comparison = {
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
     { label: "Grok Bot overview", url: `${GROK_BOT_DOCS}/overview` },
     { label: "Get started with Grok Bot", url: `${GROK_BOT_DOCS}/get-started` },
     { label: "Grok Bot computer and apps", url: `${GROK_BOT_DOCS}/computer-and-apps` },
@@ -229,8 +228,8 @@ export const GROK_BOT_COMPARISON: Comparison = {
     { label: "Grok Bot tag on X", url: "https://docs.x.ai/grok-bot/tag-on-x" },
     { label: "Grok Bot Vault", url: "https://docs.x.ai/grok-bot/vault" },
     { label: "Grok Bot in Microsoft Teams", url: "https://docs.x.ai/grok-bot/microsoft-teams" },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "Catnip privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Catnip source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

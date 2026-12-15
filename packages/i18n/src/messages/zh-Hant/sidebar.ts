@@ -161,7 +161,7 @@ export const messages = {
   "sidebar.delete.pending": "刪除中…",
   "sidebar.delete.title": "要刪除 {name} 嗎？",
   "sidebar.delete.agentDescription":
-    "這會從應用中移除該助手及其 OpenBot 對話，並刪除其佇列、記憶、自動化任務和工作區。所連線的 CLI 供應商單獨儲存的歷史記錄不會被刪除。",
+    "這會從應用中移除該助手及其 Catnip 對話，並刪除其佇列、記憶、自動化任務和工作區。所連線的 CLI 供應商單獨儲存的歷史記錄不會被刪除。",
   "sidebar.delete.channelDescription":
     "這會停止該頻道。它的歷史記錄會保留在「已刪除的頻道」中，僅供預覽，你可以從那裡恢復它。成員助手會保留。",
   "sidebar.delete.sectionDescription": "該資料夾內的對話和資料夾會上移一級，不會刪除任何助手或頻道。",
@@ -174,13 +174,6 @@ export const messages = {
   "sidebar.announce.movedPinned": "已將置頂聊天移到第 {position} 位，共 {total} 位。",
   "sidebar.announce.personFallback": "此人",
   "sidebar.announce.chatFallback": "聊天",
-  "sidebar.mobileApp.pocketTitle": "你的助手，隨身攜帶",
-  "sidebar.mobileApp.iphone": "iPhone",
-  "sidebar.mobileApp.android": "Android",
-  "sidebar.mobileApp.dismiss": "關閉手機應用公告",
-  "sidebar.chromeExtension.title": "在 Chrome 中使用你的智慧體",
-  "sidebar.chromeExtension.add": "新增到 Chrome",
-  "sidebar.chromeExtension.dismiss": "關閉 Chrome 擴充功能公告",
   "sidebar.storage.lowTitle": "儲存空間快滿了",
   "sidebar.storage.fullTitle": "儲存空間用盡",
   "sidebar.storage.body": "{server} 已用 {used}，共 {total}。",
@@ -201,9 +194,4 @@ export const messages = {
   "sidebar.machine.alertTo": "警報將傳送給 {name}",
   "sidebar.machine.details": "檢視詳情",
   "sidebar.machine.dismiss": "隱藏，直到下次警報",
-  "sidebar.community.title": "搬把椅子，坐下聊聊。",
-  "sidebar.community.body": "AI 的未來裡有你的一席之地。歡迎在 Discord 和 X 上加入社群。",
-  "sidebar.community.joinDiscord": "來 Discord 社群",
-  "sidebar.community.followX": "在 X 上關注 OpenBot 官方帳號",
-  "sidebar.community.dismiss": "不再顯示社群邀請",
 } as const satisfies PartialTranslation<typeof source>;

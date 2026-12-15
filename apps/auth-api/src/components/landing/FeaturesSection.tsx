@@ -1,6 +1,5 @@
 import { ProviderLogo } from "@openbot/brand";
 import type { JSX } from "@solidjs/web";
-import { Link } from "@tanstack/solid-router";
 import { createSignal, For, lazy, onSettled, Show } from "solid-js";
 import {
   ADA,
@@ -389,17 +388,5 @@ export function FeaturesSection() {
 }
 
 function FeatureDescription(props: { parts: readonly FeatureDescriptionPart[] }) {
-  return (
-    <For each={props.parts}>
-      {(part) =>
-        typeof part === "string" ? (
-          part
-        ) : (
-          <Link class="landing-feature-link" to="/providers/$slug" params={{ slug: part.slug }}>
-            {part.text}
-          </Link>
-        )
-      }
-    </For>
-  );
+  return <For each={props.parts}>{(part) => (typeof part === "string" ? part : part.text)}</For>;
 }

@@ -209,7 +209,6 @@ export const OPENCLAW_COMPARISON: Comparison = {
     },
   ],
   sources: [
-    { label: "OpenBot hosted servers", url: OPENBOT_LINKS.hostedServers },
     { label: "OpenClaw on GitHub", url: "https://github.com/openclaw/openclaw" },
     { label: "OpenClaw", url: "https://openclaw.ai" },
     { label: "Introducing OpenClaw", url: "https://openclaw.ai/blog/introducing-openclaw" },
@@ -238,8 +237,8 @@ export const OPENCLAW_COMPARISON: Comparison = {
     { label: "OpenClaw 1Password", url: "https://docs.openclaw.ai/gateway/1password" },
     { label: "OpenClaw Talk mode", url: "https://docs.openclaw.ai/nodes/talk" },
     { label: "OpenClaw Cloud Workers", url: "https://docs.openclaw.ai/gateway/cloud-workers" },
-    { label: "OpenBot privacy notes", url: OPENBOT_LINKS.privacy },
-    { label: "OpenBot source code", url: OPENBOT_LINKS.repository },
+    { label: "Catnip privacy notes", url: OPENBOT_LINKS.privacy },
+    { label: "Catnip source code", url: OPENBOT_LINKS.repository },
   ],
   checkedAt: "2026-11-29",
 };

@@ -3,7 +3,6 @@ import {
   OPENBOT_SOCIAL_IMAGE_ALT,
   OPENBOT_SOCIAL_IMAGE_META,
   OPENBOT_SOCIAL_IMAGE_URL,
-  OPENBOT_X_HANDLE,
   type PageSocialImage,
   pageSocialImageMeta,
 } from "../../lib/site-metadata";
@@ -17,12 +16,11 @@ function pageMeta(url: string, text: MarketplaceHeadText) {
     { title: text.title },
     { name: "description", content: text.description },
     { property: "og:type", content: "website" },
-    { property: "og:site_name", content: "OpenBot" },
+    { property: "og:site_name", content: "Catnip" },
     { property: "og:url", content: url },
     { property: "og:title", content: text.title },
     { property: "og:description", content: text.description },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:site", content: OPENBOT_X_HANDLE },
     { name: "twitter:title", content: text.title },
     { name: "twitter:description", content: text.description },
   ];
@@ -30,7 +28,7 @@ function pageMeta(url: string, text: MarketplaceHeadText) {
 
 const MARKETPLACE_SOCIAL_IMAGE: PageSocialImage = {
   path: "/social/marketplace.jpg",
-  alt: "Your kind of team. Four OpenBot agents in front of a rainbow",
+  alt: "Your kind of team. Four Catnip agents in front of a rainbow",
 };
 
 export function marketplaceIndexHead(route: string, siteUrl: string, text: MarketplaceHeadText | undefined) {
