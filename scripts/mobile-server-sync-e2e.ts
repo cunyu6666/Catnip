@@ -5,7 +5,12 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { CHANNEL_CHATS_CAPABILITY, type ConversationMessage, type ConversationPage } from "@openbot/contracts/ipc";
+import {
+  CHANNEL_CHATS_CAPABILITY,
+  type ConversationMessage,
+  type ConversationPage,
+  defaultProviderModel,
+} from "@openbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
 import {
@@ -470,15 +475,25 @@ function versionsOf(collections: ReadonlyMap<string, readonly SeedEntry[]>): str
     .join("\n");
 }
 
+async function createCodexAgent(name: string, avatarSeed: string) {
+  const created = await runCauseEffect(agentStore.createAgent({ name, description: "", avatarSeed, avatarHue: null }));
+  return runCauseEffect(
+    agentStore.updateAgent({
+      agentId: created.id,
+      provider: "codex",
+      model: defaultProviderModel("codex"),
+      reasoningEffort: "low",
+    }),
+  );
+}
+
 try {
   await runCauseEffect(sidebar.initialize());
   await runCauseEffect(agentStore.initialize());
   await runCauseEffect(mailbox.initialize());
   await runCauseEffect(team.initialize());
   await runCauseEffect(team.configure("Mobile Sync Host", OWNER.username, OWNER.password));
-  const agent = await runCauseEffect(
-    agentStore.createAgent({ name: "Visible", description: "", avatarSeed: "visible", avatarHue: null }),
-  );
+  const agent = await createCodexAgent("Visible", "visible");
   const service = new AgentService({ store: agentStore, mailbox, browser: agentBrowser, sidebarLayout: sidebar });
   agents = service;
   server = new TeamApiServer({

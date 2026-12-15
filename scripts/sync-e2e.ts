@@ -13,6 +13,7 @@ import {
   CHANNEL_CHATS_CAPABILITY,
   CHANNEL_DELETE_CAPABILITY,
   type CrmSettings,
+  defaultProviderModel,
   type SidebarPinsSnapshot,
 } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
@@ -634,6 +635,18 @@ function addAgentMessage(agentId: string): void {
 const syncMessagesAfter = (socket: SyncSocket, from: number) =>
   socket.received.slice(from).filter((entry) => entry.sync);
 
+async function createCodexAgent(name: string, avatarSeed: string) {
+  const created = await runCauseEffect(agentStore.createAgent({ name, description: "", avatarSeed, avatarHue: null }));
+  return runCauseEffect(
+    agentStore.updateAgent({
+      agentId: created.id,
+      provider: "codex",
+      model: defaultProviderModel("codex"),
+      reasoningEffort: "low",
+    }),
+  );
+}
+
 try {
   for (const hubCase of syncHubCases) await step(hubCase.name, () => hubCase.run());
   await runCauseEffect(sidebar.initialize());
@@ -641,18 +654,10 @@ try {
   await runCauseEffect(mailbox.initialize());
   await runCauseEffect(team.initialize());
   await runCauseEffect(team.configure("Sync Host", OWNER.username, OWNER.password));
-  const visibleAgent = await runCauseEffect(
-    agentStore.createAgent({ name: "Visible", description: "", avatarSeed: "visible", avatarHue: null }),
-  );
-  const hiddenAgent = await runCauseEffect(
-    agentStore.createAgent({ name: "Hidden", description: "", avatarSeed: "hidden", avatarHue: null }),
-  );
-  const spareAgent = await runCauseEffect(
-    agentStore.createAgent({ name: "Spare", description: "", avatarSeed: "spare", avatarHue: null }),
-  );
-  const freshAgent = await runCauseEffect(
-    agentStore.createAgent({ name: "Fresh", description: "", avatarSeed: "fresh", avatarHue: null }),
-  );
+  const visibleAgent = await createCodexAgent("Visible", "visible");
+  const hiddenAgent = await createCodexAgent("Hidden", "hidden");
+  const spareAgent = await createCodexAgent("Spare", "spare");
+  const freshAgent = await createCodexAgent("Fresh", "fresh");
   addAgentMessage(visibleAgent.id);
   addAgentMessage(spareAgent.id);
   await runCauseEffect(pins.load());
